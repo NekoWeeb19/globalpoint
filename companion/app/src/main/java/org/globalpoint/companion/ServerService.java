@@ -71,16 +71,18 @@ public class ServerService extends Service {
         return prefs().getBoolean(KEEP_AWAKE, false);
     }
 
-    private void holdWake() {
+    // Logs only when the setting is switched (main screen or notification button), not on every server start:
+    // players who keep the server alive with a macro restart it often, and the line was just noise in their logs.
+    private void holdWake(boolean switched) {
         boolean on = keepAwake();
         if (on && (wake == null || !wake.isHeld())) {
             wake = getSystemService(PowerManager.class).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "StarPoint:server");
             wake.setReferenceCounted(false);
             wake.acquire();
-            ServerFiles.log(this, "[companion] keeping the server awake (wake lock on)");
+            if (switched) ServerFiles.log(this, "[companion] keeping the server awake (wake lock on)");
         } else if (!on && wake != null && wake.isHeld()) {
             wake.release();
-            ServerFiles.log(this, "[companion] wake lock off");
+            if (switched) ServerFiles.log(this, "[companion] wake lock off");
         }
     }
 
@@ -93,11 +95,11 @@ public class ServerService extends Service {
         String action = intent == null ? null : intent.getAction();
         if (ACTION_WAKE_TOGGLE.equals(action) || ACTION_WAKE_APPLY.equals(action)) {
             if (ACTION_WAKE_TOGGLE.equals(action)) prefs().edit().putBoolean(KEEP_AWAKE, !keepAwake()).commit();
-            if (goForeground()) holdWake(); // the notification shows the new state
+            if (goForeground()) holdWake(true); // the notification shows the new state
             if (nodeStarted) return START_STICKY;
         }
         if (!goForeground()) { stopSelf(); return START_NOT_STICKY; }
-        holdWake();
+        holdWake(false);
         synchronized (ServerService.class) {
             if (!nodeStarted) {
                 nodeStarted = true;
