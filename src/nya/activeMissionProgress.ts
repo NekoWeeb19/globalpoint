@@ -7,6 +7,7 @@ import { claimPlayerActiveMissionsSync } from "./activeMission"
 import { questInRangeQuery } from "../lib/mission"
 import mainQuests from "../../assets/main_quest.json"
 import exQuests from "../../assets/ex_quest.json"
+import bossBattleQuests from "../../assets/boss_battle_quest.json"
 import getDatabase, { Database } from "../data"
 import {
     getPlayerActiveMissionsSync,
@@ -159,6 +160,9 @@ export function trackActiveMissionProgress(playerId: number, trigger: ProgressTr
                 return tokens.length > 0 && tokens.every(token => token.status >= BOND_TOKEN_RECEIVED)
             },
             questInRange: (range, category, questId) => questInRangeQuery(range, category, questId),
+            questRank: (category, questId) => category === QuestCategory.BOSS_BATTLE
+                ? (bossBattleQuests as Record<string, { rank?: number }>)[String(questId)]?.rank
+                : undefined,
         }
 
         // one transaction, so the progress and the unlocked stages are saved together or not at all

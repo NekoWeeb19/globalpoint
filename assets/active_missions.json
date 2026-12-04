@@ -1,5 +1,5 @@
 {
-  "_note": "Active (step-up) missions. Rewards decoded from the Chinese Starpoint fork's mission_active_reward.json; 11010, 11020, 11070 and 11090 were checked against a recorded global response. The rest are unverified against global. \"requirements\" is the progress each stage needs to unlock (also from the Chinese tables); only the unlock tool on the player page uses it. \"patterns\" is how each mission counts progress (from the Chinese tables) and \"targets\" lists the missions each \"complete all\" mission counts. \"characterTargets\" is the character a \"obtain this character\" mission needs. \"questRules\" says which quests count for each quest or battle mission (patterns 57, 23, 65 and 66): \"categories\" are the quest categories, and the rest select quest IDs (first/second/third are the digits of a main, EX or boss quest ID; eventIds/questNumbers are the thousands and the last three digits of the other IDs). \"minDifficulty\" is the lowest boss difficulty, the last digit of a boss quest ID.",
+  "_note": "Active (step-up) missions. Rewards decoded from the Chinese Starpoint fork's mission_active_reward.json; 11010, 11020, 11070 and 11090 were checked against a recorded global response. The rest are unverified against global. \"requirements\" is the progress each stage needs to unlock (also from the Chinese tables); only the unlock tool on the player page uses it. \"patterns\" is how each mission counts progress (from the Chinese tables) and \"targets\" lists the missions each \"complete all\" mission counts. \"characterTargets\" is the character a \"obtain this character\" mission needs. \"questRules\" says which quests count for each quest or battle mission (patterns 57, 23, 65 and 66): \"categories\" are the quest categories, and the rest select quest IDs (first/second/third are the digits of a main, EX or boss quest ID; eventIds/questNumbers are the thousands and the last three digits of the other IDs). \"minRank\" is the lowest boss difficulty that counts, as a CN boss rank (\"rank\" in boss_battle_quest.json, from scripts/gen_boss_ranks_cn.cjs; 2 Intermediate, 3 Advanced, 5 Advanced+, and every harder rank counts too).",
   "requirements": {
     "11010": {
       "1": 1
@@ -1022,7 +1022,7 @@
       "categories": [
         2
       ],
-      "minDifficulty": 2
+      "minRank": 2
     },
     "12100": {
       "categories": [
@@ -1102,7 +1102,7 @@
       "categories": [
         2
       ],
-      "minDifficulty": 3
+      "minRank": 3
     },
     "13090": {
       "categories": [
@@ -1153,7 +1153,7 @@
       "categories": [
         2
       ],
-      "minDifficulty": 5
+      "minRank": 5
     },
     "14090": {
       "categories": [

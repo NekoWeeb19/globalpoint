@@ -58,6 +58,7 @@ function account({ saved = {}, equipment = [], characters = [], abilityNodes = 0
             partyAbilitySoulCount: () => partySouls,
             questProgress: () => quests,
             battleQuestIds: (category) => category === 1 ? battleIds(mainQuests) : category === 4 ? battleIds(exQuests) : [],
+            questRank: (category, questId) => category === 2 ? bossQuests[String(questId)]?.rank : undefined,
         },
     }
 }
@@ -314,21 +315,29 @@ check("Lv70 Yuragi (1007) unlocks 14100", JSON.stringify(unlockedOf(run(acc, { q
 check("a Yuragi quest of another event (2004) counts for none of them", run(account(), { quest: { category: 13, questId: 2004 } }).length === 0)
 check("Yugen (tower, 20/1001) unlocks 13070", JSON.stringify(unlockedOf(run(account(), { quest: { category: 20, questId: 1001 } }))) === JSON.stringify([13070]))
 
-// boss battles: "3 times" is a real counter, and the difficulty is the last digit of the quest ID
+// boss battles: "3 times" is a real counter, and the difficulty is the boss's CN rank (not the last digit of the
+// quest ID: for most bosses 001 is Intermediate, 002 Advanced, 003 Advanced+, 004 Expert)
 acc = account()
-const bossAt = (difficulty) => Number(Object.keys(bossQuests).find((id) => Number(id) % 1000 === difficulty))
-const boss1 = bossAt(1), boss2 = bossAt(2), boss3 = bossAt(3), boss5 = bossAt(5)
-check("there is a boss quest of every difficulty used (1, 2, 3, 5)", [boss1, boss2, boss3, boss5].every((id) => id > 0), [boss1, boss2, boss3, boss5])
-const counts = [1, 2, 3, 4].map(() => run(acc, { quest: { category: 2, questId: boss1 } }).find((d) => d.mission_id === 12080))
+const bossOf = (rank, digit) => Number(Object.keys(bossQuests).find((id) => bossQuests[id].rank === rank && (digit === undefined || Number(id) % 1000 === digit)))
+const beginner = bossOf(1), inter = bossOf(2, 1), advanced = bossOf(3, 2), advPlus = bossOf(5, 3), expert = bossOf(4, 4)
+check("every boss quest has a rank", Object.values(bossQuests).every((quest) => Number.isInteger(quest.rank)))
+check("there is a boss quest of every rank used (Beginner, Inter. 001, Adv. 002, Adv.+ 003, Expert 004)", [beginner, inter, advanced, advPlus, expert].every((id) => id > 0), [beginner, inter, advanced, advPlus, expert])
+const counts = [1, 2, 3, 4].map(() => run(acc, { quest: { category: 2, questId: beginner } }).find((d) => d.mission_id === 12080))
 check("12080 counts every boss clear, also repeats of one quest, and unlocks at 3", counts.map((d) => `${d.progress_value}:${d.stages.length}`).join(",") === "1:0,2:0,3:1,4:0", counts)
-check("a difficulty 1 boss does not count for 12090, 13080 or 14040", !JSON.stringify(Object.keys(acc.missions)).match(/12090|13080|14040/))
-deltas = run(acc, { quest: { category: 2, questId: boss2 } })
-check("a difficulty 2 boss unlocks 12090 only", JSON.stringify(unlockedOf(deltas)) === JSON.stringify([12090]), deltas)
-deltas = run(acc, { quest: { category: 2, questId: boss3 } })
-check("a difficulty 3 boss unlocks 13080 (12090 is already done)", JSON.stringify(unlockedOf(deltas)) === JSON.stringify([13080]), deltas)
-deltas = run(acc, { quest: { category: 2, questId: boss5 } })
-check("a difficulty 5 boss unlocks 14040", JSON.stringify(unlockedOf(deltas)) === JSON.stringify([14040]), deltas)
-check("a boss quest from another category (world story boss, 19) counts for nothing", run(account(), { quest: { category: 19, questId: boss1 } }).length === 0)
+check("a Beginner boss does not count for 12090, 13080 or 14040", !JSON.stringify(Object.keys(acc.missions)).match(/12090|13080|14040/))
+deltas = run(acc, { quest: { category: 2, questId: inter } })
+check("an Intermediate boss (quest 001) unlocks 12090 only", JSON.stringify(unlockedOf(deltas)) === JSON.stringify([12090]), deltas)
+deltas = run(acc, { quest: { category: 2, questId: advanced } })
+check("an Advanced boss (quest 002) unlocks 13080 (12090 is already done)", JSON.stringify(unlockedOf(deltas)) === JSON.stringify([13080]), deltas)
+deltas = run(acc, { quest: { category: 2, questId: advPlus } })
+check("an Advanced+ boss (quest 003) unlocks 14040", JSON.stringify(unlockedOf(deltas)) === JSON.stringify([14040]), deltas)
+const fresh = (questId) => unlockedOf(run(account(), { quest: { category: 2, questId } }))
+check("an Expert boss (quest 004) counts for all three", JSON.stringify(fresh(expert)) === JSON.stringify([12090, 13080, 14040]), fresh(expert))
+check("an Advanced boss doesn't count for Advanced+", JSON.stringify(fresh(advanced)) === JSON.stringify([12090, 13080]), fresh(advanced))
+const back = account({ quests: [{ category: 2, questId: inter, finished: true, clearRank: 1 }] })
+deltas = run(back, { recompute: [23], refreshAllClear: true })
+check("at login, an earlier Intermediate clear counts for 12090 only", JSON.stringify(unlockedOf(deltas)) === JSON.stringify([12090]), deltas)
+check("a boss quest from another category (world story boss, 19) counts for nothing", run(account(), { quest: { category: 19, questId: inter } }).length === 0)
 
 // S+ rank on everything
 const mainBattle = battleIds(mainQuests).filter((id) => Math.floor(id / 1_000_000) <= 6)
@@ -360,7 +369,7 @@ check("clearing 11050 as the tenth mission of tier 1 also raises and unlocks 111
 
 // login catch-up
 const catchUp = { recompute: [23, 57, 66], refreshAllClear: true }
-acc = account({ quests: [clear(1, 1008004), clear(2, boss2), clear(2, boss1), clear(14, 1005), clear(13, 1001)] })
+acc = account({ quests: [clear(1, 1008004), clear(2, inter), clear(2, beginner), clear(14, 1005), clear(13, 1001)] })
 deltas = byId(run(acc, catchUp))
 check("catching up unlocks what the cleared quests already earn", JSON.stringify(unlockedOf(deltas)) === JSON.stringify([11050, 11080, 12060, 12090, 12100]), unlockedOf(deltas))
 check("...the boss counter starts from the distinct bosses cleared (2 of 3)", deltas.find((d) => d.mission_id === 12080)?.progress_value === 2 && !unlockedOf(deltas).includes(12080))

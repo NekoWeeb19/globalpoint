@@ -124,9 +124,18 @@ export interface QuestRule {
     third?: number[]
     eventIds?: number[]
     questNumbers?: number[]
-    /** Boss quests only: the lowest difficulty (the last digit of the quest ID) that counts. */
-    minDifficulty?: number
+    /**
+     * Boss quests only: the lowest difficulty that counts, as a CN boss rank (assets/boss_battle_quest.json
+     * "rank"; BOSS_RANK_ORDER). Not the last digit of the quest ID: for most bosses 001 is Intermediate.
+     */
+    minRank?: number
 }
+
+/**
+ * The CN boss battle ranks from easy to hard: 1 Beginner, 2 Intermediate, 3 Advanced, 5 Advanced+,
+ * 4 Expert, 7 (Lv 100). 6 is not used by any boss; it's put between Expert and 7.
+ */
+export const BOSS_RANK_ORDER = [1, 2, 3, 5, 4, 6, 7]
 
 /** One quest of the player's quest progress. */
 export interface QuestProgressFact {
@@ -181,6 +190,8 @@ export interface ProgressFacts {
     questProgress(): QuestProgressFact[]
     /** The IDs of the quests of a category that can be played as a battle (they have a clear rank). */
     battleQuestIds(category: number): number[]
+    /** A boss quest's rank (assets/boss_battle_quest.json "rank"), for questRules minRank. */
+    questRank?(category: number, questId: number): number | undefined
     /** Whether a unit has received all of its bond tokens (CN awake missions). */
     allBondTokens?(characterId: number): boolean
     /** Whether a quest is in a mission's quest range (CN awake missions; lib/mission.ts questInRangeQuery). */
@@ -276,8 +287,8 @@ export const PATTERN = {
 /** The clear rank that counts as "SS" (S+). */
 export const CLEAR_RANK_S_PLUS = 5
 
-/** Whether a quest is one that the rule counts. */
-export function matchesQuestRule(rule: QuestRule, category: number, questId: number): boolean {
+/** Whether a quest is one that the rule counts. `rankOf` gives a boss quest's rank, for rules with minRank. */
+export function matchesQuestRule(rule: QuestRule, category: number, questId: number, rankOf?: (category: number, questId: number) => number | undefined): boolean {
     if (!rule.categories.includes(category)) return false
     const accepts = (selector: number[] | undefined, value: number) => selector === undefined || selector.includes(value)
     const third = questId % 1000
@@ -286,7 +297,14 @@ export function matchesQuestRule(rule: QuestRule, category: number, questId: num
         && accepts(rule.third, third)
         && accepts(rule.eventIds, Math.floor(questId / 1000))
         && accepts(rule.questNumbers, third)
-        && (rule.minDifficulty === undefined || third >= rule.minDifficulty)
+        && (rule.minRank === undefined || rankAtLeast(rankOf?.(category, questId), rule.minRank))
+}
+
+/** Whether a boss rank is the same as or harder than another one. An unknown rank never counts. */
+function rankAtLeast(rank: number | undefined, min: number): boolean {
+    if (rank === undefined) return false
+    const at = BOSS_RANK_ORDER.indexOf(rank), from = BOSS_RANK_ORDER.indexOf(min)
+    return at >= 0 && from >= 0 && at >= from
 }
 
 /** The highest level a piece of equipment can be upgraded to. */
@@ -407,10 +425,10 @@ function evaluateQuestPattern(pattern: number, rule: QuestRule, progress: QuestP
         case PATTERN.QUEST_CLEAR:
         case PATTERN.BATTLE_CLEAR_COUNT:
             // how many of the quests it counts have been cleared (a repeat clear is added by trigger.quest)
-            return progress.filter(quest => quest.finished && matchesQuestRule(rule, quest.category, quest.questId)).length
+            return progress.filter(quest => quest.finished && matchesQuestRule(rule, quest.category, quest.questId, facts.questRank)).length
         case PATTERN.CHAPTER_COMPLETE: {
             const category = rule.categories[0]
-            const targets = facts.battleQuestIds(category).filter(questId => matchesQuestRule(rule, category, questId))
+            const targets = facts.battleQuestIds(category).filter(questId => matchesQuestRule(rule, category, questId, facts.questRank))
             if (targets.length === 0) return null
             const ranks = new Map(progress.filter(quest => quest.category === category).map(quest => [quest.questId, quest.clearRank]))
             return targets.every(questId => ranks.get(questId) === CLEAR_RANK_S_PLUS) ? 1 : 0
@@ -517,7 +535,7 @@ export function updateActiveMissionProgress(
             if (rule === undefined) continue
             if (pattern === PATTERN.BATTLE_CLEAR_COUNT && trigger.quest !== undefined) {
                 // every clear of a quest it counts is one more
-                if (matchesQuestRule(rule, trigger.quest.category, trigger.quest.questId)) raise(missionId, progressOf(missionId) + 1)
+                if (matchesQuestRule(rule, trigger.quest.category, trigger.quest.questId, facts.questRank)) raise(missionId, progressOf(missionId) + 1)
             } else if (recompute.has(pattern)) {
                 questProgress ??= facts.questProgress()
                 const value = evaluateQuestPattern(pattern, rule, questProgress, facts)
