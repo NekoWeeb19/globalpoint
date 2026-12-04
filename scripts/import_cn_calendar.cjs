@@ -59,6 +59,15 @@ const FORK_CELLS = [
     ["master/gacha/gacha.orderedmap", "5004", 3, "dynamic/gacha_list_banner/equipment_pickup_3", "dynamic/gacha_list_banner/equipment_yellow_pickup_1"],
     ["master/gacha/gacha.orderedmap", "5006", 3, "dynamic/gacha_list_banner/equipment_pickup_4", "dynamic/gacha_list_banner/equipment_black_pickup_2"],
 ]
+// world story events (start, end, close from column 22) and their boss battles (start, end in columns 5 and 6)
+const WSE = "master/quest/event/world_story_event.orderedmap"
+const WSE_START = 22
+const WSE_BOSS = "master/quest/event/world_story_event_boss_battle_quest.orderedmap"
+const BOSS_START = 5
+// "YYYY-MM-DD HH:MM:SS" <-> milliseconds, read as UTC (only differences between dates matter)
+const utcMs = d => Date.parse(d.replace(" ", "T") + "Z")
+const utcDate = ms => new Date(ms).toISOString().slice(0, 19).replace("T", " ")
+
 // gacha columns our own general-ticket fix also changes (scripts/gen_cn_event_schedule.cjs)
 const GACHA_TICKET_COLUMNS = new Set([20, 26, 27, 28, 32])
 
@@ -301,6 +310,28 @@ function cnBannerCopies(mine, cn, cells, hiddenIds) {
         if (Object.keys(cellsTo).length > 0) (tables[logical] ??= {})[key] = cellsTo
     }
     for (const [logical, key, col, from, to] of FORK_CELLS) ((tables[logical] ??= {})[key] ??= {})[String(col)] = [from, to]
+    // world story event bosses: CN's files and the fork keep JP's first-run dates (2020) on the boss battles of the
+    // events CN first ran in 2022 (Neon Skyline, The Poppet Princess, Legacy of the Deep, the Yokai Encyclopedia),
+    // so once the events took CN's dates their bosses never opened (a player's report, 2026-12-04). Each boss moves
+    // with its event: the same time after the event's start, and ending with the event at the latest.
+    const bossesMoved = []
+    for (const [eventId, cells] of Object.entries(tables[WSE] ?? {})) {
+        const [oldStart, newStart] = cells[String(WSE_START)] ?? [], [oldEnd, newEnd] = cells[String(WSE_START + 1)] ?? []
+        if (!oldStart || !newEnd) continue
+        if (!rawTables.has(WSE_BOSS)) await rawRow(WSE_BOSS, "")
+        for (const [key, recs] of rawTables.get(WSE_BOSS)) {
+            if (!key.startsWith(`${eventId}/`) || tables[WSE_BOSS]?.[key] || recs.length !== 1) continue
+            const rec = recs[0], from = rec[BOSS_START], to = rec[BOSS_START + 1]
+            if (!DATE.test(from) || !DATE.test(to) || (to >= newStart && from <= newEnd)) continue // open during the event
+            const shift = d => utcDate(utcMs(d) + utcMs(newStart) - utcMs(oldStart))
+            let start = shift(from), end = to === oldEnd ? newEnd : shift(to)
+            if (end > newEnd) end = newEnd
+            if (start > end) start = newStart
+            ;(tables[WSE_BOSS] ??= {})[key] = { [String(BOSS_START)]: [from, start], [String(BOSS_START + 1)]: [to, end] }
+            bossesMoved.push(key)
+        }
+    }
+    console.log(`world story event bosses moved with their event: ${bossesMoved.length} (${bossesMoved.join(", ")})`)
     const copies = gachaRows ? cnBannerCopies(gachaRows.mine, gachaRows.cn, tables[GACHA] ??= {}, new Set(hidden.filter(h => h.startsWith(GACHA + " ")).map(h => h.slice(GACHA.length + 1)))) : []
     console.log(`summon banners run as CN's own copy: ${copies.length} (copies hidden)`)
     const sha = crypto.createHash("sha256")
