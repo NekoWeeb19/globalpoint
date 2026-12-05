@@ -64,6 +64,12 @@ const WSE = "master/quest/event/world_story_event.orderedmap"
 const WSE_START = 22
 const WSE_BOSS = "master/quest/event/world_story_event_boss_battle_quest.orderedmap"
 const BOSS_START = 5
+const BOSS_QUEST = "master/quest/boss_battle_quest.orderedmap"
+const BOSS_QUEST_START = 5
+const BOSS_SHOP = "master/shop/boss_coin_shop.orderedmap"
+const SHOP_FROM = 25
+const BOSS_SHOP_CATEGORY = "master/shop/boss_coin_shop_category.orderedmap"
+const SHOP_CATEGORY_BOSS = 5
 // "YYYY-MM-DD HH:MM:SS" <-> milliseconds, read as UTC (only differences between dates matter)
 const utcMs = d => Date.parse(d.replace(" ", "T") + "Z")
 const utcDate = ms => new Date(ms).toISOString().slice(0, 19).replace("T", " ")
@@ -332,6 +338,34 @@ function cnBannerCopies(mine, cn, cells, hiddenIds) {
         }
     }
     console.log(`world story event bosses moved with their event: ${bossesMoved.length} (${bossesMoved.join(", ")})`)
+    // Boss Battle menu bosses: the fork has no boss_battle_quest table, so these rows kept the CN files' dates, which
+    // are JP's for the bosses CN added later. Dorsal Brothers, Scorched Grizzly and Aegir Envy are dated 2021-07-12,
+    // 2021-08-12 and 2022-02-14 (JP), but CN (like global) added them in 2023 with their Boss Coin Exchange, whose
+    // dates are CN's own; before then they showed with an empty exchange (a player's report, 2026-12-05). A boss
+    // whose exchange's permanent lineup starts after the boss opens now opens with that lineup.
+    const menuBossesMoved = []
+    if (!rawTables.has(BOSS_SHOP)) await rawRow(BOSS_SHOP, "")
+    if (!rawTables.has(BOSS_SHOP_CATEGORY)) await rawRow(BOSS_SHOP_CATEGORY, "")
+    if (!rawTables.has(BOSS_QUEST)) await rawRow(BOSS_QUEST, "")
+    const shopOpens = {} // shop category -> first permanent item's start
+    for (const [, recs] of rawTables.get(BOSS_SHOP)) for (const rec of recs) {
+        const from = rec[SHOP_FROM]
+        if (DATE.test(from) && !DATE.test(rec[SHOP_FROM + 1] ?? "") && (shopOpens[rec[0]] === undefined || from < shopOpens[rec[0]])) shopOpens[rec[0]] = from
+    }
+    for (const [category, recs] of rawTables.get(BOSS_SHOP_CATEGORY)) {
+        const boss = recs[0]?.[SHOP_CATEGORY_BOSS], opens = shopOpens[category]
+        if (!boss || !opens) continue
+        // the boss's permanent quests (no end date) that open before its exchange
+        const early = [...rawTables.get(BOSS_QUEST)].filter(([key, qrecs]) => key.split("/")[1] === boss && qrecs.length === 1
+            && DATE.test(qrecs[0][BOSS_QUEST_START]) && !DATE.test(qrecs[0][BOSS_QUEST_START + 1] ?? "")
+            && qrecs[0][BOSS_QUEST_START] >= HIDDEN_BEFORE && qrecs[0][BOSS_QUEST_START] < opens)
+        for (const [key, qrecs] of early) {
+            if (tables[BOSS_QUEST]?.[key]) continue
+            ;(tables[BOSS_QUEST] ??= {})[key] = { [String(BOSS_QUEST_START)]: [qrecs[0][BOSS_QUEST_START], opens] }
+            menuBossesMoved.push(key)
+        }
+    }
+    console.log(`Boss Battle menu bosses moved to their exchange's start: ${menuBossesMoved.length} (${menuBossesMoved.join(", ")})`)
     const copies = gachaRows ? cnBannerCopies(gachaRows.mine, gachaRows.cn, tables[GACHA] ??= {}, new Set(hidden.filter(h => h.startsWith(GACHA + " ")).map(h => h.slice(GACHA.length + 1)))) : []
     console.log(`summon banners run as CN's own copy: ${copies.length} (copies hidden)`)
     const sha = crypto.createHash("sha256")
