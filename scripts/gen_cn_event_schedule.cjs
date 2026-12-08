@@ -720,7 +720,12 @@ async function main() {
     // picture). Each gets its original's rows (same unit pools; 25010 by name, armaments have none), whose art is in
     // CN's files. Found 2026-11-12 after a player saw a summon banner without its picture; 71 opens with "A
     // Not-So-Silent Night". Applied to the newest copy, so the art checks below and the shipped table both see it.
-    const RERUN_ART = { 70: 13, 71: 6, 1547: 10074, 1526: 53, 1527: 54, 1528: 55, 1529: 56, 1530: 58, 1518: 155, 25010: 15010 }
+    // 45 and 1513 (Halloween 2020 New Faces: Dia, Falsche, Renoir, Corinna): CN's new_character_pickup_20/top files
+    // hold a summer rerun's picture (swimsuit units), so they take the Halloween 2020 rerun 96's rows: the same four
+    // units, CN's full-screen top art with them (global's own top is the old short strip). Found 2026-12-08 by
+    // comparing every banner's top art with global's (D:\claude-work\banner-art\scan.cjs): the only one showing
+    // other units.
+    const RERUN_ART = { 70: 13, 71: 6, 1547: 10074, 1526: 53, 1527: 54, 1528: 55, 1529: 56, 1530: 58, 1518: 155, 25010: 15010, 45: 96, 1513: 96 }
     if (featureBuf) {
         const tree = R.decodeFile(featureBuf)
         const byId = new Map(tree.entries.map(e => [e.key, e]))
