@@ -486,6 +486,9 @@ async function main() {
     const CAMPAIGN_GROUPS = fileOf("master/reward/event/collect_item_event.orderedmap")
     const CAMPAIGN_MISSIONS = fileOf("master/mission/collect_item_event_mission.orderedmap")
     let campaignWindows = {}
+    // each campaign group's window as shipped ({ from, until, close: the exchange's end }), for its pop-ups
+    let campaignGroupWindows = {}
+    const DATE_CELL = /^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/
     const NAME_FIXES = require("./cn_name_fixes.cjs")
     const DUNGEON_FIXES = {
         // event names the translation took from another event (scripts/cn_name_fixes.cjs)
@@ -615,9 +618,20 @@ async function main() {
         },
         [SECONDARY_BANNERS]: (key, c) => { const linked = PROMO.fixBanner(key, c); return hideBannerWithoutPicture(c) || linked },
         [GUIDE_DIALOGS]: (key, c) => {
-            if (c[3] && c[3] !== "(None)" && cnHasPicture(c[3])) return false
             const i = c.findIndex(v => /^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(v))
             if (i < 0 || c[i] === HIDDEN[0]) return false
+            // a Treasure Hunt's "ending soon" pop-up (link kind 3, its group in column 14) that kept JP's dates while
+            // CN's calendar runs the group a year or more later (12 of them, e.g. Treasure Hunt 14: pop-up 2022-03-24,
+            // event 2023-12-07): it came up at login and led to a closed hunt with an empty exchange. It now ends when
+            // its group's missions end, keeping its own length (not before the group opens).
+            let moved = false
+            const group = c[10] === "3" ? campaignGroupWindows[c[14]] : undefined
+            if (group && DATE_CELL.test(c[i + 1]) && (c[i + 1] < group.from || c[i] > group.close)) {
+                const end = cnMs(group.until), start = Math.max(cnMs(group.from), end - (cnMs(c[i + 1]) - cnMs(c[i])))
+                c[i] = cnText(start); c[i + 1] = cnText(end)
+                moved = true
+            }
+            if (c[3] && c[3] !== "(None)" && cnHasPicture(c[3])) return moved
             c[i] = HIDDEN[0]; c[i + 1] = HIDDEN[1]
             return true
         },
@@ -808,6 +822,17 @@ async function main() {
             const tree = R.decodeFile(buf)
             CAL.applyToTree(CAMPAIGN_MISSIONS, tree)
             campaignWindows = CW.missionWindows(Object.fromEntries(R.leaves(tree).map(l => [l.path.join("/"), l.leaf.text])))
+        }
+        const groups = await tableBuffer(CAMPAIGN_GROUPS)
+        if (groups) {
+            const tree = R.decodeFile(groups)
+            CAL.applyToTree(CAMPAIGN_GROUPS, tree)
+            for (const { path: keys, leaf } of R.leaves(tree)) {
+                if (keys.length !== 1) continue
+                const c = R.splitCsv(R.splitCsvLines(leaf.text.replace(/\n$/, ""))[0])
+                const [from, until] = CW.alignedWindow(c[20], c[21], campaignWindows[keys[0]]) ?? [c[20], c[21]]
+                if (DATE_CELL.test(from) && DATE_CELL.test(until)) campaignGroupWindows[keys[0]] = { from, until, close: DATE_CELL.test(c[22]) && c[22] > until ? c[22] : until }
+            }
         }
     }
     for (const file of fileList) {
