@@ -739,7 +739,11 @@ async function main() {
     // units, CN's full-screen top art with them (global's own top is the old short strip). Found 2026-12-08 by
     // comparing every banner's top art with global's (D:\claude-work\banner-art\scan.cjs): the only one showing
     // other units.
-    const RERUN_ART = { 70: 13, 71: 6, 1547: 10074, 1526: 53, 1527: 54, 1528: 55, 1529: 56, 1530: 58, 1518: 155, 25010: 15010, 45: 96, 1513: 96 }
+    // 44 (Zombie Land Saga part 2: Lily, Junko, Ai): CN keeps its rows under its own copy 1512, which runs in 44's
+    // place on CN's calendar (2022-07-21 to 08-04; the copy itself is hidden, revision 46). Without rows 44 counted
+    // as having no art and was hidden on phones (the PC had global's rows from an art patch the data pack leaves
+    // out). Found 2026-12-13 from a player's Portal on 2022-07-21 showing only the Armament Portal.
+    const RERUN_ART = { 70: 13, 71: 6, 1547: 10074, 1526: 53, 1527: 54, 1528: 55, 1529: 56, 1530: 58, 1518: 155, 25010: 15010, 45: 96, 1513: 96, 44: 1512 }
     if (featureBuf) {
         const tree = R.decodeFile(featureBuf)
         const byId = new Map(tree.entries.map(e => [e.key, e]))
