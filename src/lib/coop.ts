@@ -210,3 +210,208 @@ export function splitFrames(buffer: string): { frames: unknown[], rest: string, 
     }
     return { frames, rest, invalid }
 }
+
+// --- the partner pool --------------------------------------------------------------------------------
+//
+// A save's own list of COM partner teams (dashboard, player page: "Co-op partner pool"), built from any units and
+// armaments, owned or not. Each room draws its two partners from the teams that are on, at random by weight, without
+// drawing the same team twice; a team of the stage's recommended element has its weight multiplied by the pool's
+// element boost. Stored in the save's database (src/nya/coopPartnerPool.ts); turned into parties there.
+
+/** A unit in a pool team: which unit, how far uncapped, and which Mana Boards are learned. */
+export interface PoolUnit {
+    id: number
+    /** Over limit steps (0 to the rarity's max, higher counts as the max); the unit is at the highest level that uncap allows. */
+    uncap: number
+    /** 0 no Mana Board nodes, 1 every node of Board 1, 2 every node of Boards 1 and 2. */
+    manaBoards: number
+}
+
+export interface PoolArmament {
+    id: number
+    /** The armament's level (awakening), 1 to its max. */
+    level: number
+    /** Its augment level (0 for none). */
+    augment: number
+}
+
+/** "auto": the element most of its main units share; "none": never boosted; 0-5: fire ... dark. */
+export type PoolElement = "auto" | "none" | number
+
+export interface PoolTeam {
+    name: string
+    enabled: boolean
+    /** How often it's drawn compared with the other teams: 1 to 100. */
+    weight: number
+    element: PoolElement
+    units: (PoolUnit | null)[]
+    unisonUnits: (PoolUnit | null)[]
+    armaments: (PoolArmament | null)[]
+    /** Ability soul slots: armament ids. */
+    souls: (number | null)[]
+}
+
+export const POOL_MAX_TEAMS = 50
+export const POOL_MAX_WEIGHT = 100
+export const POOL_DEFAULT_ELEMENT_BOOST = 3
+export const POOL_MAX_ELEMENT_BOOST = 20
+const MAX_ARMAMENT_LEVEL = 10
+const MAX_AUGMENT = 50
+
+/** What validating a team needs to know about units: their rarity and element, or null for a unit the game doesn't have. */
+export type UnitLookup = (id: number) => { rarity: number, element: number } | null
+
+const int = (value: unknown): number | null => {
+    const n = typeof value === "string" && value.trim() !== "" ? Number(value) : value
+    return typeof n === "number" && Number.isInteger(n) ? n : null
+}
+
+/**
+ * Checks and tidies a team sent by the dashboard: whole numbers in range, three slots of each kind, a known unit in
+ * every filled unit slot, at least one main unit. Returns the team or why it can't be saved.
+ */
+export function normalizePoolTeam(raw: unknown, lookup: UnitLookup, maxUncaps: Readonly<Record<number, number>>, index = 0): { ok: true, team: PoolTeam } | { ok: false, message: string } {
+    const r = (raw ?? {}) as Record<string, unknown>
+    const label = typeof r.name === "string" && r.name.trim() ? `"${r.name.trim()}"` : `Team ${index + 1}`
+    const fail = (message: string) => ({ ok: false as const, message: `${label}: ${message}` })
+    const name = (typeof r.name === "string" ? r.name.trim() : "").slice(0, 40) || `Team ${index + 1}`
+
+    const weight = int(r.weight) ?? 10
+    if (weight < 1 || weight > POOL_MAX_WEIGHT) return fail(`the weight must be from 1 to ${POOL_MAX_WEIGHT}.`)
+
+    let element: PoolElement = "auto"
+    if (r.element === "none" || r.element === null) element = "none"
+    else if (r.element !== undefined && r.element !== "auto" && r.element !== "") {
+        const e = int(r.element)
+        if (e === null || e < 0 || e > 5) return fail("unknown element.")
+        element = e
+    }
+
+    const units = (list: unknown, what: string): (PoolUnit | null)[] | string => {
+        const slots = Array.isArray(list) ? list : []
+        const out: (PoolUnit | null)[] = []
+        for (let i = 0; i < 3; i++) {
+            const u = slots[i] as Record<string, unknown> | null | undefined
+            const id = u && typeof u === "object" ? int(u.id) : null
+            if (id === null || id === 0) { out.push(null); continue }
+            const data = lookup(id)
+            if (data === null) return `${what} ${i + 1}: there is no unit ${id}.`
+            const max = maxUncaps[data.rarity] ?? 0
+            // above the rarity's max (picked before the names loaded, say) is the max
+            const uncap = Math.min(int(u!.uncap) ?? max, max)
+            if (uncap < 0) return `${what} ${i + 1}: the uncap can't be below 0.`
+            const manaBoards = int(u!.manaBoards) ?? 2
+            if (manaBoards < 0 || manaBoards > 2) return `${what} ${i + 1}: Mana Boards must be 0, 1 or 2.`
+            out.push({ id, uncap, manaBoards })
+        }
+        return out
+    }
+    const main = units(r.units, "unit")
+    if (typeof main === "string") return fail(main)
+    if (!main.some(u => u !== null)) return fail("it needs at least one main unit.")
+    const unison = units(r.unisonUnits, "unison unit")
+    if (typeof unison === "string") return fail(unison)
+    const used = [...main, ...unison].filter((u): u is PoolUnit => u !== null).map(u => u.id)
+    if (new Set(used).size !== used.length) return fail("the same unit is in it twice.")
+
+    const armamentSlots = Array.isArray(r.armaments) ? r.armaments : []
+    const armaments: (PoolArmament | null)[] = []
+    for (let i = 0; i < 3; i++) {
+        const a = armamentSlots[i] as Record<string, unknown> | null | undefined
+        const id = a && typeof a === "object" ? int(a.id) : null
+        if (id === null || id === 0) { armaments.push(null); continue }
+        if (id < 0) return fail(`armament ${i + 1}: bad id.`)
+        const level = int(a!.level) ?? 1
+        if (level < 1 || level > MAX_ARMAMENT_LEVEL) return fail(`armament ${i + 1}: the level must be from 1 to ${MAX_ARMAMENT_LEVEL}.`)
+        const augment = int(a!.augment) ?? 0
+        if (augment < 0 || augment > MAX_AUGMENT) return fail(`armament ${i + 1}: the augment level must be from 0 to ${MAX_AUGMENT}.`)
+        armaments.push({ id, level, augment })
+    }
+    const soulSlots = Array.isArray(r.souls) ? r.souls : []
+    const souls: (number | null)[] = []
+    for (let i = 0; i < 3; i++) {
+        const id = int(soulSlots[i])
+        if (id !== null && id < 0) return fail(`soul ${i + 1}: bad id.`)
+        souls.push(id === null || id === 0 ? null : id)
+    }
+
+    return { ok: true, team: { name, enabled: r.enabled !== false, weight, element, units: main, unisonUnits: unison, armaments, souls } }
+}
+
+/**
+ * The element a team counts as: its own setting, or for "auto" the element of more than half of its main units
+ * (2 of 3, 1 of 1); undefined when it has none.
+ */
+export function poolTeamElement(team: PoolTeam, lookup: UnitLookup): number | undefined {
+    if (team.element === "none") return undefined
+    if (typeof team.element === "number") return team.element
+    const elements = team.units.filter((u): u is PoolUnit => u !== null).map(u => lookup(u.id)?.element).filter((e): e is number => e !== undefined)
+    if (elements.length === 0) return undefined
+    const counts = new Map<number, number>()
+    for (const e of elements) counts.set(e, (counts.get(e) ?? 0) + 1)
+    const [best, count] = [...counts.entries()].sort((a, b) => b[1] - a[1])[0]
+    return count * 2 > elements.length ? best : undefined
+}
+
+/** A team's weight on a stage: its own, times the boost when it's the stage's element. 0 when it's off. */
+export function poolTeamWeight(team: PoolTeam, teamElement: number | undefined, stageElement: number | undefined, elementBoost: number): number {
+    if (!team.enabled) return 0
+    return stageElement !== undefined && teamElement === stageElement ? team.weight * elementBoost : team.weight
+}
+
+/**
+ * Draws up to `count` different entries at random, each with a chance in proportion to its weight among those left
+ * (weight 0 is never drawn). `random` returns [0, 1), like Math.random.
+ */
+export function weightedDraw<T>(entries: readonly { item: T, weight: number }[], count: number, random: () => number = Math.random): T[] {
+    const left = entries.filter(e => e.weight > 0 && Number.isFinite(e.weight))
+    const out: T[] = []
+    while (out.length < count && left.length > 0) {
+        const total = left.reduce((sum, e) => sum + e.weight, 0)
+        let roll = random() * total
+        let index = left.findIndex(e => (roll -= e.weight) < 0)
+        if (index === -1) index = left.length - 1 // rounding at the very end
+        out.push(left[index].item)
+        left.splice(index, 1)
+    }
+    return out
+}
+
+/** The pool's draw for a room: up to two teams that are on, by weight, boosted when they match the stage's element. */
+export function drawPoolTeams(teams: readonly PoolTeam[], lookup: UnitLookup, stageElement: number | undefined, elementBoost: number, random: () => number = Math.random, count = 2): PoolTeam[] {
+    return weightedDraw(teams.map(team => ({ item: team, weight: poolTeamWeight(team, poolTeamElement(team, lookup), stageElement, elementBoost) })), count, random)
+}
+
+// --- pool files (dashboard: Export pool / Import teams) ---------------------------------------------------------------
+
+/** The "format" of an exported pool file. */
+export const POOL_FILE_FORMAT = "globalpoint-coop-pool"
+export const POOL_FILE_VERSION = 1
+
+/**
+ * The teams in an imported file, and its element boost if it has one. Takes an exported pool file
+ * ({ format, teams, elementBoost }), the starter file or anything else with a "teams" list, a bare list of teams, or a
+ * single team (an object with "units"). Null when the file holds none of these.
+ */
+export function poolFileTeams(raw: unknown): { teams: unknown[], elementBoost?: number } | null {
+    if (Array.isArray(raw)) return { teams: raw }
+    if (raw === null || typeof raw !== "object") return null
+    const r = raw as Record<string, unknown>
+    if (Array.isArray(r.teams)) {
+        const boost = Number(r.elementBoost)
+        return { teams: r.teams, ...(r.elementBoost !== undefined && Number.isFinite(boost) ? { elementBoost: boost } : {}) }
+    }
+    if (Array.isArray(r.units)) return { teams: [r] }
+    return null
+}
+
+/** Checks each imported team: the ones that pass, and why the others don't (by their place in the file, from 1). */
+export function checkPoolTeams(raw: unknown[], lookup: UnitLookup, maxUncaps: Readonly<Record<number, number>>): { teams: PoolTeam[], refused: { number: number, message: string }[] } {
+    const teams: PoolTeam[] = [], refused: { number: number, message: string }[] = []
+    raw.forEach((team, index) => {
+        const checked = normalizePoolTeam(team, lookup, maxUncaps, index)
+        if (checked.ok) teams.push(checked.team)
+        else refused.push({ number: index + 1, message: checked.message })
+    })
+    return { teams, refused }
+}

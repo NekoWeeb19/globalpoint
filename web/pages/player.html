@@ -332,6 +332,7 @@
                 class="mt-5 flex flex-col items-center justify-center p-5 border border-outline-variant bg-surface-container rounded-3xl w-full gap-5">
                 <h3 class="text-xl text-on-background font-semibold mt-2">Co-op partners</h3>
                 <p class="text-on-surface-variant text-center">Pick which of this save's parties join co-op rooms as COM partners. A picked party is skipped when it's the one you're using or has no units, and the usual order fills in: parties named "NPC" (matching the stage's element first, e.g. "Water NPC"), then the strongest. Takes effect at the next co-op room; no game restart needed.</p>
+                <p class="text-on-surface-variant text-center">When the <b>Co-op partner pool</b> below has teams switched on, those come first, and these parties fill only a slot the pool can't.</p>
                 <div class="flex gap-3 flex-wrap justify-center items-center">
                     <label for="coopPartner1" class="text-on-surface">Partner 1</label>
                     <select id="coopPartner1" class="max-w-full rounded-2xl border border-outline-variant bg-surface-container-low text-on-surface px-4 py-3"></select>
@@ -405,6 +406,68 @@
                     load()
                 })()
             </script>
+            <section id="coop-pool" data-player-id="{{playerId}}"
+                class="mt-5 flex flex-col items-center justify-center p-5 border border-outline-variant bg-surface-container rounded-3xl w-full gap-5">
+                <h3 class="text-xl text-on-background font-semibold mt-2">Co-op partner pool</h3>
+                <p class="text-on-surface-variant text-center">Your own list of COM partner teams, made of any units and armaments, owned or not. Each co-op room draws two different teams that are on, at random: a team with weight 20 is drawn twice as often as one with weight 10. On a stage with a recommended element, teams of that element have their weight multiplied by the element boost. With no team on, partners come from your parties as before; with one, the other partner does. Units join at the highest level their uncap allows. Takes effect at the next Recruit; no game restart needed.</p>
+                <p class="text-on-surface-variant text-center"><b>Add starter teams</b> puts in 30 teams from community team guides, five per element, with armaments and ability cores: two whale (fully built), two moderate (uncap 2, Mana Board 1, armaments at level 3) and one weak (a budget version, nothing built up; weight 4 against the others' 10). Edit or delete any of them, then save the pool.</p>
+                <div class="flex gap-4 flex-wrap justify-center items-end">
+                    <label class="flex flex-col gap-1 text-sm text-on-surface-variant">Element boost (×)
+                        <input type="number" id="coopPoolBoost" min="1" max="20" step="0.5" value="3"
+                            class="rounded-2xl border border-outline-variant bg-surface-container-low text-on-surface px-3 py-2" style="width: 6rem">
+                    </label>
+                    <label class="flex flex-col gap-1 text-sm text-on-surface-variant">Show chances for a stage of
+                        <select id="coopPoolStage" class="rounded-2xl border border-outline-variant bg-surface-container-low text-on-surface px-3 py-2">
+                            <option value="">No recommended element</option>
+                            <option value="0">Fire</option>
+                            <option value="1">Water</option>
+                            <option value="2">Thunder</option>
+                            <option value="3">Wind</option>
+                            <option value="4">Light</option>
+                            <option value="5">Dark</option>
+                        </select>
+                    </label>
+                </div>
+                <datalist id="coopPoolUnitNames"></datalist>
+                <datalist id="coopPoolArmamentNames"></datalist>
+                <div id="coopPoolTeams" class="flex flex-col gap-4 w-full"></div>
+                <div class="flex gap-3 flex-wrap justify-center">
+                    <button type="button" id="coopPoolAdd"
+                        class="text-base border border-outline-variant text-on-surface h-[40px] px-[24px] rounded-full flex items-center justify-center disabled:opacity-40 disabled:pointer-events-none">
+                        Add team
+                    </button>
+                    <button type="button" id="coopPoolStarter"
+                        class="text-base border border-outline-variant text-on-surface h-[40px] px-[24px] rounded-full flex items-center justify-center disabled:opacity-40 disabled:pointer-events-none">
+                        Add starter teams
+                    </button>
+                    <button type="button" id="coopPoolSave"
+                        class="text-base bg-primary text-on-primary h-[40px] px-[24px] rounded-full flex items-center justify-center relative before:transition-opacity before:absolute before:w-full before:h-full before:left-0 before:top-0 before:rounded-full before:opacity-0 before:hover:bg-on-primary before:hover:opacity-[0.12] transition-opacity disabled:opacity-40 disabled:pointer-events-none">
+                        Save pool
+                    </button>
+                </div>
+                <div class="flex gap-3 flex-wrap justify-center items-center">
+                    <a id="coopPoolExport" href="#" download="coop-partner-pool.json"
+                        class="text-sm border border-outline-variant text-on-surface h-[34px] px-[18px] rounded-full flex items-center justify-center">
+                        Export pool (file)
+                    </a>
+                    <label class="text-sm border border-outline-variant text-on-surface h-[34px] px-[18px] rounded-full flex items-center justify-center cursor-pointer">
+                        Import teams (file)…<input type="file" id="coopPoolImport" accept=".json,application/json" style="display: none">
+                    </label>
+                </div>
+                <div id="coopPoolImportChoice" class="flex flex-col gap-2 items-center p-3 border border-outline-variant rounded-2xl w-full" style="display: none">
+                    <p id="coopPoolImportSummary" class="text-sm text-on-surface text-center"></p>
+                    <ul id="coopPoolImportRefused" class="text-sm text-on-surface-variant list-disc pl-5"></ul>
+                    <div class="flex gap-2 flex-wrap justify-center">
+                        <button type="button" id="coopPoolImportAdd" class="text-sm bg-primary text-on-primary h-[34px] px-[18px] rounded-full disabled:opacity-40">Add to the teams here</button>
+                        <button type="button" id="coopPoolImportReplace" class="text-sm border border-outline-variant text-on-surface h-[34px] px-[18px] rounded-full">Replace the teams here</button>
+                        <button type="button" id="coopPoolImportCancel" class="text-sm border border-outline-variant text-on-surface h-[34px] px-[18px] rounded-full">Cancel</button>
+                    </div>
+                </div>
+                <p class="text-sm text-on-surface-variant text-center"><b>Export pool</b> downloads the saved pool as a file; <b>Import teams</b> loads teams from such a file (or the starter list) into the editor, after checking them. Share team lists this way: no app update needed. Imported teams are only kept once you save the pool.</p>
+                <p id="coopPoolLastRoom" class="text-sm text-on-surface text-center"></p>
+                <p id="coopPoolMessage" class="text-sm text-on-surface-variant text-center" role="status"></p>
+            </section>
+            <script src="/public/js/coop-pool.js"></script>
         </article>
     </div>
     <script src="/public/js/sidebar-status.js" defer></script>

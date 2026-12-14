@@ -22,8 +22,9 @@ import { DROP_MULTIPLIER_MAX, DROP_MULTIPLIER_MIN, getDropMultiplier, setDropMul
 import { DEFAULT_GACHA_RATES, getGachaRates, resetGachaRates, setGachaRates } from "../../nya/gachaRates";
 import { GAME_LANGUAGES, getGameLanguage, setGameLanguage } from "../../nya/gameLanguage";
 import { ENEMY_MULTIPLIER_MAX, ENEMY_MULTIPLIER_MIN, getEnemyScaling, setEnemyScaling } from "../../nya/enemySettings";
-import { lanAddresses } from "../../nya/coop";
+import { getLastPartnerDraw, lanAddresses } from "../../nya/coop";
 import { coopPartnerChoicesSync, setCoopPartnerPicksSync } from "../../nya/coopPartnerPicks";
+import { checkImportedPoolSync, exportCoopPartnerPoolSync, getCoopPartnerPoolSync, setCoopPartnerPoolSync, starterPoolTeamsSync } from "../../nya/coopPartnerPool";
 import { getServerSettings, setServerSettings } from "../../nya/serverSettings";
 import { cnGiftStatus, DEFAULT_MESSAGE, deleteMailSchedule, exportMailSchedules, importMailSchedules, MAIL_DAYS, mailScheduleStatus, saveMailSchedule } from "../../nya/mailSchedule";
 import { cnGiftSettings, setCnGiftRemoved, setCnGiftsOn } from "../../nya/cnGiftMails";
@@ -436,6 +437,48 @@ const routes = async (fastify: FastifyInstance) => {
         return reply.send({ picks: result.picks, message: result.picks.length === 0
             ? "Cleared: co-op partners are picked as before (NPC-named parties, then the strongest)."
             : "Saved. The next co-op room uses " + (result.picks.length === 2 ? "these two parties" : "this party first") + " as COM partners (no game restart needed)." })
+    })
+
+    // co-op partner pool (player page): the save's own COM partner teams, drawn at random by weight;
+    // POST { playerId, teams: [...], elementBoost } replaces the whole pool (src/nya/coopPartnerPool.ts)
+    fastify.get("/save/coopPool", async (request: FastifyRequest, reply: FastifyReply) => {
+        const playerId = Number(((request.query ?? {}) as { playerId?: unknown }).playerId)
+        if (!Number.isInteger(playerId) || getPlayerSync(playerId) === null) return reply.status(400).send({ "error": "Bad Request", "message": "Invalid player." })
+        return reply.send({ ...getCoopPartnerPoolSync(playerId), lastRoom: getLastPartnerDraw(playerId) })
+    })
+    // the starter teams (assets/coop_partner_pool_starter.json) the editor's "Add starter teams" puts in the editor
+    fastify.get("/save/coopPool/starter", async (_: FastifyRequest, reply: FastifyReply) => reply.send({ teams: starterPoolTeamsSync() }))
+    // Export pool: the saved pool as a file (a plain download, so the phone companion's dashboard can save it too)
+    fastify.get("/save/coopPool/export", async (request: FastifyRequest, reply: FastifyReply) => {
+        const playerId = Number(((request.query ?? {}) as { playerId?: unknown }).playerId)
+        if (!Number.isInteger(playerId) || getPlayerSync(playerId) === null) return reply.status(400).send({ "error": "Bad Request", "message": "Invalid player." })
+        // unit names for people reading the file, when the game's tables are here (they are on a set-up server)
+        let names: Map<number, string> | undefined
+        try {
+            // eslint-disable-next-line @typescript-eslint/no-require-imports
+            const UE = require(path.join(__dirname, "..", "..", "..", "scripts", "unit_editor.cjs")) as { listUnits: () => Promise<{ id: string, name: string }[]> }
+            names = new Map((await UE.listUnits()).map(u => [Number(u.id), u.name]))
+        } catch { /* no game tables: the file has the ids only */ }
+        reply.header("content-type", "application/json; charset=utf-8")
+        reply.header("content-disposition", 'attachment; filename="coop-partner-pool.json"')
+        return reply.send(JSON.stringify(exportCoopPartnerPoolSync(playerId, names), null, 1))
+    })
+    // Import teams: checks a file's teams (they go into the editor; nothing is saved here). Body: the file's JSON.
+    fastify.post("/save/coopPool/check", async (request: FastifyRequest, reply: FastifyReply) => {
+        const result = checkImportedPoolSync(request.body)
+        if (result === null) return reply.status(400).send({ "error": "Bad Request", "message": "This file has no co-op partner teams in it." })
+        return reply.send(result)
+    })
+    fastify.post("/save/coopPool", async (request: FastifyRequest, reply: FastifyReply) => {
+        const body = (request.body ?? {}) as { playerId?: unknown, teams?: unknown, elementBoost?: unknown }
+        const playerId = Number(body.playerId)
+        if (!Number.isInteger(playerId) || getPlayerSync(playerId) === null) return reply.status(400).send({ "error": "Bad Request", "message": "Invalid player." })
+        const result = setCoopPartnerPoolSync(playerId, body.teams, body.elementBoost)
+        if (!result.ok) return reply.status(400).send({ "error": "Bad Request", "message": result.message })
+        const on = result.pool.teams.filter(t => t.enabled).length
+        return reply.send({ ...result.pool, message: on === 0
+            ? "Saved. No team is on, so co-op partners come from your parties as before."
+            : `Saved: ${on} team${on === 1 ? "" : "s"} on. The next co-op room draws its partners from the pool${on === 1 ? " (one team: the other partner comes from your parties)" : ""}. No game restart needed.` })
     })
 
     // reinstalled game: the next NEW guest login takes over this player's account: { playerId }

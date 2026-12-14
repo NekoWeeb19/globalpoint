@@ -1,0 +1,2555 @@
+{
+ "_note": "Starter co-op partner pool (dashboard: Co-op partner pool > Add starter teams; or Import teams with this file). Five teams per element, from community team guides: two Whale (the guide's build fully built: max uncap, Mana Boards 1+2, armaments at max level with their ability cores), two Moderate (uncap 2, Board 1, armaments at level 3, cores only where the guide names them) and one Weak (a budget version: no uncaps, no Mana Board, armaments at level 1, no cores). Weights: Whale and Moderate 10, Weak 4. Each team's leader (its first main unit) is the team's element; its supports can be any element, as in the guides (Sha Suzu and Owlbert go almost everywhere). Sources: worldflipper.wiki.gg Water/Thunder/Wind Team Templates, gamerjournalist.com World Flipper Fire/Light/Dark/Wind/Thunder builds, PocketGamer's tier list. Name matches: 'Spear of Change' is Flux Spear, 'Parade of Hundred Demons' is Nurarihyon, 'Old-Looking Staff' is Old Staff. '_who' and '_source' are for reading; the server goes by the ids. Checked by scripts/test_coop_partner_pool.mjs.",
+ "teams": [
+  {
+   "name": "Fire Whale · Clarisse skill dmg",
+   "enabled": true,
+   "weight": 10,
+   "element": 0,
+   "units": [
+    {
+     "id": 111003,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 311009,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 311005,
+     "uncap": 99,
+     "manaBoards": 2
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 161002,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 331011,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 211002,
+     "uncap": 99,
+     "manaBoards": 2
+    }
+   ],
+   "armaments": [
+    {
+     "id": 3030006,
+     "level": 5,
+     "augment": 0
+    },
+    {
+     "id": 5010011,
+     "level": 5,
+     "augment": 0
+    },
+    {
+     "id": 5010004,
+     "level": 5,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    3030006,
+    5010011,
+    5010004
+   ],
+   "_who": {
+    "main": [
+     "Clarisse",
+     "Enni",
+     "Jin"
+    ],
+    "unison": [
+     "Vyron",
+     "Sha Suzu",
+     "Bianca"
+    ],
+    "armaments": [
+     "Flux Spear",
+     "Heimdall's Sword",
+     "Ame-no-Habakiri"
+    ],
+    "cores": [
+     "Flux Spear",
+     "Heimdall's Sword",
+     "Ame-no-Habakiri"
+    ]
+   },
+   "_source": "gamerjournalist.com World Flipper team builds"
+  },
+  {
+   "name": "Fire Whale · Hanabi power flip",
+   "enabled": true,
+   "weight": 10,
+   "element": 0,
+   "units": [
+    {
+     "id": 211003,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 311009,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 111002,
+     "uncap": 99,
+     "manaBoards": 2
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 161002,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 311002,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 211002,
+     "uncap": 99,
+     "manaBoards": 2
+    }
+   ],
+   "armaments": [
+    {
+     "id": 3030006,
+     "level": 5,
+     "augment": 0
+    },
+    {
+     "id": 5080012,
+     "level": 5,
+     "augment": 0
+    },
+    {
+     "id": 100006,
+     "level": 1,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    3030006,
+    5080012,
+    100006
+   ],
+   "_who": {
+    "main": [
+     "Hanabi",
+     "Enni",
+     "Marina"
+    ],
+    "unison": [
+     "Vyron",
+     "Marnie",
+     "Bianca"
+    ],
+    "armaments": [
+     "Flux Spear",
+     "Mythical Shield",
+     "Nurarihyon"
+    ],
+    "cores": [
+     "Flux Spear",
+     "Mythical Shield",
+     "Nurarihyon"
+    ]
+   },
+   "_source": "gamerjournalist.com World Flipper team builds"
+  },
+  {
+   "name": "Fire Moderate · Marina power flip",
+   "enabled": true,
+   "weight": 10,
+   "element": 0,
+   "units": [
+    {
+     "id": 111002,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 311009,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 311005,
+     "uncap": 2,
+     "manaBoards": 1
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 111003,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 311002,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 211002,
+     "uncap": 2,
+     "manaBoards": 1
+    }
+   ],
+   "armaments": [
+    {
+     "id": 3030006,
+     "level": 3,
+     "augment": 0
+    },
+    {
+     "id": 5080012,
+     "level": 3,
+     "augment": 0
+    },
+    {
+     "id": 5010004,
+     "level": 3,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    null,
+    null,
+    null
+   ],
+   "_who": {
+    "main": [
+     "Marina",
+     "Enni",
+     "Jin"
+    ],
+    "unison": [
+     "Clarisse",
+     "Marnie",
+     "Bianca"
+    ],
+    "armaments": [
+     "Flux Spear",
+     "Mythical Shield",
+     "Ame-no-Habakiri"
+    ],
+    "cores": [
+     null,
+     null,
+     null
+    ]
+   },
+   "_source": "gamerjournalist.com World Flipper team builds"
+  },
+  {
+   "name": "Fire Moderate · Hanabi skill dmg",
+   "enabled": true,
+   "weight": 10,
+   "element": 0,
+   "units": [
+    {
+     "id": 211003,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 311009,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 311005,
+     "uncap": 2,
+     "manaBoards": 1
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 111003,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 331011,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 442004,
+     "uncap": 2,
+     "manaBoards": 1
+    }
+   ],
+   "armaments": [
+    {
+     "id": 5010011,
+     "level": 3,
+     "augment": 0
+    },
+    {
+     "id": 1060001,
+     "level": 3,
+     "augment": 0
+    },
+    {
+     "id": 100006,
+     "level": 1,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    null,
+    null,
+    null
+   ],
+   "_who": {
+    "main": [
+     "Hanabi",
+     "Enni",
+     "Jin"
+    ],
+    "unison": [
+     "Clarisse",
+     "Sha Suzu",
+     "Owlbert"
+    ],
+    "armaments": [
+     "Heimdall's Sword",
+     "Old Staff",
+     "Nurarihyon"
+    ],
+    "cores": [
+     null,
+     null,
+     null
+    ]
+   },
+   "_source": "gamerjournalist.com World Flipper team builds"
+  },
+  {
+   "name": "Fire Weak · Clarisse budget",
+   "enabled": true,
+   "weight": 4,
+   "element": 0,
+   "units": [
+    {
+     "id": 111003,
+     "uncap": 0,
+     "manaBoards": 0
+    },
+    {
+     "id": 311009,
+     "uncap": 0,
+     "manaBoards": 0
+    },
+    {
+     "id": 311005,
+     "uncap": 0,
+     "manaBoards": 0
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 211005,
+     "uncap": 0,
+     "manaBoards": 0
+    },
+    {
+     "id": 311001,
+     "uncap": 0,
+     "manaBoards": 0
+    },
+    {
+     "id": 311008,
+     "uncap": 0,
+     "manaBoards": 0
+    }
+   ],
+   "armaments": [
+    {
+     "id": 3030006,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 1060001,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 5010011,
+     "level": 1,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    null,
+    null,
+    null
+   ],
+   "_who": {
+    "main": [
+     "Clarisse",
+     "Enni",
+     "Jin"
+    ],
+    "unison": [
+     "Clyde",
+     "Lilial",
+     "Gilasrad"
+    ],
+    "armaments": [
+     "Flux Spear",
+     "Old Staff",
+     "Heimdall's Sword"
+    ],
+    "cores": [
+     null,
+     null,
+     null
+    ]
+   },
+   "_source": "gamerjournalist.com World Flipper team builds; the Clarisse build with its cheaper alternates"
+  },
+  {
+   "name": "Water Whale · Alice float",
+   "enabled": true,
+   "weight": 10,
+   "element": 1,
+   "units": [
+    {
+     "id": 221004,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 121001,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 121004,
+     "uncap": 99,
+     "manaBoards": 2
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 221002,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 141005,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 151006,
+     "uncap": 99,
+     "manaBoards": 2
+    }
+   ],
+   "armaments": [
+    {
+     "id": 5030011,
+     "level": 5,
+     "augment": 0
+    },
+    {
+     "id": 5030005,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 5030017,
+     "level": 5,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    5030017,
+    5030017,
+    5030017
+   ],
+   "_who": {
+    "main": [
+     "Alice",
+     "Sonia",
+     "Cipher"
+    ],
+    "unison": [
+     "Liesel",
+     "Shywe",
+     "Bulleta"
+    ],
+    "armaments": [
+     "Spear of Okeanos",
+     "Maltet",
+     "Poseidon's Spear"
+    ],
+    "cores": [
+     "Poseidon's Spear",
+     "Poseidon's Spear",
+     "Poseidon's Spear"
+    ]
+   },
+   "_source": "worldflipper.wiki.gg team templates"
+  },
+  {
+   "name": "Water Whale · NY Ellya skill dmg",
+   "enabled": true,
+   "weight": 10,
+   "element": 1,
+   "units": [
+    {
+     "id": 121003,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 321009,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 331011,
+     "uncap": 99,
+     "manaBoards": 2
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 231001,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 151002,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 221002,
+     "uncap": 99,
+     "manaBoards": 2
+    }
+   ],
+   "armaments": [
+    {
+     "id": 5020017,
+     "level": 5,
+     "augment": 0
+    },
+    {
+     "id": 5030011,
+     "level": 5,
+     "augment": 0
+    },
+    {
+     "id": 5060015,
+     "level": 5,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    5030011,
+    5030011,
+    1060001
+   ],
+   "_who": {
+    "main": [
+     "Ellya (New Year)",
+     "Faf",
+     "Sha Suzu"
+    ],
+    "unison": [
+     "Rams",
+     "Razelt",
+     "Liesel"
+    ],
+    "armaments": [
+     "Whitetail's Axe",
+     "Spear of Okeanos",
+     "Eldtide Staff"
+    ],
+    "cores": [
+     "Spear of Okeanos",
+     "Spear of Okeanos",
+     "Old Staff"
+    ]
+   },
+   "_source": "worldflipper.wiki.gg team templates"
+  },
+  {
+   "name": "Water Moderate · Sharon power flip",
+   "enabled": true,
+   "weight": 10,
+   "element": 1,
+   "units": [
+    {
+     "id": 221006,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 121004,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 121001,
+     "uncap": 2,
+     "manaBoards": 1
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 141003,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 111005,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 151006,
+     "uncap": 2,
+     "manaBoards": 1
+    }
+   ],
+   "armaments": [
+    {
+     "id": 5070017,
+     "level": 3,
+     "augment": 0
+    },
+    {
+     "id": 5060016,
+     "level": 3,
+     "augment": 0
+    },
+    {
+     "id": 5030011,
+     "level": 3,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    5030011,
+    5030011,
+    5030011
+   ],
+   "_who": {
+    "main": [
+     "Sharon",
+     "Cipher",
+     "Sonia"
+    ],
+    "unison": [
+     "Murakumo",
+     "Noenne",
+     "Bulleta"
+    ],
+    "armaments": [
+     "Gauntlet of the Ancient King",
+     "Flamewing Staff",
+     "Spear of Okeanos"
+    ],
+    "cores": [
+     "Spear of Okeanos",
+     "Spear of Okeanos",
+     "Spear of Okeanos"
+    ]
+   },
+   "_source": "worldflipper.wiki.gg team templates"
+  },
+  {
+   "name": "Water Moderate · Klaus power flip",
+   "enabled": true,
+   "weight": 10,
+   "element": 1,
+   "units": [
+    {
+     "id": 321005,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 151006,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 321009,
+     "uncap": 2,
+     "manaBoards": 1
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 141003,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 111007,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 221002,
+     "uncap": 2,
+     "manaBoards": 1
+    }
+   ],
+   "armaments": [
+    {
+     "id": 5030005,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 5060015,
+     "level": 3,
+     "augment": 0
+    },
+    {
+     "id": 5030011,
+     "level": 3,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    5030011,
+    5100001,
+    5030011
+   ],
+   "_who": {
+    "main": [
+     "Klaus",
+     "Bulleta",
+     "Faf"
+    ],
+    "unison": [
+     "Murakumo",
+     "Rolf",
+     "Liesel"
+    ],
+    "armaments": [
+     "Maltet",
+     "Eldtide Staff",
+     "Spear of Okeanos"
+    ],
+    "cores": [
+     "Spear of Okeanos",
+     "Positron Shooter",
+     "Spear of Okeanos"
+    ]
+   },
+   "_source": "worldflipper.wiki.gg team templates"
+  },
+  {
+   "name": "Water Weak · Saar budget",
+   "enabled": true,
+   "weight": 4,
+   "element": 1,
+   "units": [
+    {
+     "id": 221007,
+     "uncap": 0,
+     "manaBoards": 0
+    },
+    {
+     "id": 221002,
+     "uncap": 0,
+     "manaBoards": 0
+    },
+    {
+     "id": 321007,
+     "uncap": 0,
+     "manaBoards": 0
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 221008,
+     "uncap": 0,
+     "manaBoards": 0
+    },
+    {
+     "id": 331011,
+     "uncap": 0,
+     "manaBoards": 0
+    },
+    {
+     "id": 351001,
+     "uncap": 0,
+     "manaBoards": 0
+    }
+   ],
+   "armaments": [
+    {
+     "id": 5070009,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 5060015,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 5030011,
+     "level": 1,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    null,
+    null,
+    null
+   ],
+   "_who": {
+    "main": [
+     "Saar",
+     "Liesel",
+     "Kaiyu"
+    ],
+    "unison": [
+     "Mordiaga",
+     "Sha Suzu",
+     "Corinna"
+    ],
+    "armaments": [
+     "The Hand of Orcus",
+     "Eldtide Staff",
+     "Spear of Okeanos"
+    ],
+    "cores": [
+     null,
+     null,
+     null
+    ]
+   },
+   "_source": "worldflipper.wiki.gg team templates"
+  },
+  {
+   "name": "Thunder Whale · Rams skill dmg",
+   "enabled": true,
+   "weight": 10,
+   "element": 2,
+   "units": [
+    {
+     "id": 231001,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 231002,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 331011,
+     "uncap": 99,
+     "manaBoards": 2
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 141003,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 131002,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 442004,
+     "uncap": 99,
+     "manaBoards": 2
+    }
+   ],
+   "armaments": [
+    {
+     "id": 5020017,
+     "level": 5,
+     "augment": 0
+    },
+    {
+     "id": 100006,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 1060001,
+     "level": 5,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    5020009,
+    1060001,
+    1060001
+   ],
+   "_who": {
+    "main": [
+     "Rams",
+     "Renoir",
+     "Sha Suzu"
+    ],
+    "unison": [
+     "Murakumo",
+     "Cagliostro",
+     "Owlbert"
+    ],
+    "armaments": [
+     "Whitetail's Axe",
+     "Nurarihyon",
+     "Old Staff"
+    ],
+    "cores": [
+     "Thor's Hammer",
+     "Old Staff",
+     "Old Staff"
+    ]
+   },
+   "_source": "worldflipper.wiki.gg team templates"
+  },
+  {
+   "name": "Thunder Whale · Rams damage-first",
+   "enabled": true,
+   "weight": 10,
+   "element": 2,
+   "units": [
+    {
+     "id": 231001,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 231002,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 331011,
+     "uncap": 99,
+     "manaBoards": 2
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 141003,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 231005,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 442004,
+     "uncap": 99,
+     "manaBoards": 2
+    }
+   ],
+   "armaments": [
+    {
+     "id": 5020017,
+     "level": 5,
+     "augment": 0
+    },
+    {
+     "id": 100006,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 1060001,
+     "level": 5,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    5020009,
+    1060001,
+    1060001
+   ],
+   "_who": {
+    "main": [
+     "Rams",
+     "Renoir",
+     "Sha Suzu"
+    ],
+    "unison": [
+     "Murakumo",
+     "Jay",
+     "Owlbert"
+    ],
+    "armaments": [
+     "Whitetail's Axe",
+     "Nurarihyon",
+     "Old Staff"
+    ],
+    "cores": [
+     "Thor's Hammer",
+     "Old Staff",
+     "Old Staff"
+    ]
+   },
+   "_source": "worldflipper.wiki.gg team templates; the wiki's note: Jay over Cagliostro for damage, losing the healer"
+  },
+  {
+   "name": "Thunder Moderate · Regis fever",
+   "enabled": true,
+   "weight": 10,
+   "element": 2,
+   "units": [
+    {
+     "id": 231003,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 331011,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 131004,
+     "uncap": 2,
+     "manaBoards": 1
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 131002,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 131001,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 231002,
+     "uncap": 2,
+     "manaBoards": 1
+    }
+   ],
+   "armaments": [
+    {
+     "id": 5020017,
+     "level": 3,
+     "augment": 0
+    },
+    {
+     "id": 100006,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 5020009,
+     "level": 3,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    5020009,
+    1060001,
+    1060001
+   ],
+   "_who": {
+    "main": [
+     "Regis",
+     "Sha Suzu",
+     "Metis"
+    ],
+    "unison": [
+     "Cagliostro",
+     "Inaho",
+     "Renoir"
+    ],
+    "armaments": [
+     "Whitetail's Axe",
+     "Nurarihyon",
+     "Thor's Hammer"
+    ],
+    "cores": [
+     "Thor's Hammer",
+     "Old Staff",
+     "Old Staff"
+    ]
+   },
+   "_source": "worldflipper.wiki.gg team templates"
+  },
+  {
+   "name": "Thunder Moderate · Rams comp",
+   "enabled": true,
+   "weight": 10,
+   "element": 2,
+   "units": [
+    {
+     "id": 231001,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 231002,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 331011,
+     "uncap": 2,
+     "manaBoards": 1
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 141003,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 231005,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 442004,
+     "uncap": 2,
+     "manaBoards": 1
+    }
+   ],
+   "armaments": [
+    {
+     "id": 5020017,
+     "level": 3,
+     "augment": 0
+    },
+    {
+     "id": 100006,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 1060001,
+     "level": 3,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    null,
+    null,
+    null
+   ],
+   "_who": {
+    "main": [
+     "Rams",
+     "Renoir",
+     "Sha Suzu"
+    ],
+    "unison": [
+     "Murakumo",
+     "Jay",
+     "Owlbert"
+    ],
+    "armaments": [
+     "Whitetail's Axe",
+     "Nurarihyon",
+     "Old Staff"
+    ],
+    "cores": [
+     null,
+     null,
+     null
+    ]
+   },
+   "_source": "gamerjournalist.com World Flipper team builds"
+  },
+  {
+   "name": "Thunder Weak · Rams budget",
+   "enabled": true,
+   "weight": 4,
+   "element": 2,
+   "units": [
+    {
+     "id": 231001,
+     "uncap": 0,
+     "manaBoards": 0
+    },
+    {
+     "id": 231002,
+     "uncap": 0,
+     "manaBoards": 0
+    },
+    {
+     "id": 331011,
+     "uncap": 0,
+     "manaBoards": 0
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 331012,
+     "uncap": 0,
+     "manaBoards": 0
+    },
+    {
+     "id": 321007,
+     "uncap": 0,
+     "manaBoards": 0
+    },
+    {
+     "id": 211002,
+     "uncap": 0,
+     "manaBoards": 0
+    }
+   ],
+   "armaments": [
+    {
+     "id": 5020017,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 1060001,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 1060001,
+     "level": 1,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    null,
+    null,
+    null
+   ],
+   "_who": {
+    "main": [
+     "Rams",
+     "Renoir",
+     "Sha Suzu"
+    ],
+    "unison": [
+     "Fiora",
+     "Kaiyu",
+     "Bianca"
+    ],
+    "armaments": [
+     "Whitetail's Axe",
+     "Old Staff",
+     "Old Staff"
+    ],
+    "cores": [
+     null,
+     null,
+     null
+    ]
+   },
+   "_source": "worldflipper.wiki.gg team templates; the Rams team with the wiki's alternates"
+  },
+  {
+   "name": "Wind Whale · Soushiro skill dmg",
+   "enabled": true,
+   "weight": 10,
+   "element": 3,
+   "units": [
+    {
+     "id": 241003,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 141002,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 331011,
+     "uncap": 99,
+     "manaBoards": 2
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 161002,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 241001,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 442004,
+     "uncap": 99,
+     "manaBoards": 2
+    }
+   ],
+   "armaments": [
+    {
+     "id": 5020017,
+     "level": 5,
+     "augment": 0
+    },
+    {
+     "id": 5050016,
+     "level": 5,
+     "augment": 0
+    },
+    {
+     "id": 5010004,
+     "level": 5,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    5050016,
+    5050016,
+    1060001
+   ],
+   "_who": {
+    "main": [
+     "Soushiro",
+     "Phiria",
+     "Sha Suzu"
+    ],
+    "unison": [
+     "Vyron",
+     "Mia",
+     "Owlbert"
+    ],
+    "armaments": [
+     "Whitetail's Axe",
+     "Death's Tomb",
+     "Ame-no-Habakiri"
+    ],
+    "cores": [
+     "Death's Tomb",
+     "Death's Tomb",
+     "Old Staff"
+    ]
+   },
+   "_source": "worldflipper.wiki.gg team templates"
+  },
+  {
+   "name": "Wind Whale · Celtie combo float",
+   "enabled": true,
+   "weight": 10,
+   "element": 3,
+   "units": [
+    {
+     "id": 141001,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 141002,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 341005,
+     "uncap": 99,
+     "manaBoards": 2
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 231001,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 241007,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 331011,
+     "uncap": 99,
+     "manaBoards": 2
+    }
+   ],
+   "armaments": [
+    {
+     "id": 5010022,
+     "level": 5,
+     "augment": 0
+    },
+    {
+     "id": 5050016,
+     "level": 5,
+     "augment": 0
+    },
+    {
+     "id": 5040009,
+     "level": 5,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    5010022,
+    5050016,
+    5050016
+   ],
+   "_who": {
+    "main": [
+     "Celtie",
+     "Phiria",
+     "Mew"
+    ],
+    "unison": [
+     "Rams",
+     "Lou",
+     "Sha Suzu"
+    ],
+    "armaments": [
+     "Death's Sword",
+     "Death's Tomb",
+     "Aeolian Bow"
+    ],
+    "cores": [
+     "Death's Sword",
+     "Death's Tomb",
+     "Death's Tomb"
+    ]
+   },
+   "_source": "worldflipper.wiki.gg team templates"
+  },
+  {
+   "name": "Wind Moderate · Soushiro comp",
+   "enabled": true,
+   "weight": 10,
+   "element": 3,
+   "units": [
+    {
+     "id": 241003,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 141002,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 331011,
+     "uncap": 2,
+     "manaBoards": 1
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 231001,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 241001,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 442004,
+     "uncap": 2,
+     "manaBoards": 1
+    }
+   ],
+   "armaments": [
+    {
+     "id": 5020017,
+     "level": 3,
+     "augment": 0
+    },
+    {
+     "id": 5060013,
+     "level": 3,
+     "augment": 0
+    },
+    {
+     "id": 4010014,
+     "level": 3,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    null,
+    null,
+    null
+   ],
+   "_who": {
+    "main": [
+     "Soushiro",
+     "Phiria",
+     "Sha Suzu"
+    ],
+    "unison": [
+     "Rams",
+     "Mia",
+     "Owlbert"
+    ],
+    "armaments": [
+     "Whitetail's Axe",
+     "Nether Khakkhara",
+     "Woodsprite Greatsword"
+    ],
+    "cores": [
+     null,
+     null,
+     null
+    ]
+   },
+   "_source": "gamerjournalist.com World Flipper team builds"
+  },
+  {
+   "name": "Wind Moderate · Celtie comp",
+   "enabled": true,
+   "weight": 10,
+   "element": 3,
+   "units": [
+    {
+     "id": 141001,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 141002,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 331011,
+     "uncap": 2,
+     "manaBoards": 1
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 161002,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 442006,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 442004,
+     "uncap": 2,
+     "manaBoards": 1
+    }
+   ],
+   "armaments": [
+    {
+     "id": 5020017,
+     "level": 3,
+     "augment": 0
+    },
+    {
+     "id": 5060013,
+     "level": 3,
+     "augment": 0
+    },
+    {
+     "id": 5010004,
+     "level": 3,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    null,
+    null,
+    null
+   ],
+   "_who": {
+    "main": [
+     "Celtie",
+     "Phiria",
+     "Sha Suzu"
+    ],
+    "unison": [
+     "Vyron",
+     "Kamaitachi",
+     "Owlbert"
+    ],
+    "armaments": [
+     "Whitetail's Axe",
+     "Nether Khakkhara",
+     "Ame-no-Habakiri"
+    ],
+    "cores": [
+     null,
+     null,
+     null
+    ]
+   },
+   "_source": "gamerjournalist.com World Flipper team builds"
+  },
+  {
+   "name": "Wind Weak · Soushiro budget",
+   "enabled": true,
+   "weight": 4,
+   "element": 3,
+   "units": [
+    {
+     "id": 241003,
+     "uncap": 0,
+     "manaBoards": 0
+    },
+    {
+     "id": 241002,
+     "uncap": 0,
+     "manaBoards": 0
+    },
+    {
+     "id": 331011,
+     "uncap": 0,
+     "manaBoards": 0
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 231001,
+     "uncap": 0,
+     "manaBoards": 0
+    },
+    {
+     "id": 221002,
+     "uncap": 0,
+     "manaBoards": 0
+    },
+    {
+     "id": 341009,
+     "uncap": 0,
+     "manaBoards": 0
+    }
+   ],
+   "armaments": [
+    {
+     "id": 5020017,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 5060013,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 4010015,
+     "level": 1,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    null,
+    null,
+    null
+   ],
+   "_who": {
+    "main": [
+     "Soushiro",
+     "Aurore",
+     "Sha Suzu"
+    ],
+    "unison": [
+     "Rams",
+     "Liesel",
+     "Jester"
+    ],
+    "armaments": [
+     "Whitetail's Axe",
+     "Nether Khakkhara",
+     "Calamity Blade"
+    ],
+    "cores": [
+     null,
+     null,
+     null
+    ]
+   },
+   "_source": "worldflipper.wiki.gg team templates"
+  },
+  {
+   "name": "Light Whale · Ellya skill dmg",
+   "enabled": true,
+   "weight": 10,
+   "element": 4,
+   "units": [
+    {
+     "id": 251003,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 331011,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 151002,
+     "uncap": 99,
+     "manaBoards": 2
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 251005,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 442004,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 251004,
+     "uncap": 99,
+     "manaBoards": 2
+    }
+   ],
+   "armaments": [
+    {
+     "id": 5020017,
+     "level": 5,
+     "augment": 0
+    },
+    {
+     "id": 100004,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 100002,
+     "level": 1,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    5020017,
+    100004,
+    100002
+   ],
+   "_who": {
+    "main": [
+     "Ellya",
+     "Sha Suzu",
+     "Razelt"
+    ],
+    "unison": [
+     "Keira",
+     "Owlbert",
+     "Finn"
+    ],
+    "armaments": [
+     "Whitetail's Axe",
+     "Canyon Consul",
+     "Memory Mirage"
+    ],
+    "cores": [
+     "Whitetail's Axe",
+     "Canyon Consul",
+     "Memory Mirage"
+    ]
+   },
+   "_source": "gamerjournalist.com World Flipper team builds"
+  },
+  {
+   "name": "Light Whale · Razelt & Orvelle",
+   "enabled": true,
+   "weight": 10,
+   "element": 4,
+   "units": [
+    {
+     "id": 151002,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 151006,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 151013,
+     "uncap": 99,
+     "manaBoards": 2
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 251005,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 442004,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 251004,
+     "uncap": 99,
+     "manaBoards": 2
+    }
+   ],
+   "armaments": [
+    {
+     "id": 5020017,
+     "level": 5,
+     "augment": 0
+    },
+    {
+     "id": 100004,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 100002,
+     "level": 1,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    1060001,
+    2070001,
+    1060001
+   ],
+   "_who": {
+    "main": [
+     "Razelt",
+     "Bulleta",
+     "Orvelle"
+    ],
+    "unison": [
+     "Keira",
+     "Owlbert",
+     "Finn"
+    ],
+    "armaments": [
+     "Whitetail's Axe",
+     "Canyon Consul",
+     "Memory Mirage"
+    ],
+    "cores": [
+     "Old Staff",
+     "Uninscribed Gauntlet",
+     "Old Staff"
+    ]
+   },
+   "_source": "built from PocketGamer's tier list top units with the light guide's armaments"
+  },
+  {
+   "name": "Light Moderate · Ellya comp",
+   "enabled": true,
+   "weight": 10,
+   "element": 4,
+   "units": [
+    {
+     "id": 251003,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 331011,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 151002,
+     "uncap": 2,
+     "manaBoards": 1
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 251005,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 442004,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 251004,
+     "uncap": 2,
+     "manaBoards": 1
+    }
+   ],
+   "armaments": [
+    {
+     "id": 5020017,
+     "level": 3,
+     "augment": 0
+    },
+    {
+     "id": 100004,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 100002,
+     "level": 1,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    null,
+    null,
+    null
+   ],
+   "_who": {
+    "main": [
+     "Ellya",
+     "Sha Suzu",
+     "Razelt"
+    ],
+    "unison": [
+     "Keira",
+     "Owlbert",
+     "Finn"
+    ],
+    "armaments": [
+     "Whitetail's Axe",
+     "Canyon Consul",
+     "Memory Mirage"
+    ],
+    "cores": [
+     null,
+     null,
+     null
+    ]
+   },
+   "_source": "gamerjournalist.com World Flipper team builds"
+  },
+  {
+   "name": "Light Moderate · Ellya + Yuna",
+   "enabled": true,
+   "weight": 10,
+   "element": 4,
+   "units": [
+    {
+     "id": 251003,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 331011,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 151002,
+     "uncap": 2,
+     "manaBoards": 1
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 251077,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 442004,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 251004,
+     "uncap": 2,
+     "manaBoards": 1
+    }
+   ],
+   "armaments": [
+    {
+     "id": 5020017,
+     "level": 3,
+     "augment": 0
+    },
+    {
+     "id": 1060001,
+     "level": 3,
+     "augment": 0
+    },
+    {
+     "id": 2070001,
+     "level": 3,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    null,
+    null,
+    null
+   ],
+   "_who": {
+    "main": [
+     "Ellya",
+     "Sha Suzu",
+     "Razelt"
+    ],
+    "unison": [
+     "Yuna",
+     "Owlbert",
+     "Finn"
+    ],
+    "armaments": [
+     "Whitetail's Axe",
+     "Old Staff",
+     "Uninscribed Gauntlet"
+    ],
+    "cores": [
+     null,
+     null,
+     null
+    ]
+   },
+   "_source": "gamerjournalist.com World Flipper team builds; the guide's alternate unison Yuna and its other listed armaments"
+  },
+  {
+   "name": "Light Weak · Ellya budget",
+   "enabled": true,
+   "weight": 4,
+   "element": 4,
+   "units": [
+    {
+     "id": 251003,
+     "uncap": 0,
+     "manaBoards": 0
+    },
+    {
+     "id": 331011,
+     "uncap": 0,
+     "manaBoards": 0
+    },
+    {
+     "id": 251004,
+     "uncap": 0,
+     "manaBoards": 0
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 351001,
+     "uncap": 0,
+     "manaBoards": 0
+    },
+    {
+     "id": 442004,
+     "uncap": 0,
+     "manaBoards": 0
+    },
+    {
+     "id": 221002,
+     "uncap": 0,
+     "manaBoards": 0
+    }
+   ],
+   "armaments": [
+    {
+     "id": 1060001,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 2070001,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 1060001,
+     "level": 1,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    null,
+    null,
+    null
+   ],
+   "_who": {
+    "main": [
+     "Ellya",
+     "Sha Suzu",
+     "Finn"
+    ],
+    "unison": [
+     "Corinna",
+     "Owlbert",
+     "Liesel"
+    ],
+    "armaments": [
+     "Old Staff",
+     "Uninscribed Gauntlet",
+     "Old Staff"
+    ],
+    "cores": [
+     null,
+     null,
+     null
+    ]
+   },
+   "_source": "gamerjournalist.com World Flipper team builds"
+  },
+  {
+   "name": "Dark Whale · Belsidia pierce",
+   "enabled": true,
+   "weight": 10,
+   "element": 5,
+   "units": [
+    {
+     "id": 161001,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 261003,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 361007,
+     "uncap": 99,
+     "manaBoards": 2
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 231006,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 331011,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 161002,
+     "uncap": 99,
+     "manaBoards": 2
+    }
+   ],
+   "armaments": [
+    {
+     "id": 5040014,
+     "level": 5,
+     "augment": 0
+    },
+    {
+     "id": 100006,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 5010004,
+     "level": 5,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    5040014,
+    100006,
+    5010004
+   ],
+   "_who": {
+    "main": [
+     "Belsidia",
+     "Marianne",
+     "Rebecca"
+    ],
+    "unison": [
+     "Mino",
+     "Sha Suzu",
+     "Vyron"
+    ],
+    "armaments": [
+     "The Fool's Bow",
+     "Nurarihyon",
+     "Ame-no-Habakiri"
+    ],
+    "cores": [
+     "The Fool's Bow",
+     "Nurarihyon",
+     "Ame-no-Habakiri"
+    ]
+   },
+   "_source": "gamerjournalist.com World Flipper team builds"
+  },
+  {
+   "name": "Dark Whale · Belsidia + Shirano",
+   "enabled": true,
+   "weight": 10,
+   "element": 5,
+   "units": [
+    {
+     "id": 161001,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 261003,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 361007,
+     "uncap": 99,
+     "manaBoards": 2
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 231006,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 331011,
+     "uncap": 99,
+     "manaBoards": 2
+    },
+    {
+     "id": 321006,
+     "uncap": 99,
+     "manaBoards": 2
+    }
+   ],
+   "armaments": [
+    {
+     "id": 5040014,
+     "level": 5,
+     "augment": 0
+    },
+    {
+     "id": 100006,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 100004,
+     "level": 1,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    5040014,
+    100006,
+    100004
+   ],
+   "_who": {
+    "main": [
+     "Belsidia",
+     "Marianne",
+     "Rebecca"
+    ],
+    "unison": [
+     "Mino",
+     "Sha Suzu",
+     "Shirano"
+    ],
+    "armaments": [
+     "The Fool's Bow",
+     "Nurarihyon",
+     "Canyon Consul"
+    ],
+    "cores": [
+     "The Fool's Bow",
+     "Nurarihyon",
+     "Canyon Consul"
+    ]
+   },
+   "_source": "gamerjournalist.com World Flipper team builds"
+  },
+  {
+   "name": "Dark Moderate · Belsidia comp",
+   "enabled": true,
+   "weight": 10,
+   "element": 5,
+   "units": [
+    {
+     "id": 161001,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 261003,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 361007,
+     "uncap": 2,
+     "manaBoards": 1
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 231006,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 331011,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 161002,
+     "uncap": 2,
+     "manaBoards": 1
+    }
+   ],
+   "armaments": [
+    {
+     "id": 5040014,
+     "level": 3,
+     "augment": 0
+    },
+    {
+     "id": 100006,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 5010004,
+     "level": 3,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    null,
+    null,
+    null
+   ],
+   "_who": {
+    "main": [
+     "Belsidia",
+     "Marianne",
+     "Rebecca"
+    ],
+    "unison": [
+     "Mino",
+     "Sha Suzu",
+     "Vyron"
+    ],
+    "armaments": [
+     "The Fool's Bow",
+     "Nurarihyon",
+     "Ame-no-Habakiri"
+    ],
+    "cores": [
+     null,
+     null,
+     null
+    ]
+   },
+   "_source": "gamerjournalist.com World Flipper team builds"
+  },
+  {
+   "name": "Dark Moderate · Arum comp",
+   "enabled": true,
+   "weight": 10,
+   "element": 5,
+   "units": [
+    {
+     "id": 261001,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 261003,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 361006,
+     "uncap": 2,
+     "manaBoards": 1
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 231006,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 331011,
+     "uncap": 2,
+     "manaBoards": 1
+    },
+    {
+     "id": 161002,
+     "uncap": 2,
+     "manaBoards": 1
+    }
+   ],
+   "armaments": [
+    {
+     "id": 5040014,
+     "level": 3,
+     "augment": 0
+    },
+    {
+     "id": 100006,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 5010004,
+     "level": 3,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    null,
+    null,
+    null
+   ],
+   "_who": {
+    "main": [
+     "Arum",
+     "Marianne",
+     "Dorothea"
+    ],
+    "unison": [
+     "Mino",
+     "Sha Suzu",
+     "Vyron"
+    ],
+    "armaments": [
+     "The Fool's Bow",
+     "Nurarihyon",
+     "Ame-no-Habakiri"
+    ],
+    "cores": [
+     null,
+     null,
+     null
+    ]
+   },
+   "_source": "gamerjournalist.com World Flipper team builds; the guide's alternates: Arum for Belsidia, Dorothea for Rebecca"
+  },
+  {
+   "name": "Dark Weak · Arum budget",
+   "enabled": true,
+   "weight": 4,
+   "element": 5,
+   "units": [
+    {
+     "id": 261001,
+     "uncap": 0,
+     "manaBoards": 0
+    },
+    {
+     "id": 261003,
+     "uncap": 0,
+     "manaBoards": 0
+    },
+    {
+     "id": 361004,
+     "uncap": 0,
+     "manaBoards": 0
+    }
+   ],
+   "unisonUnits": [
+    {
+     "id": 361005,
+     "uncap": 0,
+     "manaBoards": 0
+    },
+    {
+     "id": 331011,
+     "uncap": 0,
+     "manaBoards": 0
+    },
+    {
+     "id": 361007,
+     "uncap": 0,
+     "manaBoards": 0
+    }
+   ],
+   "armaments": [
+    {
+     "id": 1060001,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 1060001,
+     "level": 1,
+     "augment": 0
+    },
+    {
+     "id": 5010004,
+     "level": 1,
+     "augment": 0
+    }
+   ],
+   "souls": [
+    null,
+    null,
+    null
+   ],
+   "_who": {
+    "main": [
+     "Arum",
+     "Marianne",
+     "Shion"
+    ],
+    "unison": [
+     "Adil",
+     "Sha Suzu",
+     "Rebecca"
+    ],
+    "armaments": [
+     "Old Staff",
+     "Old Staff",
+     "Ame-no-Habakiri"
+    ],
+    "cores": [
+     null,
+     null,
+     null
+    ]
+   },
+   "_source": "gamerjournalist.com World Flipper team builds"
+  }
+ ]
+}

@@ -7,7 +7,7 @@ import { getAccountPlayers, getPlayerCharacterManaNodesSync, getPlayerCharacterS
 import { generateDataHeaders } from "../../utils";
 import { getCharacterDataSync, getCharacterManaNodesSync } from "../../lib/assets";
 import { clientSerializeDate } from "../../data/utils";
-import { addMissingBoardTwoBondTokensSync, givePlayerCharacterSync } from "../../lib/character";
+import { addMissingBoardTwoBondTokensSync, characterMaxOverLimits, givePlayerCharacterSync } from "../../lib/character";
 import { trackActiveMissionProgress } from "../../nya/activeMissionProgress";
 import { withMissionRewards } from "../../nya/mission";
 import { COUNTER_KINDS } from "../../lib/mission";
@@ -44,13 +44,8 @@ interface ReceiveBondTokenBody {
     viewer_id: number
 }
 
-export const characterMaxOverLimits: Record<number, number> = {
-    [1]: 12, // 1* max over limit count
-    [2]: 10, // 2* max over limit count
-    [3]: 8,  // 3* max over limit count 
-    [4]: 6,  // 4* max over limit count
-    [5]: 4,  // 5* max over limit count 
-}
+// the max uncaps per rarity live in src/lib/character.ts (co-op partner teams use them too)
+export { characterMaxOverLimits }
 
 const openManaBoardRequiredUncaps: Record<number, number> = {
     [1]: 10,

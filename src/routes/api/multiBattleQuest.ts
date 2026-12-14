@@ -10,7 +10,7 @@ import { unpack } from "msgpackr";
 import { getAccountPlayers, getSession } from "../../data/wdfpData";
 import { generateDataHeaders } from "../../utils";
 import { summonParty } from "../../lib/coop";
-import { coopHost, coopPlayerInfo, coopPort, coopSummonSeconds, createCoopRoom, deleteCoopRoom, getCoopRoom, getHostRoom, roomPartnerParties } from "../../nya/coop";
+import { clearRoomPartnerDraw, coopHost, coopPlayerInfo, coopPort, coopSummonSeconds, createCoopRoom, deleteCoopRoom, getCoopRoom, getHostRoom, roomPartnerParties } from "../../nya/coop";
 import { logHttp, notifyRoomDisbanded } from "../../coop/tcp";
 import { markActiveQuestCoop } from "./singleBattleQuest";
 import { CN_INTERNAL_HEADER, inCnRequest } from "../../lib/cnClient";
@@ -143,7 +143,7 @@ const routes = async (fastify: FastifyInstance) => {
         return ok(reply, body.viewer_id, room ? roomConnection(room, request.headers.host) : missingRoom(body.room_number))
     })
 
-    // COM partners: the player's own parties (src/lib/coop.ts pickPartnerParties)
+    // COM partners: the save's partner pool, then its own parties (src/nya/coop.ts roomPartnerParties)
     fastify.post("/summon", async (request: FastifyRequest, reply: FastifyReply) => {
         const body = request.body as { viewer_id: number, room_number: string }
         const playerId = await viewerPlayer(body.viewer_id)
@@ -158,13 +158,16 @@ const routes = async (fastify: FastifyInstance) => {
             if (!partner) return null
             return { "com_id": index + 1, "rank": info.rank, "party": summonParty(partner.party, room.cn ? "map" : "list"), "degree_id": info.degreeId }
         }
-        console.log(`[coop] Room ${room.roomNumber}: COM partners from parties ${partners.map(p => p.partyId).join(", ")}.`)
+        console.log(`[coop] Room ${room.roomNumber}: COM partners ${partners.map(p => p.label).join(", ")}.`)
         return ok(reply, body.viewer_id, { "mate1": mate(0), "mate2": mate(1) })
     })
 
     fastify.post("/share_room", async (request: FastifyRequest, reply: FastifyReply) => {
         const body = request.body as { viewer_id: number }
         if (await viewerPlayer(body.viewer_id) === null) return bad(reply)
+        // Recruit: the partners are drawn again (the pool's draw is random), then kept for /summon and EnterComs
+        const room = getHostRoom(Number(body.viewer_id))
+        if (room) clearRoomPartnerDraw(room)
         // summon_com_seconds: how long the game waits after Recruit before calling /summon
         return ok(reply, body.viewer_id, { "config": { ...SHARE_ROOM_CONFIG, "summon_com_seconds": coopSummonSeconds() } })
     })

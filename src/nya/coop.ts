@@ -16,6 +16,7 @@ import { CoopCharacter, CoopParty, CoopPlayerInfo, ManaNodeFormat, SavedParty, n
 import { getRankByPt } from "./player"
 import { questElement } from "../lib/quest"
 import { getCoopPartnerPicksSync } from "./coopPartnerPicks"
+import { drawPoolPartners, getCoopPartnerPoolSync } from "./coopPartnerPool"
 
 export interface CoopRoom {
     roomNumber: string
@@ -35,7 +36,25 @@ export interface CoopRoom {
     battleStarted: boolean
     /** Made from the CN client, which numbers some co-op messages differently (src/coop/tcp.ts). */
     cn: boolean
+    /**
+     * The COM partners drawn for this room, so /summon and EnterComs (src/coop/tcp.ts) get the same ones even though
+     * the pool's draw is random. Cleared on Recruit (share_room) and after PARTNER_DRAW_MS, so each recruit draws anew.
+     */
+    partnerDraw: { at: number, partners: CoopPartner[] } | null
 }
+
+/** A COM partner: its party, where it came from (saved party number, 0 for none) and the name shown in the room. */
+export interface CoopPartner {
+    partyId: number
+    party: CoopParty
+    label: string
+}
+
+const PARTNER_DRAW_MS = 2 * 60 * 1000
+
+/** Each player's latest co-op room partners (dashboard: Co-op partner pool, "Last co-op room"). Kept while the server runs. */
+const lastPartnerDraw = new Map<number, { at: string, room: string, partners: { label: string, fromPool: boolean }[] }>()
+export const getLastPartnerDraw = (playerId: number) => lastPartnerDraw.get(playerId) ?? null
 
 const rooms = new Map<string, CoopRoom>()
 let roomSequence = 16_000_000
@@ -59,6 +78,7 @@ export function createCoopRoom(hostViewerId: number, hostPlayerId: number, categ
         battleReady: new Set(),
         battleStarted: false,
         cn: inCnRequest(),
+        partnerDraw: null,
     }
     rooms.set(room.roomNumber, room)
     console.log(`[coop] Room ${room.roomNumber} created by viewer ${hostViewerId} (category ${category}, quest ${questId}, party ${partyId}).`)
@@ -191,19 +211,50 @@ export function strongestUnitsParty(playerId: number): CoopParty | null {
 }
 
 /**
- * The two partner parties for a room (see pickPartnerParties), loaded. A room without partners never starts its battle,
- * so when those can't be loaded the slots are filled from any other saved party with units, then the party in use, then
- * the player's strongest units (party id 0): the room always gets two.
+ * The two COM partners for a room: teams drawn from the save's partner pool first (src/nya/coopPartnerPool.ts), then
+ * the saved parties (see partnerParties). Drawn once per recruit and kept on the room, so every caller gets the same two.
  */
-export function roomPartnerParties(room: CoopRoom): { partyId: number, party: CoopParty }[] {
+export function roomPartnerParties(room: CoopRoom): CoopPartner[] {
+    if (room.partnerDraw && Date.now() - room.partnerDraw.at < PARTNER_DRAW_MS) return room.partnerDraw.partners
     // the stage's recommended element (undefined for stages without one, e.g. raids: the old order)
-    return partnerParties(room.hostPlayerId, room.partyId, questElement(room.category, room.questId))
+    const stageElement = questElement(room.category, room.questId)
+    const partners = partnerParties(room.hostPlayerId, room.partyId, stageElement, { cn: room.cn })
+    room.partnerDraw = { at: Date.now(), partners }
+    lastPartnerDraw.set(room.hostPlayerId, { at: new Date().toISOString(), room: room.roomNumber, partners: partners.map(p => ({ label: p.label, fromPool: p.partyId === 0 && p.label !== "best units" })) })
+    // where the partners came from, for bug reports (the companion's Save logs)
+    const pool = getCoopPartnerPoolSync(room.hostPlayerId)
+    const on = pool.teams.filter(t => t.enabled).length
+    const fromPool = partners.filter(p => p.partyId === 0 && p.label !== "best units").length
+    console.log(`[coop] Room ${room.roomNumber}: player ${room.hostPlayerId}'s partner pool has ${on} of ${pool.teams.length} team(s) on` +
+        ` (stage element ${stageElement ?? "none"}); ${fromPool} partner(s) from the pool, ${partners.length - fromPool} from saved parties.`)
+    return partners
 }
 
-export function partnerParties(playerId: number, currentPartyId: number, stageElement?: number): { partyId: number, party: CoopParty }[] {
+/** Forgets a room's drawn partners, so the next recruit draws again (share_room, Recruit). */
+export function clearRoomPartnerDraw(room: CoopRoom): void {
+    room.partnerDraw = null
+}
+
+const partyLabel = (partyId: number) => partyId ? `party ${partyId}` : "best units"
+
+/**
+ * The two partners: up to two teams drawn from the save's partner pool, then (for the slots left) the save's parties
+ * as before. A room without partners never starts its battle, so when those can't be loaded the slots are filled from
+ * any other saved party with units, then the party in use, then the player's strongest units (party id 0): the room
+ * always gets two.
+ */
+export function partnerParties(playerId: number, currentPartyId: number, stageElement?: number, options: { cn?: boolean, random?: () => number, pool?: boolean } = {}): CoopPartner[] {
+    const pooled: CoopPartner[] = options.pool === false ? []
+        : drawPoolPartners(playerId, stageElement, options.cn ?? false, options.random).map(p => ({ partyId: 0, party: p.party, label: p.name }))
+    if (pooled.length >= 2) return pooled
+    return [...pooled, ...savedPartnerParties(playerId, currentPartyId, stageElement)].slice(0, 2)
+}
+
+/** The two partners from the save's own parties (pickPartnerParties), loaded, with the fallbacks above. */
+export function savedPartnerParties(playerId: number, currentPartyId: number, stageElement?: number): CoopPartner[] {
     const saved = savedParties(playerId)
-    const load = (partyId: number) => ({ partyId, party: loadCoopParty(playerId, partyId) })
-    const loaded = (p: { partyId: number, party: CoopParty | null }): p is { partyId: number, party: CoopParty } =>
+    const load = (partyId: number) => ({ partyId, party: loadCoopParty(playerId, partyId), label: partyLabel(partyId) })
+    const loaded = (p: { partyId: number, party: CoopParty | null, label: string }): p is CoopPartner =>
         p.party !== null && p.party.characters.some(c => c !== null)
     // the save's co-op partners picked on the dashboard (player page) come first
     const partners = pickPartnerParties(saved, currentPartyId, stageElement, getCoopPartnerPicksSync(playerId)).map(load).filter(loaded)
@@ -214,7 +265,7 @@ export function partnerParties(playerId: number, currentPartyId: number, stageEl
         .map(p => load(p.partyId)).filter(loaded)
     const current = [load(currentPartyId)].filter(loaded)
     const strongest = strongestUnitsParty(playerId)
-    const fill = [...others, ...current, ...(strongest ? [{ partyId: 0, party: strongest }] : [])]
+    const fill: CoopPartner[] = [...others, ...current, ...(strongest ? [{ partyId: 0, party: strongest, label: partyLabel(0) }] : [])]
     for (let i = 0; partners.length < 2 && fill.length > 0; i++) partners.push(fill[Math.min(i, fill.length - 1)])
     return partners
 }

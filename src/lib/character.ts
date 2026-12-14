@@ -63,6 +63,15 @@ export const characterExpCaps: Record<number, number[]> = {
     ],
 }
 
+/** The most uncaps (over limit steps) a unit of each rarity can have: the index of its last EXP cap above. */
+export const characterMaxOverLimits: Record<number, number> = {
+    [1]: 12, // 1* max over limit count
+    [2]: 10, // 2* max over limit count
+    [3]: 8,  // 3* max over limit count
+    [4]: 6,  // 4* max over limit count
+    [5]: 4,  // 5* max over limit count
+}
+
 /**
  * The same caps for the CN client. CN has one EXP curve for every rarity
  * (master/character/character_level, equal to global's 1-3* curve), so its 4* and 5* units reach each

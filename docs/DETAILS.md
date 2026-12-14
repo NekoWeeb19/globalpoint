@@ -58,7 +58,35 @@ COM partners' battles too.
 
 ## Co-op partners
 
-Your two COM partners in co-op are your own saved parties (any party group), never the party you play with:
+Your two COM partners in co-op come from the **Co-op partner pool** first, then your own saved parties.
+
+**The pool** (player page, **Co-op partner pool**) is your own list of teams, made of any units and armaments, owned
+or not. For each team you set its units (with uncap and Mana Boards: none, Board 1, or Boards 1+2), armaments (level
+and augment), souls, a **weight** (1-100), an element (Auto, from most of its main units, or set by hand) and On/Off.
+Each Recruit draws two different teams that are on, at random: a team with weight 20 is drawn twice as often as one
+with weight 10. On a stage with a recommended element, teams of that element have their weight multiplied by the
+**element boost** (3 by default). Units join at the highest level their uncap allows. The page shows each team's
+chance to be in a room for a stage of any element. The draw is kept for the room until the next Recruit, so the
+partners the game is given over HTTP (`/summon`) and over the battle connection are always the same two.
+
+**Add starter teams** puts 30 teams in the editor (`assets/coop_partner_pool_starter.json`), five per element, taken
+from community team guides (worldflipper.wiki.gg's team templates, gamerjournalist.com's element builds, PocketGamer's
+tier list), with their armaments and ability cores: two **whale** (fully built: max uncap, Mana Boards 1+2, armaments
+at max level, a core in every slot), two **moderate** (uncap 2, Board 1, armaments at level 3, cores only where the guide
+names them) and one **weak** (a budget version of a build: no uncaps, no Mana Board, armaments at level 1, no cores).
+Whale and moderate weigh 10, weak 4. A team's leader is its element; its supports can be any element, as in the guides.
+Nothing changes until you save the pool.
+
+**Sharing team lists:** **Export pool (file)** downloads the saved pool as `coop-partner-pool.json` (with each
+team's unit names, for reading). **Import teams (file)** loads a file like that into the editor: the server checks every
+team first and lists any it can't take (a unit this game doesn't have, say), then you choose to add the teams to the
+ones already in the editor or replace them (replacing also takes the file's element boost). It also takes the starter
+file, a bare list of teams, or a single team. Nothing changes until you save the pool, so new team lists never need an
+app update. The file format: `{ "format": "globalpoint-coop-pool", "version": 1, "elementBoost": 3, "teams": [...] }`,
+each team as the editor saves it (`name`, `enabled`, `weight`, `element`, `units`, `unisonUnits`, `armaments`, `souls`).
+
+With no team on, partners come from your parties as below; with one, the other partner does. Your parties are
+never the party you play with:
 0. Parties picked on the dashboard (player page, **Co-op partners**) come first, in the picked order. A picked
    party is skipped when it's the one you play with or has no units.
 1. Then parties whose name contains **NPC**. When the stage has a recommended element, NPC parties named
