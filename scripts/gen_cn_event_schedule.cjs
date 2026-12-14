@@ -1089,6 +1089,64 @@ async function main() {
             }
         }
         if (lined) console.log(`Event parts put on their events' dates: ${lined}`)
+        // Leftovers from before CN's launch (2021-10-26): an event CN ran after its launch whose part is still dated
+        // entirely before it (JP's dates) while the event's other rows in that table are CN's, or a part in a table the
+        // step above doesn't look at: Trial by Light's 4 phase missions (2020-10-31; event 2022-08-18), the Lightcrest
+        // Serpent exchange (all 40 items 2020-11-01 to 2021-03-01; event 2022-02-10, so its exchange was empty), quest 2
+        // of Shifting Tracks, Distant Worlds (2020-03-07; event 2024-03-07), help pages and home announcements (found
+        // 2026-12-14 auditing a phone build, D:\claude-work\prelaunch-audit). They're put on the event's dates: the
+        // first opens on its first day, the rest keep their spacing and length. Reruns go last, so a first run keeps
+        // its own parts. Then the event's currencies (item rows) whose use-by date is before CN's launch are kept
+        // usable until its exchange closes (Serpent tokens 2020-01-17, Carnival medals...).
+        const LAUNCH = parse("2021-10-26 00:00:00")
+        const SHOWN = parse("2013-01-01 00:00:00") // earlier = hidden on purpose (HIDDEN, NO_ART_DATES, CN's own pre-2013 dates)
+        const LEFTOVER = new Map([...LINEUP,
+            [fileOf("master/quest/event/advent_event_quest.orderedmap"), "quests"],
+            [fileOf("master/quest/event/story_event_single_quest.orderedmap"), "quests"],
+            [fileOf("master/quest/event/world_story_event_quest.orderedmap"), "quests"],
+            ["production/upload/85/8142ce3d4a07f9e4cc388045a5b29aa8cfc27e", "help page"],
+            // an event's first-time "how to play" intro (A Not-So-Silent Night, Maelstrom Spiritbeast, Hanifolk Carnival 1)
+            ["production/upload/68/f187ccb76e9cc852c48b3973df08f0ae61df8c", "how-to-play intro"],
+        ])
+        const ITEM_FILE = fileOf("master/item/item.orderedmap")
+        const spanOf = leaf => { const ds = (leaf.text.match(DATE) ?? []).map(parse).filter(ms => ms !== null && ms < FAR); return ds.length ? { first: Math.min(...ds), last: Math.max(...ds), count: ds.length } : null }
+        const isRerun = e => !!e.rerunOf || /\(Rerun\)$/.test(e.name ?? "")
+        let leftovers = 0, items = 0
+        for (const event of [...catalog.events].sort((a, b) => isRerun(a) - isRerun(b))) {
+            const window = cnWindows[event.key]
+            if (event.family === "gacha" || !window) continue
+            const start = Date.parse(window.start), end = Date.parse(window.end)
+            if (start < LAUNCH) continue
+            for (const [file, label] of LEFTOVER) {
+                const pick = (event.rows[file] ?? []).map(p => leafOf(file, p)).filter(leaf => leaf && !shifted.has(leaf))
+                    .map(leaf => ({ leaf, s: spanOf(leaf) })).filter(r => r.s && r.s.last < LAUNCH && r.s.first >= SHOWN)
+                if (pick.length === 0) continue
+                const from = Math.min(...pick.map(r => r.s.first)), shift = start - from
+                for (const { leaf } of pick) {
+                    R.setLeafText(leaf, leaf.text.replace(DATE, found => { const ms = parse(found); return ms === null || ms >= FAR ? found : format(ms + shift) }))
+                    shifted.add(leaf)
+                }
+                console.log(`${event.key} "${event.name}": its ${label} (${pick.length}, dated ${format(from).slice(0, 10)}, before CN's launch) put on its dates, ${format(start).slice(0, 10)}`)
+                leftovers++
+            }
+            // its currencies: usable until the event and its exchange are over
+            // the event's items, and the ones its exchange charges (CN's links for a shared event can leave its
+            // currencies out: Hanifolk Carnival 2's medals)
+            const shopLeaves = (event.rows[EVENT_SHOP_FILE] ?? []).map(p => leafOf(EVENT_SHOP_FILE, p)).filter(Boolean)
+            const costIds = shopLeaves.flatMap(leaf => { const c = R.splitCsv(leaf.text.split("\n")[0]); return [18, 20, 22, 24].map(i => c[i]).filter(v => /^\d+$/.test(v ?? "")) })
+            const itemRows = [...new Set([...(event.rows[ITEM_FILE] ?? []), ...costIds])].map(p => leafOf(ITEM_FILE, p)).filter(Boolean)
+            const stale = itemRows.filter(leaf => { const s = spanOf(leaf); return s && s.count >= 2 && s.last < LAUNCH && s.last >= SHOWN })
+            if (stale.length === 0) continue
+            const shopEnds = (event.rows[EVENT_SHOP_FILE] ?? []).map(p => leafOf(EVENT_SHOP_FILE, p)).filter(Boolean).map(spanOf).filter(Boolean).map(s => s.last)
+            const close = Math.max(end, ...shopEnds), wereUntil = Math.max(...stale.map(l => spanOf(l).last))
+            for (const leaf of stale) {
+                const last = spanOf(leaf).last
+                R.setLeafText(leaf, leaf.text.replace(DATE, found => parse(found) === last ? format(close) : found))
+            }
+            console.log(`${event.key} "${event.name}": ${stale.length} currency item(s) usable until ${format(close).slice(0, 10)} (were until ${format(wereUntil).slice(0, 10)})`)
+            items += stale.length
+        }
+        if (leftovers || items) console.log(`Pre-launch leftovers put on their events: ${leftovers} part(s), ${items} currency item(s)`)
         // A box summon's boxes (box.orderedmap, keyed by box summon id) have dates of their own, and the game counts a
         // box as unlocked only inside them: lined up above, Neon Skyline's box summon still had its boxes on JP's 2020
         // dates, so no box was open (C3425). Boxes that don't overlap their box summon's dates are put on them: the
