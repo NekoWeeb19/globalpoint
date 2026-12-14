@@ -366,6 +366,42 @@ function cnBannerCopies(mine, cn, cells, hiddenIds) {
         }
     }
     console.log(`Boss Battle menu bosses moved to their exchange's start: ${menuBossesMoved.length} (${menuBossesMoved.join(", ")})`)
+    // The Pu Lilie medal trade-in (Trading Post rows paid with medal 49100): each line-up opens with the Trial (ranking
+    // event) that brings it, on JP (line-up 1 and Trial by Water both 2020-08-21) and on global (2022-04-18, 06-28,
+    // 09-28, 12-24, 2023-03-13: line-ups 1-5 with Trials 1-5), and runs until the next line-up. CN's files and the fork
+    // keep JP's 2020-21 dates on line-ups 1-5 while CN's Trials ran 2022-06 to 2023-05, so the trade-in sold nothing
+    // from 2021-11-27 until CN's own line-up 6 (2023-09-07), with the Trials' medals piling up (a player's report,
+    // 2026-12-14). Line-ups dated before CN's launch take the Trials' CN starts in order (not reruns), back to back.
+    const tradeMoved = []
+    {
+        const SHOP = "master/shop/general_shop.orderedmap", FROM = 20, MEDAL = "49100", CN_LAUNCH = "2021-10-26"
+        const RANKING = "master/quest/event/ranking_event.orderedmap", RANKING_START = 18
+        if (!rawTables.has(SHOP)) await rawRow(SHOP, "")
+        if (!rawTables.has(RANKING)) await rawRow(RANKING, "")
+        const lineups = new Map() // start -> [{ key, from, until }]
+        for (const [key, recs] of rawTables.get(SHOP)) {
+            const r = recs[0]
+            if (recs.length !== 1 || !r.includes(MEDAL) || !DATE.test(r[FROM] ?? "")) continue
+            ;(lineups.get(r[FROM]) ?? lineups.set(r[FROM], []).get(r[FROM])).push({ key, from: r[FROM], until: r[FROM + 1] })
+        }
+        const starts = [...lineups.keys()].sort()
+        const old = starts.filter(s => s < CN_LAUNCH), firstOwn = starts.find(s => s >= CN_LAUNCH)
+        const trials = [...rawTables.get(RANKING)].filter(([key, recs]) => !key.includes("/") && Number(key) < 1000 && recs.length === 1)
+            .sort((a, b) => Number(a[0]) - Number(b[0]))
+            .map(([key, recs]) => tables[RANKING]?.[key]?.[String(RANKING_START)]?.[1] ?? recs[0][RANKING_START])
+        if (old.length > 0 && firstOwn && trials.length >= old.length && trials.slice(0, old.length).every(t => DATE.test(t) && t >= CN_LAUNCH && t < firstOwn)) {
+            const newStarts = trials.slice(0, old.length)
+            old.forEach((start, i) => {
+                const until = utcDate(utcMs(i + 1 < old.length ? newStarts[i + 1] : firstOwn) - 1000)
+                for (const row of lineups.get(start)) {
+                    if (tables[SHOP]?.[row.key]) continue
+                    ;(tables[SHOP] ??= {})[row.key] = { [String(FROM)]: [row.from, newStarts[i]], ...(DATE.test(row.until ?? "") ? { [String(FROM + 1)]: [row.until, until] } : {}) }
+                    tradeMoved.push(row.key)
+                }
+            })
+            console.log(`Pu Lilie trade-in line-ups put on their Trials' CN dates: ${old.length} (${tradeMoved.length} rows; ${newStarts.join(", ")}, until ${firstOwn})`)
+        } else console.log(`Pu Lilie trade-in left as it is: ${old.length} early line-up(s), ${trials.length} Trial(s), first CN line-up ${firstOwn ?? "none"}`)
+    }
     const copies = gachaRows ? cnBannerCopies(gachaRows.mine, gachaRows.cn, tables[GACHA] ??= {}, new Set(hidden.filter(h => h.startsWith(GACHA + " ")).map(h => h.slice(GACHA.length + 1)))) : []
     console.log(`summon banners run as CN's own copy: ${copies.length} (copies hidden)`)
     const sha = crypto.createHash("sha256")
