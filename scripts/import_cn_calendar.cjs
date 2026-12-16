@@ -366,6 +366,60 @@ function cnBannerCopies(mine, cn, cells, hiddenIds) {
         }
     }
     console.log(`Boss Battle menu bosses moved to their exchange's start: ${menuBossesMoved.length} (${menuBossesMoved.join(", ")})`)
+    // Boss Battle additions on CN's own dates, from CN's announcements (Bilibili posts, archive "B站动态", post id in
+    // the last column): the boss_battle_quest table (which the fork lacks) keeps JP's dates, so bosses CN added in
+    // 2022-23 opened years early, e.g. all six Serpents of The Descension on 2021-08/10 before CN's first Serpent event
+    // (a player's screenshot, 2026-12-16). [boss, difficulties, CN start, post]: difficulties 1-2 = the boss, 3-4 =
+    // "超级" (Adv+ and Expert, added together). A boss whose own rows move takes its coin exchange's earlier items along.
+    const BOSS_ADDED = [
+        [6, [3, 4], "2021-12-02 12:00:00", "598003797159968057"],   // 废墟魔像 超级 (Ancient Golem)
+        [3, [3, 4], "2021-12-23 12:00:00", "605796551470447526"],   // 不死王瑞西塔尔 超级 (Lich)
+        [9, [1, 2], "2022-01-13 12:00:00", "613589344424317068"],   // 潮汐巨妖 (Tidal Kraken)
+        [16, [1, 2], "2022-01-13 12:00:00", "613589344424317068"],  // Sec-5200Li
+        [12, [3, 4], "2022-01-27 12:00:00", "618784558343926587"],  // 诅咒弧魔艾基尔 超级 (Arch Accursed)
+        [14, [3, 4], "2022-02-24 12:00:00", "629174934632045470"],  // 白虎 超级 (Whitetail)
+        [10, [3, 4], "2022-03-17 12:00:00", "636967723360845849"],  // 寄居蟹船长 超级 (Hermit King)
+        [17, [3, 4], "2022-04-14 12:00:00", "647358116847943767"],  // 管理者 超级 (The Administrator)
+        [19, [1, 2], "2022-07-28 12:00:00", "686383911906836500"],  // 妖狐 (Nether Fox)
+        [5, [1, 2], "2022-08-18 12:00:00", "694202895574237185"],   // 废墟守卫·火 (Ignis Cryptkeeper)
+        [13, [1, 2], "2022-09-29 12:00:00", "709731362880356353"],  // 风将獠牙骑士 (Aero Cavalry)
+        [20, [2, 3], "2022-10-27 12:00:00", "720090798237941808"],  // 八岐大蛇 超级 (Orochi)
+        [2, [1, 2], "2022-11-24 12:00:00", "730567258560004146"],   // 雷霆树妖 (Lightning Hollow)
+        [16, [3, 4], "2023-03-02 12:00:00", "766893894429311033"],  // Sec-5200Li 超级
+        [19, [3, 4], "2023-04-13 12:00:00", "782433090399109126"],  // 妖狐 超级
+        [25, [1, 2, 3, 4], "2023-05-25 12:00:00", "798034129636556803"], // The Descension: Thunder (伊尔考普斯)
+        [26, [1, 2, 3, 4], "2023-05-25 12:00:00", "798034129636556803"], // Fire (伊萨巴迪卡)
+        [27, [1, 2, 3, 4], "2023-05-25 12:00:00", "798034129636556803"], // Water (伊劳德雷斯)
+        [13, [3, 4], "2023-06-16 12:00:00", "805811452123283544"],  // 风将獠牙骑士 超级
+        [28, [1, 2, 3, 4], "2023-07-06 12:00:00", "813604262013567158"], // The Descension: Wind (伊尔格拉乌)
+        [29, [1, 2, 3, 4], "2023-07-06 12:00:00", "813604262013567158"], // Light (伊尔梅塔雷)
+        [30, [1, 2, 3, 4], "2023-07-06 12:00:00", "813604262013567158"], // Dark (伊尔昂斯拉)
+    ]
+    const bossesDated = [], exchangeItemsDated = []
+    {
+        const categoryOf = {}
+        for (const [category, recs] of rawTables.get(BOSS_SHOP_CATEGORY)) if (recs[0]?.[SHOP_CATEGORY_BOSS]) categoryOf[recs[0][SHOP_CATEGORY_BOSS]] = category
+        for (const [boss, difficulties, start] of BOSS_ADDED) {
+            for (const d of difficulties) {
+                const key = `1/${boss}/${d}`, recs = rawTables.get(BOSS_QUEST).get(key)
+                if (!recs || recs.length !== 1 || !DATE.test(recs[0][BOSS_QUEST_START] ?? "") || recs[0][BOSS_QUEST_START] >= start) continue
+                ;(tables[BOSS_QUEST] ??= {})[key] = { [String(BOSS_QUEST_START)]: [recs[0][BOSS_QUEST_START], start] }
+                bossesDated.push(key)
+            }
+            if (!difficulties.includes(1)) continue
+            const category = categoryOf[String(boss)]
+            if (category === undefined) continue
+            for (const [key, recs] of rawTables.get(BOSS_SHOP)) {
+                const rec = recs[0]
+                if (recs.length !== 1 || rec[0] !== category || !DATE.test(rec[SHOP_FROM] ?? "") || rec[SHOP_FROM] >= start || tables[BOSS_SHOP]?.[key]) continue
+                // an item that also ended before the boss came stays as it is (it never shows)
+                if (DATE.test(rec[SHOP_FROM + 1] ?? "") && rec[SHOP_FROM + 1] < start) continue
+                ;(tables[BOSS_SHOP] ??= {})[key] = { [String(SHOP_FROM)]: [rec[SHOP_FROM], start] }
+                exchangeItemsDated.push(key)
+            }
+        }
+    }
+    console.log(`Boss Battle additions on CN's announced dates: ${bossesDated.length} rows, ${exchangeItemsDated.length} exchange items`)
     // The Pu Lilie medal trade-in (Trading Post rows paid with medal 49100): each line-up opens with the Trial (ranking
     // event) that brings it, on JP (line-up 1 and Trial by Water both 2020-08-21) and on global (2022-04-18, 06-28,
     // 09-28, 12-24, 2023-03-13: line-ups 1-5 with Trials 1-5), and runs until the next line-up. CN's files and the fork
