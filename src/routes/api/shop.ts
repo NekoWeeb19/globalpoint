@@ -17,6 +17,7 @@ import { unpack } from "msgpackr";
 import { addStaminaSync, currentPlayerStamina, realStaminaOn, staminaUserInfo } from "../../nya/stamina";
 import { STAMINA_OVERFLOW_MAX, STAMINA_RECOVERY_BEADS, STAMINA_RECOVERY_VALUE } from "../../lib/stamina";
 import { COUNTER_KINDS, CounterEvent } from "../../lib/mission";
+import { CAMPAIGN_CLOSED, campaignAllowsSync, getCampaignLineupSync, openCampaignSync, setCampaignLineupSync } from "../../nya/shopCampaigns";
 
 interface GetSalesListBody {
     equipment_enhancement_shop_category_ids: number[],
@@ -107,6 +108,11 @@ const routes = async (fastify: FastifyInstance) => {
         if (shopItemData === null) return reply.status(400).send({
             "error": "Bad Request",
             "message": "Shop item with specified id does not exist."
+        })
+        // an item of an item-selection campaign's line-up: only with that line-up picked (src/nya/shopCampaigns.ts)
+        if (!campaignAllowsSync(playerId, shopType, shopItemData)) return reply.status(400).send({
+            "error": "Bad Request",
+            "message": "This item belongs to a line-up the player didn't pick."
         })
 
         // keep track of various stats
@@ -326,6 +332,41 @@ const routes = async (fastify: FastifyInstance) => {
         })
     })
 
+    // CN item-selection campaigns (src/nya/shopCampaigns.ts): the line-up the player picked (null before a pick) ...
+    fastify.post("/get_campaign_lineup_id", async (request: FastifyRequest, reply: FastifyReply) => {
+        const body = request.body as { viewer_id: number, shop_type: number, campaign_id: number }
+        const viewerId = Number(body?.viewer_id), shopType = Number(body?.shop_type), campaignId = Number(body?.campaign_id)
+        if (isNaN(viewerId) || isNaN(shopType) || isNaN(campaignId)) return reply.status(400).send({ "error": "Bad Request", "message": "Invalid request body." })
+        const session = await getSession(viewerId.toString())
+        if (!session) return reply.status(400).send({ "error": "Bad Request", "message": "Invalid viewer id." })
+        const playerId = (await getAccountPlayers(session.accountId))[0]
+        const campaign = openCampaignSync(shopType, campaignId)
+        reply.header("content-type", "application/x-msgpack")
+        if (campaign === "closed") return reply.status(200).send({ "data_headers": generateDataHeaders({ viewer_id: viewerId, result_code: CAMPAIGN_CLOSED }), "data": {} })
+        if (campaign === null) return reply.status(400).send({ "error": "Bad Request", "message": `No item-selection campaign ${campaignId} for shop type ${shopType}.` })
+        return reply.status(200).send({
+            "data_headers": generateDataHeaders({ viewer_id: viewerId }),
+            "data": { "lineup_id": getCampaignLineupSync(playerId, shopType, campaignId) }
+        })
+    })
+
+    // ... and the pick (once per campaign; the same pick again is fine)
+    fastify.post("/set_campaign_lineup_id", async (request: FastifyRequest, reply: FastifyReply) => {
+        const body = request.body as { viewer_id: number, shop_type: number, campaign_id: number, lineup_id: number }
+        const viewerId = Number(body?.viewer_id), shopType = Number(body?.shop_type), campaignId = Number(body?.campaign_id), lineupId = Number(body?.lineup_id)
+        if (isNaN(viewerId) || isNaN(shopType) || isNaN(campaignId) || isNaN(lineupId)) return reply.status(400).send({ "error": "Bad Request", "message": "Invalid request body." })
+        const session = await getSession(viewerId.toString())
+        if (!session) return reply.status(400).send({ "error": "Bad Request", "message": "Invalid viewer id." })
+        const playerId = (await getAccountPlayers(session.accountId))[0]
+        const campaign = openCampaignSync(shopType, campaignId)
+        reply.header("content-type", "application/x-msgpack")
+        if (campaign === "closed") return reply.status(200).send({ "data_headers": generateDataHeaders({ viewer_id: viewerId, result_code: CAMPAIGN_CLOSED }), "data": {} })
+        if (campaign === null || !campaign.lineups.includes(lineupId)) return reply.status(400).send({ "error": "Bad Request", "message": `Line-up ${lineupId} isn't part of campaign ${campaignId}.` })
+        if (setCampaignLineupSync(playerId, shopType, campaignId, lineupId) === "taken") return reply.status(400).send({ "error": "Bad Request", "message": "A line-up was already picked for this campaign." })
+        console.log(`[shop] Player ${playerId}: picked line-up ${lineupId} of campaign ${campaignId} (shop type ${shopType}).`)
+        return reply.status(200).send({ "data_headers": generateDataHeaders({ viewer_id: viewerId }), "data": {} })
+    })
+
     fastify.post("/get_sales_list", async (request: FastifyRequest, reply: FastifyReply) => {
         const body = request.body as GetSalesListBody
 
@@ -389,7 +430,7 @@ const routes = async (fastify: FastifyInstance) => {
                 const from = deserializeClientDate(item.availableFrom)
                 const until = item.availableUntil === null ? null : deserializeClientDate(item.availableUntil)
 
-                if ((now >= from.getTime()) && (until === null || (until.getTime() > now))) {
+                if ((now >= from.getTime()) && (until === null || (until.getTime() > now)) && campaignAllowsSync(playerId, Number(shopType), item)) {
                     const counts = bought.get(`${shopType}:${itemId}`) ?? { today: 0, month: 0, total: 0 }
                     salesList.push({
                         "shop_item_id": Number(itemId),

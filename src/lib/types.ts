@@ -451,6 +451,9 @@ export interface ShopItem {
     availableUntil: string | null,
     stock: number
     userCost?: ShopItemUserCost
+    /** CN item-selection campaign (event shops); with a line-up, shown only once the player picked it */
+    campaign?: number
+    lineup?: number
 }
 
 export interface EventItemShopIdMapItem {

@@ -8,7 +8,7 @@
 // event shops follow moved events), dates converted from China time (UTC+8) to UTC.
 //
 //   node --env-file=.env scripts/gen_cn_shops.cjs
-//   -> assets/cn_shops.json { general, treasure, starGrain, bossCoin, bossCoinMap, eventItem, eventItemMap }
+//   -> assets/cn_shops.json { general, treasure, starGrain, bossCoin, bossCoinMap, eventItem, eventItemMap, campaigns }
 const fs = require("fs")
 const path = require("path")
 const R = require("./cdn_rows.cjs")
@@ -60,7 +60,7 @@ function item(c, at) {
 }
 
 ;(async () => {
-    const data = { general: {}, treasure: {}, starGrain: {}, bossCoin: {}, bossCoinMap: {}, eventItem: {}, eventItemMap: {} }
+    const data = { general: {}, treasure: {}, starGrain: {}, bossCoin: {}, bossCoinMap: {}, eventItem: {}, eventItemMap: {}, campaigns: {} }
     for (const [id, c] of Object.entries(await cnTable("master/shop/general_shop.orderedmap"))) data.general[id] = item(c, { cost: 12, reward: 29, from: 20, stock: 23, user: 9 })
     for (const [id, c] of Object.entries(await cnTable("master/shop/treasure_shop.orderedmap"))) data.treasure[id] = item(c, { cost: 10, reward: 24, from: 18, stock: 21, user: 7 })
     for (const [id, c] of Object.entries(await cnTable("master/shop/star_grain_shop.orderedmap"))) data.starGrain[id] = item(c, { cost: 10, reward: 25, from: 18, stock: 21, user: 7 })
@@ -71,9 +71,26 @@ function item(c, at) {
     }
     for (const [id, c] of Object.entries(await cnTable("master/shop/event_item_shop.orderedmap"))) {
         const eventType = Number(c[2]), eventId = Number(c[1])
-        ;((data.eventItem[eventType] ??= {})[eventId] ??= {})[id] = item(c, { cost: 18, reward: 32, from: 26, stock: 29 })
+        const shopItem = item(c, { cost: 18, reward: 32, from: 26, stock: 29 })
+        // an item-selection campaign (column 4) and the line-up it belongs to (column 5; none = shown with any)
+        if (/^\d+$/.test(c[4] ?? "")) shopItem.campaign = Number(c[4])
+        if (/^\d+$/.test(c[5] ?? "")) shopItem.lineup = Number(c[5])
+        ;((data.eventItem[eventType] ??= {})[eventId] ??= {})[id] = shopItem
         data.eventItemMap[id] = { eventType, eventId }
     }
+
+    // item-selection campaigns of event shops (the Abyss Beast exchange): "<shop type>:<campaign>" -> when a line-up
+    // can be picked (start to the exchange's close, UTC) and the line-ups it offers. The game asks
+    // shop/get_campaign_lineup_id when its exchange opens (src/routes/api/shop.ts).
+    for (const [id, c] of Object.entries(await cnTable("master/quest/event/event_shop_select_item_campaign.orderedmap").catch(() => ({})))) {
+        const dates = c.filter(v => /^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(v))
+        if (dates.length < 2) continue
+        data.campaigns[`4:${id}`] = { from: utc(dates[0]), until: utc(dates[dates.length - 1]), lineups: [] }
+    }
+    for (const [lineup, c] of Object.entries(await cnTable("master/quest/event/event_shop_select_item_campaign_lineup.orderedmap").catch(() => ({})))) {
+        data.campaigns[`4:${c[0]}`]?.lineups.push(Number(lineup))
+    }
+    console.log(`item-selection campaigns: ${Object.keys(data.campaigns).length} (${Object.values(data.campaigns).reduce((n, x) => n + x.lineups.length, 0)} line-ups)`)
 
     // check the layout on items both clients have (rewards and costs should mostly agree; dates differ)
     const same = (a, b) => JSON.stringify([a.costs, a.rewards]) === JSON.stringify([b.costs, b.rewards])

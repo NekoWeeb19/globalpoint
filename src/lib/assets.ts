@@ -489,6 +489,14 @@ interface CnShops {
     general: ShopItems, treasure: ShopItems, starGrain: ShopItems,
     bossCoin: BossCoinShopItems, bossCoinMap: Record<string, number>,
     eventItem: EventShopItems, eventItemMap: Record<string, EventItemShopIdMapItem>
+    /** "<shop type>:<campaign id>" -> when a line-up can be picked (UTC) and the line-ups offered */
+    campaigns?: Record<string, ShopCampaign>
+}
+export interface ShopCampaign { from: string, until: string, lineups: number[] }
+
+/** An item-selection campaign of the CN client's shops (scripts/gen_cn_shops.cjs), or null. */
+export function getShopCampaignSync(shopType: number, campaignId: number): ShopCampaign | null {
+    return cnShops()?.campaigns?.[`${shopType}:${campaignId}`] ?? null
 }
 const cnShopsFile = () => cnGeneratedFile("cn_shops.json")
 let cnShopsCache: { mtimeMs: number, data: CnShops } | null = null
