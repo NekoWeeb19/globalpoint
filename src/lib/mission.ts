@@ -270,6 +270,8 @@ export const COUNTER_KINDS = Object.freeze({
      * count big enough to clear them, so they complete at the first login of each reset period.
      */
     SOLO_AUTO_COMPLETE: 1999,
+    /** A vote in CN's character election (character_election/vote, src/nya/characterElection.ts). */
+    ELECTION_VOTE: 65,
     SINGLE_BATTLE_CLEAR: 12,
     MULTI_BATTLE_CLEAR: 14,
     /**

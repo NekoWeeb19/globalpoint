@@ -73,6 +73,26 @@ const routes = async (fastify: FastifyInstance) => {
             }
         })
     })
+
+    // CN calls these too (were 404s; found 2026-12-17 comparing the CN client's calls with this server's routes): an
+    // action on a co-op recruitment notice, and the log the game sends every attention_log_interval_seconds. Answered
+    // as the CN fork does: no priority scores, and the log is dropped.
+    fastify.post("/action", async (request: FastifyRequest, reply: FastifyReply) => {
+        const viewerId = Number((request.body as { viewer_id: number } | undefined)?.viewer_id)
+        if (!viewerId || isNaN(viewerId)) return reply.status(400).send({ "error": "Bad Request", "message": "Invalid request body." })
+        reply.header("content-type", "application/x-msgpack")
+        return reply.status(200).send({
+            "data_headers": generateDataHeaders({ viewer_id: viewerId }),
+            "data": { "priority_action_score": 0, "priority_playing_score": 0 }
+        })
+    })
+
+    fastify.post("/logger", async (request: FastifyRequest, reply: FastifyReply) => {
+        const viewerId = Number((request.body as { viewer_id: number } | undefined)?.viewer_id)
+        if (!viewerId || isNaN(viewerId)) return reply.status(400).send({ "error": "Bad Request", "message": "Invalid request body." })
+        reply.header("content-type", "application/x-msgpack")
+        return reply.status(200).send({ "data_headers": generateDataHeaders({ viewer_id: viewerId }), "data": {} })
+    })
 }
 
 export default routes;

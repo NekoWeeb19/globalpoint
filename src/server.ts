@@ -42,6 +42,7 @@ import rushEventApiPlugin from "./routes/api/rushEvent"
 import carnivalEventApiPlugin from "./routes/api/carnivalEvent"
 import passCardApiPlugin from "./routes/api/passCard"
 import growthFundApiPlugin from "./routes/api/growthFund"
+import characterElectionApiPlugin from "./routes/api/characterElection"
 import quest from "./routes/api/quest";
 import stubsApiPlugin from "./routes/api/stubs"
 import { startCoopServer } from "./coop/tcp"
@@ -248,6 +249,7 @@ fastify.register(carnivalEventApiPlugin, { prefix: `${apiPrefix}/carnival_event`
 // the CN client asks for "Pass_card/..." (capital P)
 fastify.register(passCardApiPlugin, { prefix: `${apiPrefix}/Pass_card` })
 fastify.register(growthFundApiPlugin, { prefix: `${apiPrefix}/growth_fund` })
+fastify.register(characterElectionApiPlugin, { prefix: `${apiPrefix}/character_election` })
 fastify.register(quest, { prefix: `${apiPrefix}/quest` })
 fastify.register(stubsApiPlugin, { prefix: apiPrefix })
 // calls only the CN client makes (Leiting login, CN tool calls, title-screen file check)

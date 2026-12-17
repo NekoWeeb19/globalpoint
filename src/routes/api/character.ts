@@ -61,6 +61,41 @@ const openManaBoardRequiredUncaps: Record<number, number> = {
 }
 
 const routes = async (fastify: FastifyInstance) => {
+    // locking a unit (CN: the lock on the unit screen). Was a 404 that sent the game back to the title (found
+    // 2026-12-17 comparing the CN client's calls with this server's routes); as the CN fork does it: the units' saved
+    // protection flag, and their entries back with it.
+    fastify.post("/set_protection", async (request: FastifyRequest, reply: FastifyReply) => {
+        const body = request.body as { viewer_id: number, character_ids: number[], protection: boolean }
+        const viewerId = Number(body?.viewer_id)
+        if (isNaN(viewerId) || !Array.isArray(body?.character_ids) || typeof body?.protection !== "boolean") return reply.status(400).send({
+            "error": "Bad Request",
+            "message": "Invalid request body."
+        })
+        const session = await getSession(viewerId.toString())
+        if (!session) return reply.status(400).send({ "error": "Bad Request", "message": "Invalid viewer id." })
+        const playerId = (await getAccountPlayers(session.accountId))[0]
+        if (isNaN(playerId) || getPlayerSync(playerId) === null) return reply.status(500).send({ "error": "Internal Server Error", "message": "No players bound to account." })
+        const characterList = []
+        for (const characterId of [...new Set(body.character_ids.map(Number))]) {
+            const character = getPlayerCharacterSync(playerId, characterId)
+            if (character === null) continue
+            const updateTime = new Date()
+            updatePlayerCharacterSync(playerId, characterId, { protection: body.protection, updateTime })
+            characterList.push({
+                "character_id": characterId,
+                "protection": body.protection,
+                "create_time": clientSerializeDate(character.joinTime),
+                "update_time": clientSerializeDate(updateTime),
+                "join_time": clientSerializeDate(character.joinTime)
+            })
+        }
+        reply.header("content-type", "application/x-msgpack")
+        return reply.status(200).send({
+            "data_headers": generateDataHeaders({ viewer_id: viewerId }),
+            "data": { "character_list": characterList, "mail_arrived": false }
+        })
+    })
+
     fastify.post("/set_illustration_settings", async (request: FastifyRequest, reply: FastifyReply) => {
         const body = request.body as SetIllustrationSettingsBody
 

@@ -9,6 +9,7 @@ import { generateDataHeaders, getServerDate } from "../../utils";
 import { insertActiveQuest } from "./singleBattleQuest";
 import { getPlayerRushEventEndlessBattleRankingSync, getRushEventEndlessBattleRankPlayedPartyListSync, getSerializedPlayerRushEventPlayedPartiesSync } from "../../lib/rush";
 import { clientSerializeDate } from "../../data/utils";
+import rushRankingRewards from "../../../assets/rush_event_ranking_reward_cn.json";
 
 interface SummaryBody {
     event_id: number,
@@ -513,6 +514,55 @@ const routes = async (fastify: FastifyInstance) => {
                 viewer_id: viewerId
             }),
             "data": []
+        })
+    })
+
+    // CN routes the game calls that weren't here (404 -> back to the title; found 2026-12-17 comparing the CN
+    // client's calls with this server's routes). Ported from the CN fork (startpoint-cn src/routes/api/rushEvent.ts).
+    // The endless battle's ranking rewards: the player's rank and the reward tier it falls in (CN's
+    // rush_event_ranking_reward, assets/rush_event_ranking_reward_cn.json: titles for ranks 2 and below).
+    fastify.post("/reward", async (request: FastifyRequest, reply: FastifyReply) => {
+        const body = request.body as { event_id: number, viewer_id: number }
+        const viewerId = Number(body?.viewer_id), eventId = Number(body?.event_id)
+        if (isNaN(viewerId) || isNaN(eventId)) return reply.status(400).send({ "error": "Bad Request", "message": "Invalid request body." })
+        const session = await getSession(viewerId.toString())
+        if (!session) return reply.status(400).send({ "error": "Bad Request", "message": "Invalid viewer id." })
+        const playerId = (await getAccountPlayers(session.accountId))[0]
+        if (isNaN(playerId)) return reply.status(500).send({ "error": "Internal Server Error", "message": "No player bound to account." })
+        const ranking = getPlayerRushEventEndlessBattleRankingSync(playerId, eventId) as { rank_number?: number } | null
+        const rankNumber = ranking?.rank_number ?? null
+        const tiers = (rushRankingRewards as Record<string, Record<string, { fromRank: number, toRank: number, kind: number, kindId: number, number: number }[]>>)[String(eventId)] ?? {}
+        const rewardList: { kind: number, kind_id: number, number: number }[] = []
+        if (rankNumber !== null && rankNumber > 0) for (const entries of Object.values(tiers)) {
+            const hit = entries.find(e => rankNumber >= e.fromRank && rankNumber <= e.toRank)
+            if (hit) rewardList.push({ kind: hit.kind, kind_id: hit.kindId, number: hit.number })
+        }
+        reply.header("content-type", "application/x-msgpack")
+        return reply.status(200).send({
+            "data_headers": generateDataHeaders({ viewer_id: viewerId }),
+            "data": { "rank_number": rankNumber, "ranking_reward": { "reward_list": rewardList, "status": 0 } }
+        })
+    })
+
+    // the endless battle's state: rounds and the parties already used
+    fastify.post("/endless_battle", async (request: FastifyRequest, reply: FastifyReply) => {
+        const body = request.body as { event_id: number, viewer_id: number }
+        const viewerId = Number(body?.viewer_id), eventId = Number(body?.event_id)
+        if (isNaN(viewerId) || isNaN(eventId)) return reply.status(400).send({ "error": "Bad Request", "message": "Invalid request body." })
+        const session = await getSession(viewerId.toString())
+        if (!session) return reply.status(400).send({ "error": "Bad Request", "message": "Invalid viewer id." })
+        const playerId = (await getAccountPlayers(session.accountId))[0]
+        if (isNaN(playerId)) return reply.status(500).send({ "error": "Internal Server Error", "message": "No player bound to account." })
+        const rushEventData = getPlayerRushEventSync(playerId, eventId)
+        const parties = rushEventData !== null ? getSerializedPlayerRushEventPlayedPartiesSync(playerId, eventId) : { endlessParties: null }
+        reply.header("content-type", "application/x-msgpack")
+        return reply.status(200).send({
+            "data_headers": generateDataHeaders({ viewer_id: viewerId }),
+            "data": {
+                "endless_battle_max_round": rushEventData?.endlessBattleMaxRound ?? null,
+                "endless_battle_next_round": rushEventData?.endlessBattleNextRound ?? 1,
+                "endless_battle_played_party_list": parties.endlessParties ?? null
+            }
         })
     })
 }
