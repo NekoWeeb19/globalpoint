@@ -450,6 +450,8 @@ async function main() {
     //   outside CN's get copies that carry on the same monthly loop (addTowerCopies, src/lib/towerRotation.ts).
     // the pop-up dialog table (its logical name isn't known; this is its stored path) and the dates that hide a row
     const GUIDE_DIALOGS = "production/upload/f3/5dbdf5b3c941d0a975bd5eabb5652fa411ebf9"
+    // the Trials' rank rewards the server pays (global's, scripts/gen_ranking.cjs)
+    const RANKING_GLOBAL = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "assets", "ranking_event.json"), "utf8")) } catch { return {} } })()
     const HIDDEN = ["2000-01-01 00:00:00", "2000-01-01 00:00:01"]
     // a unit banner without art: a week in 2011, before any save starts
     const NO_ART_DATES = ["2011-01-01 12:00:00", "2011-01-08 11:59:59"]
@@ -617,6 +619,23 @@ async function main() {
             return hideBannerWithoutPicture(c) || changed
         },
         [SECONDARY_BANNERS]: (key, c) => { const linked = PROMO.fixBanner(key, c); return hideBannerWithoutPicture(c) || linked },
+        // Trials 2-5 (Light, Wind, Thunder, Fire): CN cut their rank rewards to one ★5 ingot per tier, global gives a
+        // title, 5-50 Pu Lilie medals, beads and the ingot, as for Trial by Water. The server pays global's
+        // (assets/ranking_event.json), so the game's Rewards list showed less than it paid (a player's report,
+        // 2026-12-17; the user chose global's). Their rows are rebuilt from the same data, in CN's layout: slots of
+        // (kind, id, amount) from column 3, CN's title kind 7 (global 6), empty slots "(None)", "", "(None)".
+        [fileOf("master/quest/event/ranking_event_ranking_reward.orderedmap")]: (key, c) => {
+            if (!["2", "3", "4", "5"].includes(key)) return false
+            const tier = RANKING_GLOBAL.events?.[key]?.tiers?.find(t => String(t.id) === c[0])
+            if (!tier) return false
+            const slots = tier.rewards.map(r => [r.kind === 6 ? "7" : String(r.kind), r.id === undefined ? "" : String(r.id), String(r.amount)])
+            const SLOTS = Math.floor((c.length - 3) / 3)
+            if (slots.length > SLOTS) return false
+            const rebuilt = [...c.slice(0, 3), ...slots.flat(), ...Array.from({ length: SLOTS - slots.length }, () => ["(None)", "", "(None)"]).flat(), ...c.slice(3 + SLOTS * 3)]
+            if (rebuilt.join(",") === c.join(",")) return false
+            c.splice(0, c.length, ...rebuilt)
+            return true
+        },
         [GUIDE_DIALOGS]: (key, c) => {
             const i = c.findIndex(v => /^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(v))
             if (i < 0 || c[i] === HIDDEN[0]) return false
