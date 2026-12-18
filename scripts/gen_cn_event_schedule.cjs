@@ -967,6 +967,20 @@ async function main() {
         trees.set(file, tree)
     }
 
+    // Boss Coin Exchange items open when their coin can be earned (scripts/boss_coin_gates.cjs): e.g. Ancient Golem's
+    // purple-coin armaments wait for its Advanced+ and Expert (CN 2021-12-02), the only quests that drop that coin
+    {
+        const questFile = fileOf("master/quest/boss_battle_quest.orderedmap"), shopFile = fileOf("master/shop/boss_coin_shop.orderedmap")
+        const categoryFile = fileOf("master/shop/boss_coin_shop_category.orderedmap")
+        // (the category table isn't translated: CN's own copy, from the archives or a slim folder)
+        const categoryBuf = !trees.has(questFile) || !trees.has(shopFile) ? null
+            : await tableBuffer(categoryFile) ?? (await require("./cn_language.cjs").readCnOriginals(CN_DIR, [categoryFile])).get(categoryFile) ?? null
+        if (categoryBuf) {
+            const moved = require("./boss_coin_gates.cjs").gateBossShop(trees.get(questFile), trees.get(shopFile), R.decodeFile(categoryBuf), R)
+            console.log(`Boss Coin Exchange: ${moved.length} item(s) open with the quests that drop their coin`)
+        } else console.log("Boss Coin Exchange: not checked (its tables aren't in this update)")
+    }
+
     // the catalog names global's banner ids; CN gave some of global's banners new ids (usually
     // 10000 + the global id) and reused the old ids for its own reruns, so a banner is found by its
     // internal name (gacha column 0) when the same id is a different banner in CN. Global's names are
