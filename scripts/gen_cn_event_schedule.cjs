@@ -919,6 +919,25 @@ async function main() {
             console.log(`Date fixes: ${fixed} row(s) changed in ${file}`)
         }
         if (file === TOWER_QUESTS) console.log(addTowerCopies(tree))
+        // limited Boss Battle bosses (the Queens, Arch Guardian; scripts/limited_boss_runs.cjs): their quests take the
+        // dates of the run in effect at the game's date, so they're listed during the pick-ups CN featured them in
+        // (their rows hold only CN's last run). The server rebuilds when the run in effect changes (limitedBossState).
+        if (file === fileOf("master/quest/boss_battle_quest.orderedmap")) {
+            const LBR = require("./limited_boss_runs.cjs"), bosses = LBR.readRuns()
+            let dated = 0
+            for (const { path: keys, leaf } of R.leaves(tree)) {
+                if (keys.length !== 3 || keys[0] !== "1" || !bosses[keys[1]]) continue
+                const run = LBR.runAt(bosses[keys[1]], kitNow)
+                const end = leaf.text.endsWith("\n") ? "\n" : ""
+                const lines = R.splitCsvLines(leaf.text.replace(/\n$/, "")), c = R.splitCsv(lines[0])
+                if (!run || !/^\d{4}-/.test(c[5] ?? "") || !/^\d{4}-/.test(c[6] ?? "") || (c[5] === run[0] && c[6] === run[1])) continue
+                c[5] = run[0]; c[6] = run[1]
+                lines[0] = c.map(R.csvField).join(",")
+                R.setLeafText(leaf, lines.join("\n") + end)
+                dated++
+            }
+            console.log(`limited Boss Battle bosses: ${dated} quest row(s) on the run in effect (${LBR.runState(kitNow, bosses)})`)
+        }
         if (file === MB2_OPEN) {
             const dates = {}
             let kept = 0
@@ -1425,7 +1444,7 @@ async function main() {
     await build(version, tablesFrom, list)
     // an update in another language than English is never an "English copy" for a later switch back
     CL.recordLanguage(path.join(cdnDir(), "cn_patches"), version, language)
-    fs.writeFileSync(path.join(dataDir(), "cn_schedule_built.json"), JSON.stringify({ fingerprint, version, language, artLanguage, zhFixes: zhFixesNow, freePullCopyIds: builtFreePullCopyIds.sort((a, b) => a - b), kitState, customUnits: customUnits.map(u => u.id),
+    fs.writeFileSync(path.join(dataDir(), "cn_schedule_built.json"), JSON.stringify({ fingerprint, version, language, artLanguage, zhFixes: zhFixesNow, freePullCopyIds: builtFreePullCopyIds.sort((a, b) => a - b), kitState, limitedBossState: require("./limited_boss_runs.cjs").runState(kitNow), customUnits: customUnits.map(u => u.id),
         // units left out only because their files weren't there yet: the server rebuilds once a newer update is listed
         customWaitingForFiles: customWaiting, changedTables: [...new Set([...changes.rows.keys(), ...enemyTables, ...rateFiles.keys()])].sort() }))
     console.log(`CN schedule ${version}: ${events} event(s), ${moved} rows moved, ${campaignsMade}, ${list.length} files`)

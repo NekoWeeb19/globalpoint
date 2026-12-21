@@ -216,6 +216,7 @@ function checkCnScheduleMatches() {
     rebuildCnSchedule()
 }
 // eslint-disable-next-line @typescript-eslint/no-require-imports
+const LIMITED_BOSSES = require(path.join(__dirname, "..", "..", "scripts", "limited_boss_runs.cjs")) as { runState(nowMs: number): string }
 const KIT = require(path.join(__dirname, "..", "..", "scripts", "kit_dates.cjs")) as {
     readKits: (file: string) => unknown, kitState: (kits: unknown, nowMs: number) => string
 }
@@ -239,6 +240,13 @@ export function checkCnClockDependents() {
     const kits = existsSync(KIT_FILE) ? KIT.readKits(KIT_FILE) : null
     if ((built.kitState ?? "") !== KIT.kitState(kits, now)) {
         console.log("[cn] the game clock crossed a unit kit date: the CN game update is rebuilt")
+        rebuildCnSchedule()
+        return
+    }
+    // a limited Boss Battle boss (a Queen) has another run in effect: its quests take that run's dates
+    // (scripts/limited_boss_runs.cjs; an update built before this has no state and rebuilds once)
+    if ((built as { limitedBossState?: string }).limitedBossState !== LIMITED_BOSSES.runState(now)) {
+        console.log("[cn] the game clock moved to another run of a limited Boss Battle boss: the CN game update is rebuilt")
         rebuildCnSchedule()
         return
     }
