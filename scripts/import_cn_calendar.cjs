@@ -420,6 +420,31 @@ function cnBannerCopies(mine, cn, cells, hiddenIds) {
         }
     }
     console.log(`Boss Battle additions on CN's announced dates: ${bossesDated.length} rows, ${exchangeItemsDated.length} exchange items`)
+    // Step-up missions (成长任务): CN added them in its 2022-09-29 12:00 update (Bilibili post 710921914932002899,
+    // "实装「成长任务」功能"; preview 710535354988363874 on 09-27), but CN's files and the fork keep JP's 2020-11-27, so the
+    // whole board showed two years early, and its "clear a stage in The Haunt" mission (13070) opened The Haunt before
+    // CN's 2022-05-12 (a player's report, 2026-12-20). The board (active_mission_event 1, column 14) and its missions
+    // (active_mission rows "step_up_*", columns 60 and 62) open on CN's date.
+    const stepUpDated = []
+    {
+        const EVENT = "master/active_mission/active_mission_event.orderedmap", MISSIONS = "master/active_mission/active_mission.orderedmap"
+        const JP = "2020-11-27 12:00:00", CN = "2022-09-29 12:00:00"
+        if (!rawTables.has(EVENT)) await rawRow(EVENT, "")
+        if (!rawTables.has(MISSIONS)) await rawRow(MISSIONS, "")
+        const board = rawTables.get(EVENT).get("1")?.[0]
+        if (board?.[0] === "step_up_mission" && board[14] === JP && !tables[EVENT]?.["1"]) {
+            ;((tables[EVENT] ??= {})["1"] ??= {})["14"] = [JP, CN]
+            stepUpDated.push("event 1")
+        }
+        for (const [key, recs] of rawTables.get(MISSIONS)) {
+            const r = recs[0]
+            if (recs.length !== 1 || !String(r[3] ?? "").startsWith("step_up_") || tables[MISSIONS]?.[key]) continue
+            const cells = {}
+            for (const col of [60, 62]) if (r[col] === JP) cells[String(col)] = [JP, CN]
+            if (Object.keys(cells).length) { (tables[MISSIONS] ??= {})[key] = cells; stepUpDated.push(key) }
+        }
+    }
+    console.log(`Step-up missions on CN's 2022-09-29: ${stepUpDated.length} rows (board ${stepUpDated.includes("event 1") ? "included" : "not found"})`)
     // The Pu Lilie medal trade-in (Trading Post rows paid with medal 49100): each line-up opens with the Trial (ranking
     // event) that brings it, on JP (line-up 1 and Trial by Water both 2020-08-21) and on global (2022-04-18, 06-28,
     // 09-28, 12-24, 2023-03-13: line-ups 1-5 with Trials 1-5), and runs until the next line-up. CN's files and the fork
