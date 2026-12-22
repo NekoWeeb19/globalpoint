@@ -33,6 +33,8 @@ export interface ManaAwakeData {
     nodes: Record<string, Record<string, { slot: number, pedestal: number }>>
     costs: Record<string, Record<string, Record<string, { items: Record<string, number>, mana: number }>>>
     missions: Record<string, AwakeMission>
+    /** when CN opened awakening for each unit (ms) */
+    open?: Record<string, number>
 }
 
 const AWAKE_FILE = path.join(__dirname, "..", "..", "assets", "mana_awake_cn.json")

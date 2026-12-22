@@ -15,11 +15,18 @@
 //   episodes / all bond tokens), 23 required leader, 24 required party members, 25 required races,
 //   26 episode quest ids (kind 96); 19 the target missions of a "complete all" (kind 13).
 //
+// - Each unit has a date it can be awakened from (a table whose logical name isn't known, OPEN_TABLE): 18 units on
+//   2024-07-18 12:00 China time, when CN added the feature (Bilibili post 953905364514897920), and 18 on 2024-12-19
+//   (post 1010650474585522201). Written as "open" (ms), which the server checks (src/nya/manaAwake.ts).
+//
 //   node --env-file=.env scripts/gen_cn_mana_awake.cjs   -> assets/mana_awake_cn.json
 const fs = require("fs")
 const path = require("path")
 const R = require("./cdn_rows.cjs")
+const unzipper = require("unzipper")
 const { readCnTable } = require("./cn_read.cjs")
+const { cnZips } = require("./cn_archives.cjs")
+const OPEN_TABLE = "production/upload/f2/8f6638cdc6181aa3bebcdf6b94618cc32d3fa7"
 
 const OUT = path.join(__dirname, "..", "assets", "mana_awake_cn.json")
 const NONE = v => v === undefined || v === "" || v === "(None)"
@@ -56,6 +63,19 @@ const list = v => (NONE(v) ? undefined : String(v).split(",").map(x => x.trim())
         ids.forEach((id, i) => { items[id] = Number(counts[i]) })
         ;((costs[rarity] ??= {})[slot] ??= {})[ped] = { items, mana: Number(c[2]) }
     }
+
+    // when each unit can be awakened from (China time -> ms), from the newest copy of the table
+    const open = {}
+    for (const zip of cnZips().reverse()) {
+        const entry = (await unzipper.Open.file(zip)).files.find(e => e.path.split("\\").join("/") === OPEN_TABLE)
+        if (!entry) continue
+        for (const { path: keys, leaf } of R.leaves(R.decodeFile(await entry.buffer()))) {
+            const from = Date.parse(leaf.text.split(",")[0].replace(" ", "T") + "+08:00")
+            if (!isNaN(from)) open[keys[0]] = from
+        }
+        break
+    }
+    if (Object.keys(open).length === 0) throw new Error("the awakening date table wasn't found in the CN files")
 
     // awake missions
     const rewardRows = {}
@@ -100,8 +120,8 @@ const list = v => (NONE(v) ? undefined : String(v).split(",").map(x => x.trim())
         missions[id] = { name: c[2], text: c[3], rule, requirements, stages, ...(unlock ? { unlock } : {}) }
     }
 
-    fs.writeFileSync(OUT, JSON.stringify({ _note: "Built by scripts/gen_cn_mana_awake.cjs (CN node awakening + awake missions).", units, nodes, costs, missions }))
+    fs.writeFileSync(OUT, JSON.stringify({ _note: "Built by scripts/gen_cn_mana_awake.cjs (CN node awakening + awake missions).", units, nodes, costs, missions, open }))
     const kinds = {}
     for (const m of Object.values(missions)) kinds[m.rule.kind] = (kinds[m.rule.kind] ?? 0) + 1
-    console.log(`Wrote ${OUT}: ${Object.keys(nodes).length} units' board-1 nodes, ${Object.keys(missions).length} awake missions (kinds ${JSON.stringify(kinds)}), ${Object.values(missions).filter(m => m.unlock).length} unlocks`)
+    console.log(`Wrote ${OUT}: ${Object.keys(nodes).length} units' board-1 nodes, ${Object.keys(missions).length} awake missions (kinds ${JSON.stringify(kinds)}), ${Object.values(missions).filter(m => m.unlock).length} unlocks, ${Object.keys(open).length} units with a date`)
 })().catch(e => { console.error(e); process.exit(1) })

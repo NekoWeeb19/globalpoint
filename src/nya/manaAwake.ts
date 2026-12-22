@@ -9,6 +9,7 @@ import getDatabase, { Database } from "../data"
 import { getPlayerActiveMissionsSync, getPlayerCharactersManaNodesSync, getPlayerItemSync, getPlayerSync, updatePlayerItemSync, updatePlayerSync } from "../data/wdfpData"
 import { manaAwakeData } from "./activeMissionData"
 import { claimPlayerActiveMissionsSync } from "./activeMission"
+import { getServerDate } from "../utils"
 
 let tableReady = false
 function db() {
@@ -39,6 +40,10 @@ export function nodeAwakeLevelsSync(playerId: number): Record<string, Record<str
  * The awake level each unit has unlocked per board, from its finished "complete all" awake missions. Only for units
  * whose board 1 is complete: the missions count battles from the start (many are "clear any quest with the unit"), and
  * a unit sent as awakened with board 1 unfinished shows its board as learned, and Unlock All stops the game (C2326).
+ *
+ * And only from the date CN opened awakening for the unit (2024-07-18 or 2024-12-19): the missions count from the
+ * start of a save, so units could be awakened years early (a player's screenshot at a 2021 date, 2026-12-22). A unit
+ * with a node awakened already stays open, so a save that did it early, or went back in time, loses nothing.
  */
 export function awakeUnlocksSync(playerId: number): Record<string, Record<string, number>> {
     const data = manaAwakeData()
@@ -46,6 +51,8 @@ export function awakeUnlocksSync(playerId: number): Record<string, Record<string
     if (data === null) return out
     const saved = getPlayerActiveMissionsSync(playerId)
     const learnedNodes = getPlayerCharactersManaNodesSync(playerId)
+    const now = getServerDate().getTime(), awakened = nodeAwakeLevelsSync(playerId)
+    const isOpen = (unit: string) => now >= (data.open?.[unit] ?? 0) || Object.values(awakened[unit] ?? {}).some(level => level > 0)
     const boardOneComplete = (unit: string) => {
         const board = data.nodes[unit]
         if (!board) return false
@@ -56,7 +63,7 @@ export function awakeUnlocksSync(playerId: number): Record<string, Record<string
         if (!mission.unlock) continue
         const needed = Math.max(0, ...Object.values(mission.requirements))
         if ((saved[id]?.progress ?? 0) < needed || needed <= 0) continue
-        if (!boardOneComplete(String(mission.unlock.character))) continue
+        if (!isOpen(String(mission.unlock.character)) || !boardOneComplete(String(mission.unlock.character))) continue
         const levels = out[String(mission.unlock.character)] ??= {}
         levels[String(mission.unlock.board)] = Math.max(levels[String(mission.unlock.board)] ?? 0, mission.unlock.level)
     }

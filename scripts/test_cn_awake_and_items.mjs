@@ -27,6 +27,7 @@ try {
     const getDatabase = (await import(new URL("data/index.js", out))).default.default
     const W = await import(new URL("data/wdfpData.js", out))
     const M = await import(new URL("nya/manaAwake.js", out))
+    const U = await import(new URL("utils.js", out))
     const I = await import(new URL("lib/item.js", out))
     const itemRules = JSON.parse(fs.readFileSync(new URL("../assets/item_rules.json", import.meta.url), "utf8"))
     const awakeData = JSON.parse(fs.readFileSync(new URL("../assets/mana_awake_cn.json", import.meta.url), "utf8"))
@@ -47,6 +48,7 @@ try {
     const accountId = Number(db.prepare(`INSERT INTO accounts (app_id, first_login_time, idp_alias, idp_code, idp_id, reg_time, last_login_time, status)
         VALUES ('t', ?, 't', 't', 't', ?, ?, 'ok')`).run(now, now, now).lastInsertRowid)
     const playerId = W.insertDefaultPlayerSync(accountId).id
+    U.setServerTime(new Date("2025-01-01T00:00:00Z")) // after CN opened awakening for every unit (see the date checks below)
     const BIANCA = 211002, OTHER = 211001
     W.insertDefaultPlayerCharacterSync(playerId, BIANCA)
     W.insertDefaultPlayerCharacterSync(playerId, OTHER)
@@ -70,6 +72,27 @@ try {
     reply = [{ character_id: BIANCA, mana_board_awake: { "1": 2 } }]
     M.addManaBoardAwakeToCharacterList(playerId, reply)
     check("an entry that already has the field keeps it", reply[0].mana_board_awake["1"] === 2, reply[0])
+
+    // CN opened awakening on 2024-07-18 (18 units) and 2024-12-19 (18 more, Bianca among them)
+    const dates = Object.values(awakeData.open ?? {}), on = d => dates.filter(ms => ms === Date.parse(d)).length
+    check("36 units have a date: 18 + 18", dates.length === 36 && on("2024-07-18T04:00:00Z") === 18 && on("2024-12-19T04:00:00Z") === 18, dates.length)
+    const sent = () => { const r = list(); M.addManaBoardAwakeToCharacterList(playerId, r); return "mana_board_awake" in r[0] }
+    const nodes = Object.keys(awakeData.nodes[String(BIANCA)]).map(Number)
+    for (const id of [99, 70047]) W.givePlayerItemSync(playerId, id, 1000)
+    W.updatePlayerSync({ id: playerId, freeMana: 1000000 })
+    U.setServerTime(new Date("2021-11-25T00:00:00Z"))
+    check("at a 2021 date the unlock isn't sent", !sent())
+    check("and awakening a node is refused", M.awakeManaNodesSync(playerId, BIANCA, [nodes[0]], 1).ok === false)
+    check("nothing was paid", W.getPlayerItemSync(playerId, 99) === 1000, W.getPlayerItemSync(playerId, 99))
+    U.setServerTime(new Date("2024-12-19T03:59:59Z"))
+    check("a second before Bianca's date: still locked", !sent())
+    U.setServerTime(new Date("2024-12-19T04:00:00Z"))
+    check("from her date: unlocked", sent())
+    const first = M.awakeManaNodesSync(playerId, BIANCA, [nodes[0]], 1)
+    check("and a node can be awakened", first.ok === true, first)
+    U.setServerTime(new Date("2021-11-25T00:00:00Z"))
+    check("back in 2021 a unit already awakened stays open", sent() && M.awakeManaNodesSync(playerId, BIANCA, [nodes[1]], 1).ok === true)
+    U.setServerTime(new Date("2025-01-01T00:00:00Z"))
 
     M.addManaBoardAwakeToCharacterList(playerId, undefined)
     M.addManaBoardAwakeToCharacterList(playerId, [null, 5, { name: "no id" }])
