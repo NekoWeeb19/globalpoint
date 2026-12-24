@@ -2,7 +2,7 @@ import { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { deletePlayerRushEventPlayedPartyListSync, getAccountPlayers, getPlayerPartyGroupListSync, getPlayerRushEventSync, getPlayerSingleQuestProgressSync, getPlayerSync, getSession, insertPlayerQuestProgressSync, insertPlayerRushEventClearedFolderSync, insertPlayerRushEventPlayedPartySync, updatePlayerQuestProgressSync, updatePlayerRushEventSync, updatePlayerSync } from "../../data/wdfpData";
 import { getQuestFromCategorySync, getRushEventFolderClearRewards, getRushEventFolderLastRound } from "../../lib/assets";
 import { getCharactersEvolutionImgLevels, givePlayerCharactersExpSync } from "../../lib/character";
-import { questElement, givePlayerRewardsSync, givePlayerRewardSync, givePlayerScoreRewardsSync } from "../../lib/quest";
+import { latestEquipment, questElement, givePlayerRewardsSync, givePlayerRewardSync, givePlayerScoreRewardsSync } from "../../lib/quest";
 import { BattleQuest, EquipmentItemReward, PlayerRewardResult, QuestCategory, RewardType } from "../../lib/types";
 import { generateDataHeaders, epochOf, getServerDate, getServerTime } from "../../utils";
 import { RushEventBattleType, UserRushEventPlayedParty } from "../../data/types";
@@ -249,10 +249,11 @@ const routes = async (fastify: FastifyInstance) => {
             console.log(`[score attack] Player ${playerId}: quest ${questId} score ${body.score}, grade ${clearRank}, ${passed.length} new border(s)${items.size > 0 ? ` -> ${[...items].map(([id, n]) => `${n}x ${id}`).join(", ")}` : ""}.`)
         }
 
-        const clearReward = !questPreviouslyCompleted && questData.clearReward !== undefined ? givePlayerRewardSync(playerId, questData.clearReward) : null
+        // first-clear and SS rewards: only for a won battle
+        const clearReward = questAccomplished && !questPreviouslyCompleted && questData.clearReward !== undefined ? givePlayerRewardSync(playerId, questData.clearReward) : null
         // units that join on this stage, on the first clear
         const joined = !questPreviouslyCompleted && questAccomplished ? giveQuestJoinUnitsSync(playerId, questCategory, questId) : { character_list: [], joined_character_id_list: [] }
-        const sPlusClearReward = (clearRank === 5) && (questProgress?.clearRank !== 5) && (questData.sPlusReward !== undefined) ? givePlayerRewardSync(playerId, questData.sPlusReward) : null
+        const sPlusClearReward = questAccomplished && (clearRank === 5) && (questProgress?.clearRank !== 5) && (questData.sPlusReward !== undefined) ? givePlayerRewardSync(playerId, questData.sPlusReward) : null
         if (questAccomplished) {
             // update quest progress
             if (questPreviouslyCompleted) {
@@ -574,12 +575,24 @@ const routes = async (fastify: FastifyInstance) => {
                 "drop_additional_reward_ids": additionalDrops,
                 "drop_periodic_reward_ids": periodicResult?.drops ?? [],
                 ...(periodicResult !== null ? { "user_periodic_reward_point_list": periodicResult.points } : {}),
-                "equipment_list": [...scoreRewardsResult.equipment_list, ...(carnivalResult?.equipment_list ?? []), ...missionRewards.equipment_list],
+                // the first-clear and SS rewards count too: left out, a first-clear armament (the Kaleidoscope's hammers) was
+                // saved but not shown until something else named it (player report 2026-12-24)
+                "equipment_list": latestEquipment([
+                    ...(clearReward?.equipment_list ?? []),
+                    ...(sPlusClearReward?.equipment_list ?? []),
+                    ...scoreRewardsResult.equipment_list,
+                    ...(rushEventRewardsResult?.equipment_list ?? []),
+                    ...(carnivalResult?.equipment_list ?? []),
+                    ...missionRewards.equipment_list
+                ]),
                 "category_id": questCategory,
                 "start_time": dataHeaders['servertime'],
                 "is_multi": "single",
                 "quest_name": "",
                 "item_list": {
+                    // totals, in the order they were given: a later one of the same item wins
+                    ...(clearReward?.items ?? {}),
+                    ...(sPlusClearReward?.items ?? {}),
                     ...scoreRewardsResult.items,
                     ...(additionalResult?.items ?? {}),
                     ...(scoreAttackRewards?.items ?? {}),

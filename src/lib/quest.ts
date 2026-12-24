@@ -224,6 +224,16 @@ export function givePlayerScoreRewardsSync(
 }
 
 /**
+ * One entry per armament for a reply's equipment_list. Each entry carries the player's new stack, so when an armament
+ * was given more than once in a battle (first-clear reward and drop) the last entry is the right one.
+ */
+export function latestEquipment(list: Object[]): Object[] {
+    const byId = new Map<unknown, Object>()
+    for (const entry of list) byId.set((entry as { equipment_id?: unknown }).equipment_id, entry)
+    return [...byId.values()]
+}
+
+/**
  * Batch gives a specific player data an array of rewards.
  * 
  * @param playerId The ID of the player to reward.

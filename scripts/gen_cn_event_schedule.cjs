@@ -1194,6 +1194,11 @@ async function main() {
             // currencies out: Hanifolk Carnival 2's medals)
             const shopLeaves = (event.rows[EVENT_SHOP_FILE] ?? []).map(p => leafOf(EVENT_SHOP_FILE, p)).filter(Boolean)
             const costIds = shopLeaves.flatMap(leaf => { const c = R.splitCsv(leaf.text.split("\n")[0]); return [18, 20, 22, 24].map(i => c[i]).filter(v => /^\d+$/.test(v ?? "")) })
+            // ...and the ticket of a world story event's box summon (its row's column 14), which the catalog can leave out
+            // (The Poppet Princess's 30102)
+            const ownRow = event.family === "world_story_event" ? leafOf(WORLD_STORY_FILE, String(event.id)) : undefined
+            const boxRow = ownRow && leafOf(BOX_GACHA_FILE, R.splitCsv(ownRow.text.split("\n")[0])[14])
+            if (boxRow) costIds.push(R.splitCsv(boxRow.text.split("\n")[0])[2])
             const itemRows = [...new Set([...(event.rows[ITEM_FILE] ?? []), ...costIds])].map(p => leafOf(ITEM_FILE, p)).filter(Boolean)
             const stale = itemRows.filter(leaf => { const s = spanOf(leaf); return s && s.count >= 2 && s.last < LAUNCH && s.last >= SHOWN })
             if (stale.length === 0) continue
@@ -1232,6 +1237,29 @@ async function main() {
                 console.log(`box summon ${l.path[0]}: its ${boxes.length} boxes (dated ${format(from).slice(0, 10)}) put on its dates, ${format(own.first).slice(0, 10)}`)
             }
         }
+    }
+
+    // World story events' box summons (scripts/story_box_summons.cjs): open until the event's exchange closes, and a moved
+    // event takes its box summon, boxes and ticket along also when the catalog doesn't link them (The Poppet Princess's
+    // box summon 2 stayed on CN's dates, so opening it in the moved event stopped the game with C3425)
+    {
+        const S = require("./story_box_summons.cjs")
+        const files = { story: fileOf("master/quest/event/world_story_event.orderedmap"), boxGacha: fileOf("master/box_gacha/box_gacha.orderedmap"),
+            box: fileOf("master/box_gacha/box.orderedmap"), item: fileOf("master/item/item.orderedmap") }
+        if (Object.values(files).every(f => trees.has(f))) {
+            const tables = Object.fromEntries(Object.entries(files).map(([k, f]) => [k, trees.get(f)]))
+            for (const event of catalog.events.filter(e => e.family === "world_story_event")) {
+                const longer = S.keepOpenUntilExchangeCloses(tables, event.id, R)
+                if (longer.length) console.log(`${event.key} "${event.name}": its ${longer.join(", ")} open until its exchange closes`)
+                const rows = byEvent.get(event.key)?.rows
+                const box = rows && S.storyBox(tables, event.id, R)
+                if (!box) continue
+                const parts = [{ file: files.boxGacha, p: box.id }, ...box.boxes.map(b => ({ file: files.box, p: b.p })), ...(box.ticket ? [{ file: files.item, p: box.ticketId }] : [])]
+                const missing = parts.filter(x => !rows.some(r => r.file === x.file && r.p === x.p))
+                rows.push(...missing)
+                if (missing.length) console.log(`${event.key}: box summon ${box.id} moves with it (${missing.length} row(s) the catalog doesn't link)`)
+            }
+        } else console.log("Story events' box summons: not checked (their tables aren't in this update)")
     }
 
     let moved = 0, events = 0
