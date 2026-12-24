@@ -64,6 +64,16 @@ CN game files (~10 GB) from the [CN CDN 1.4.54 release](https://github.com/denni
 The [installation guide](docs/INSTALL.md) has every setup in full, every download with its size and
 checksum, and [how to update a PC server](docs/INSTALL.md#updating-the-server-on-a-pc).
 
+### Windows without an emulator
+
+**[GlobalPoint companion for Windows](https://github.com/jistingrid/globalpoint-companion-pc)** by jistingrid runs the
+game and the server directly on a Windows 10 or 11 PC (64-bit). You build the Windows game from the APK yourself, using the same
+downloads as above; its [README](https://github.com/jistingrid/globalpoint-companion-pc#readme) has the steps.
+
+It's a separate project, made and maintained by jistingrid and linked here with permission. It runs its own version of the
+GlobalPoint server, with some additions, so it can differ from this one or be behind it. Please report problems with it
+[on its own page](https://github.com/jistingrid/globalpoint-companion-pc/issues).
+
 ## Playing in Chinese (简体中文)
 
 Dashboard > **Game settings** > **Game language** > **简体中文**, then reopen the game. For the labels built into

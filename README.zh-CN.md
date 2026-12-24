@@ -50,6 +50,13 @@
 [CN CDN 1.4.54 release](https://github.com/dennis96292/.cdn/releases/tag/cdn-1.4.54) 中的国服官方游戏文件（约 10 GB）。
 [安装指南](docs/zh-CN/INSTALL.md) 里有每种方式的完整步骤、每个下载的大小和校验值，以及[如何更新电脑上的服务器](docs/zh-CN/INSTALL.md#更新电脑上的服务器)。
 
+### 在 Windows 上直接玩（不用模拟器）
+
+jistingrid 制作的 **[GlobalPoint companion for Windows](https://github.com/jistingrid/globalpoint-companion-pc)** 可以在 Windows 10 或 11（64 位）电脑上
+直接运行游戏和服务器。Windows 版游戏需要你用 APK 自己构建，所需的下载与上面相同；步骤见它的 [README](https://github.com/jistingrid/globalpoint-companion-pc#readme)（英文）。
+
+这是一个独立的项目，由 jistingrid 制作和维护，经其许可在此链接。它运行的是自己的 GlobalPoint 服务器版本，加入了一些内容，因此可能与本项目不同，或更新较慢。遇到问题请[在该项目的页面](https://github.com/jistingrid/globalpoint-companion-pc/issues)反馈。
+
 ## 中文游玩（简体中文）
 
 控制台 > **游戏设置** > **游戏语言** > **简体中文**，然后重新打开游戏。游戏应用内置的标签和带文字的图片，需要另外安装可选的
