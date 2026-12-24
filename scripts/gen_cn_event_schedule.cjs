@@ -719,6 +719,10 @@ async function main() {
     // scripts/gen_cn_star_grain_text.cjs): each product's own name and description
     const starGrainText = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "assets", "cn_star_grain_text.json"), "utf8")) } catch { return null } })()
     const starGrainTable = starGrainText ? fileOf(starGrainText.table) : null
+    // event shop rows whose English belonged to another item (assets/cn_event_shop_text.json,
+    // scripts/gen_cn_event_shop_text.cjs: A Not-So-Silent Night's shop showed "Sleighbell Buckler" on its tickets)
+    const eventShopText = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "assets", "cn_event_shop_text.json"), "utf8")) } catch { return null } })()
+    const eventShopTextTable = eventShopText ? fileOf(eventShopText.table) : null
     // voice actors CN's unit text leaves blank ("--") while global names them (assets/cn_voice_actors.json; the
     // Voices screen showed "VA --" for Azel)
     const voiceActors = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "assets", "cn_voice_actors.json"), "utf8")).rows } catch { return null } })()
@@ -726,7 +730,7 @@ async function main() {
     const custom = CU.readCustomUnits()
     for (const p of custom.problems) console.log(`Custom unit skipped: ${p}`)
     const customTables = CU.unitTables(custom.units)
-    const fileList = [...new Set([...Object.keys(catalog.tables), ...EOS_TABLES, ...Object.values(CAMPAIGN_TABLES), PASS_BANNER.banner, PASS_BANNER.pass, ...(globalItemTable ? [globalItemTable] : []), ...(starGrainTable ? [starGrainTable] : []), ...(voiceActorTable ? [voiceActorTable] : []), ...kitTables, ...CAL.FILES, ...Object.keys(STORY_FIXES), ...Object.keys(JP_TEXT_FIXES), MB2_OPEN, TOWER_QUESTS, ...Object.keys(DUNGEON_FIXES), ...customTables, ...changes.rows.keys(), ...enemyTables, ...rateFiles.keys(), ...lastChanged])].sort()
+    const fileList = [...new Set([...Object.keys(catalog.tables), ...EOS_TABLES, ...Object.values(CAMPAIGN_TABLES), PASS_BANNER.banner, PASS_BANNER.pass, ...(globalItemTable ? [globalItemTable] : []), ...(starGrainTable ? [starGrainTable] : []), ...(eventShopTextTable ? [eventShopTextTable] : []), ...(voiceActorTable ? [voiceActorTable] : []), ...kitTables, ...CAL.FILES, ...Object.keys(STORY_FIXES), ...Object.keys(JP_TEXT_FIXES), MB2_OPEN, TOWER_QUESTS, ...Object.keys(DUNGEON_FIXES), ...customTables, ...changes.rows.keys(), ...enemyTables, ...rateFiles.keys(), ...lastChanged])].sort()
     const featureFile = fileOf("master/gacha/gacha_feature_content.orderedmap")
     const cn = await cnFiles(new Set([...fileList, featureFile]))
     // art StarPoint's patches added (scripts/gen_cn_banner_art.cjs) counts too: their file names and
@@ -885,6 +889,10 @@ async function main() {
         if (file === starGrainTable) {
             const fixes = new Map(Object.entries(starGrainText.rows).map(([key, cols]) => [key, { cols }]))
             console.log(`Star Speck Exchange text: ${replaceRows(tree, fixes)} row(s) given their own product's English`)
+        }
+        if (file === eventShopTextTable) {
+            const fixes = new Map(Object.entries(eventShopText.rows).map(([key, cols]) => [key, { cols }]))
+            console.log(`Event shop text: ${replaceRows(tree, fixes)} row(s) given the English of the item they sell`)
         }
         if (EOS_TABLES.includes(file)) for (const { leaf } of R.leaves(tree)) {
             if (leaf.text.includes("2025-08-14 23:59:59")) R.setLeafText(leaf, leaf.text.split("2025-08-14 23:59:59").join("2199-12-31 23:59:59"))

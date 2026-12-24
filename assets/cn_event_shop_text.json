@@ -1,0 +1,1496 @@
+{
+ "_note": "Built by scripts/gen_cn_event_shop_text.cjs: English name (7), tag (6) and description (11) for event shop rows whose English copy belonged to another item.",
+ "table": "master/shop/event_item_shop.orderedmap",
+ "rows": {
+  "111": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "112": {
+   "6": "(None)",
+   "7": "10-Pull Armament Ticket",
+   "11": "Good for 10 pulls at the Armament Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "145": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "146": {
+   "6": "(None)",
+   "7": "10-Pull Armament Ticket",
+   "11": "Good for 10 pulls at the Armament Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "182": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "183": {
+   "6": "(None)",
+   "7": "10-Pull Armament Ticket",
+   "11": "Good for 10 pulls at the Armament Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "233": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "234": {
+   "6": "(None)",
+   "7": "10-Pull Armament Ticket",
+   "11": "Good for 10 pulls at the Armament Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "287": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "288": {
+   "6": "(None)",
+   "7": "10-Pull Armament Ticket",
+   "11": "Good for 10 pulls at the Armament Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "341": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "10000": {
+   "6": "[Daily Deal]",
+   "7": "[Daily Deal]Mars Element",
+   "11": "A huge jewel of crystalized fire.\nUsed mainly by fire units to advance on the Mana Board."
+  },
+  "10051": {
+   "6": "(None)",
+   "7": "Lilac Ilse Badika Denarius × 3",
+   "11": "A lilac denarius coin engraved with a relief of Ilse Badika. Popular with collectors and can be traded for items in the shop."
+  },
+  "203000": {
+   "6": "[Daily Deal]",
+   "7": "[Daily Deal]Jupiter Element",
+   "11": "A huge jewel of crystalized thunder.\nUsed mainly by thunder units to advance on the Mana Board."
+  },
+  "203001": {
+   "6": "(None)",
+   "7": "Summoning Ticket",
+   "11": "Good for 1 pull at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "203002": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "203003": {
+   "6": "(None)",
+   "7": "Armament Ticket",
+   "11": "Good for 1 pull at the Armament Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "203004": {
+   "6": "(None)",
+   "7": "3★ Astral Shard",
+   "11": "A fragment of an Astral Gem. Emits a faint pulse of power."
+  },
+  "203005": {
+   "6": "(None)",
+   "7": "4★ Astral Shard",
+   "11": "A fragment of an Astral Gem. Emits a faint pulse of power."
+  },
+  "203006": {
+   "6": "(None)",
+   "7": "5★ Astral Shard",
+   "11": "A fragment of an Astral Gem. Emits a faint pulse of power."
+  },
+  "203007": {
+   "6": "(None)",
+   "7": "Shadowflash Spear",
+   "11": "A fine trophy obtained through battle with the Shadowflash Serpent. The biting tip is fashioned from its horns."
+  },
+  "203008": {
+   "6": "(None)",
+   "7": "Shadowflash Spear",
+   "11": "A fine trophy obtained through battle with the Shadowflash Serpent. The biting tip is fashioned from its horns."
+  },
+  "203012": {
+   "6": "(None)",
+   "7": "Shadowflash Sword",
+   "11": "An exquisite trophy obtained through battle with the Shadowflash Serpent. Every time this blade cuts through the air, it summons a peal of thunder."
+  },
+  "203013": {
+   "6": "(None)",
+   "7": "Shadowflash Sword",
+   "11": "An exquisite trophy obtained through battle with the Shadowflash Serpent. Every time this blade cuts through the air, it summons a peal of thunder."
+  },
+  "203014": {
+   "6": "(None)",
+   "7": "Shadowflash Sword",
+   "11": "An exquisite trophy obtained through battle with the Shadowflash Serpent. Every time this blade cuts through the air, it summons a peal of thunder."
+  },
+  "203015": {
+   "6": "(None)",
+   "7": "Shadowflash Sword",
+   "11": "An exquisite trophy obtained through battle with the Shadowflash Serpent. Every time this blade cuts through the air, it summons a peal of thunder."
+  },
+  "203016": {
+   "6": "(None)",
+   "7": "Spark Element",
+   "11": "A small fragment of crystalized thunder.\nUsed mainly by thunder units to advance on the Mana Board."
+  },
+  "203017": {
+   "6": "(None)",
+   "7": "Zap Element",
+   "11": "A medium-sized cluster of crystalized thunder.\nUsed mainly by thunder units to advance on the Mana Board."
+  },
+  "203018": {
+   "6": "(None)",
+   "7": "Thunderbolt Element",
+   "11": "A large gem of crystalized thunder.\nUsed mainly by thunder units to advance on the Mana Board."
+  },
+  "203019": {
+   "6": "(None)",
+   "7": "Jupiter Element × 3",
+   "11": "A huge jewel of crystalized thunder.\nUsed mainly by thunder units to advance on the Mana Board."
+  },
+  "203020": {
+   "6": "(None)",
+   "7": "Jupiter Element × 3",
+   "11": "A huge jewel of crystalized thunder.\nUsed mainly by thunder units to advance on the Mana Board."
+  },
+  "203021": {
+   "6": "(None)",
+   "7": "Jupiter Element × 3",
+   "11": "A huge jewel of crystalized thunder.\nUsed mainly by thunder units to advance on the Mana Board."
+  },
+  "203022": {
+   "6": "(None)",
+   "7": "Breeze Element",
+   "11": "A small fragment of crystalized wind.\nUsed mainly by wind units to advance on the Mana Board."
+  },
+  "203023": {
+   "6": "(None)",
+   "7": "Gust Element",
+   "11": "A medium-sized cluster of crystalized wind.\nUsed mainly by wind units to advance on the Mana Board."
+  },
+  "213000": {
+   "6": "[Daily Deal]",
+   "7": "[Daily Deal]Mars Element",
+   "11": "A huge jewel of crystalized fire.\nUsed mainly by fire units to advance on the Mana Board."
+  },
+  "213001": {
+   "6": "(None)",
+   "7": "Summoning Ticket",
+   "11": "Good for 1 pull at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "213002": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "213003": {
+   "6": "(None)",
+   "7": "Armament Ticket",
+   "11": "Good for 1 pull at the Armament Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "213004": {
+   "6": "(None)",
+   "7": "3★ Astral Shard",
+   "11": "A fragment of an Astral Gem. Emits a faint pulse of power."
+  },
+  "213005": {
+   "6": "(None)",
+   "7": "4★ Astral Shard",
+   "11": "A fragment of an Astral Gem. Emits a faint pulse of power."
+  },
+  "213006": {
+   "6": "(None)",
+   "7": "5★ Astral Shard",
+   "11": "A fragment of an Astral Gem. Emits a faint pulse of power."
+  },
+  "213007": {
+   "6": "(None)",
+   "7": "Flamewing Gauntlet ",
+   "11": "A fine trophy obtained through battle with the Flamewing Serpent. Forged by flame, the fire within it rages unabated."
+  },
+  "213008": {
+   "6": "(None)",
+   "7": "Flamewing Gauntlet ",
+   "11": "A fine trophy obtained through battle with the Flamewing Serpent. Forged by flame, the fire within it rages unabated."
+  },
+  "213012": {
+   "6": "(None)",
+   "7": "Flamewing Staff ",
+   "11": "An exquisite trophy obtained through battle with the Flamewing Serpent. It smolders from the horn used to create it."
+  },
+  "213013": {
+   "6": "(None)",
+   "7": "Flamewing Staff ",
+   "11": "An exquisite trophy obtained through battle with the Flamewing Serpent. It smolders from the horn used to create it."
+  },
+  "213014": {
+   "6": "(None)",
+   "7": "Flamewing Staff ",
+   "11": "An exquisite trophy obtained through battle with the Flamewing Serpent. It smolders from the horn used to create it."
+  },
+  "213015": {
+   "6": "(None)",
+   "7": "Flamewing Staff ",
+   "11": "An exquisite trophy obtained through battle with the Flamewing Serpent. It smolders from the horn used to create it."
+  },
+  "213016": {
+   "6": "(None)",
+   "7": "Ember Element",
+   "11": "A small fragment of crystalized fire.\nUsed mainly by fire units to advance on the Mana Board."
+  },
+  "213017": {
+   "6": "(None)",
+   "7": "Flame Element",
+   "11": "A medium-sized cluster of crystalized fire.\nUsed mainly by fire units to advance on the Mana Board."
+  },
+  "213018": {
+   "6": "(None)",
+   "7": "Inferno Element",
+   "11": "A large gem of crystalized fire.\nUsed mainly by fire units to advance on the Mana Board."
+  },
+  "213019": {
+   "6": "(None)",
+   "7": "Mars Element × 3",
+   "11": "A huge jewel of crystalized fire.\nUsed mainly by fire units to advance on the Mana Board."
+  },
+  "213020": {
+   "6": "(None)",
+   "7": "Mars Element × 3",
+   "11": "A huge jewel of crystalized fire.\nUsed mainly by fire units to advance on the Mana Board."
+  },
+  "213021": {
+   "6": "(None)",
+   "7": "Mars Element × 3",
+   "11": "A huge jewel of crystalized fire.\nUsed mainly by fire units to advance on the Mana Board."
+  },
+  "213022": {
+   "6": "(None)",
+   "7": "Water Element",
+   "11": "A small fragment of crystalized water.\nUsed mainly by water units to advance on the Mana Board."
+  },
+  "213023": {
+   "6": "(None)",
+   "7": "Deluge Element",
+   "11": "A medium-sized cluster of crystalized water.\nUsed mainly by water units to advance on the Mana Board."
+  },
+  "213024": {
+   "6": "(None)",
+   "7": "Tidalwave Element",
+   "11": "A large gem of crystalized water.\nUsed mainly by water units to advance on the Mana Board."
+  },
+  "214001": {
+   "6": "(None)",
+   "7": "Summoning Ticket",
+   "11": "Good for 1 pull at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "214002": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "214003": {
+   "6": "(None)",
+   "7": "Armament Ticket",
+   "11": "Good for 1 pull at the Armament Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "214004": {
+   "6": "(None)",
+   "7": "3★ Astral Shard",
+   "11": "A fragment of an Astral Gem. Emits a faint pulse of power."
+  },
+  "214005": {
+   "6": "(None)",
+   "7": "4★ Astral Shard",
+   "11": "A fragment of an Astral Gem. Emits a faint pulse of power."
+  },
+  "214006": {
+   "6": "(None)",
+   "7": "5★ Astral Shard",
+   "11": "A fragment of an Astral Gem. Emits a faint pulse of power."
+  },
+  "214007": {
+   "6": "(None)",
+   "7": "Lightcrest Shield",
+   "11": "A fine trophy obtained through battle with the Lightcrest Serpent. Shining with the light of Ilma Talei, this shield guards not only against the bite of weapons, but also the barbs of hate."
+  },
+  "214008": {
+   "6": "(None)",
+   "7": "Lightcrest Shield",
+   "11": "A fine trophy obtained through battle with the Lightcrest Serpent. Shining with the light of Ilma Talei, this shield guards not only against the bite of weapons, but also the barbs of hate."
+  },
+  "214012": {
+   "6": "(None)",
+   "7": "Lightcrest Bow",
+   "11": "An exquisite trophy obtained through battle with the Lightcrest Serpent. This bow was crafted with the feathers of Ilma Talei, granting it a strange power."
+  },
+  "214013": {
+   "6": "(None)",
+   "7": "Lightcrest Bow",
+   "11": "An exquisite trophy obtained through battle with the Lightcrest Serpent. This bow was crafted with the feathers of Ilma Talei, granting it a strange power."
+  },
+  "214014": {
+   "6": "(None)",
+   "7": "Lightcrest Bow",
+   "11": "An exquisite trophy obtained through battle with the Lightcrest Serpent. This bow was crafted with the feathers of Ilma Talei, granting it a strange power."
+  },
+  "214015": {
+   "6": "(None)",
+   "7": "Flash Element",
+   "11": "A small fragment of crystalized light.\nUsed mainly by light units to advance on the Mana Board."
+  },
+  "214016": {
+   "6": "(None)",
+   "7": "Beam Element",
+   "11": "A medium-sized cluster of crystalized light.\nUsed mainly by light units to advance on the Mana Board."
+  },
+  "214017": {
+   "6": "(None)",
+   "7": "Luster Element",
+   "11": "A large gem of crystalized light.\nUsed mainly by light units to advance on the Mana Board."
+  },
+  "214018": {
+   "6": "(None)",
+   "7": "Sun Element × 3",
+   "11": "A huge jewel of crystalized light.\nUsed mainly by light units to advance on the Mana Board."
+  },
+  "214019": {
+   "6": "(None)",
+   "7": "Sun Element × 3",
+   "11": "A huge jewel of crystalized light.\nUsed mainly by light units to advance on the Mana Board."
+  },
+  "214020": {
+   "6": "(None)",
+   "7": "Sun Element × 3",
+   "11": "A huge jewel of crystalized light.\nUsed mainly by light units to advance on the Mana Board."
+  },
+  "214021": {
+   "6": "(None)",
+   "7": "Sun Element × 2",
+   "11": "A huge jewel of crystalized light.\nUsed mainly by light units to advance on the Mana Board."
+  },
+  "214022": {
+   "6": "(None)",
+   "7": "Shade Element",
+   "11": "A small fragment of crystalized darkness.\nUsed mainly by dark units to advance on the Mana Board."
+  },
+  "214023": {
+   "6": "(None)",
+   "7": "Dusk Element",
+   "11": "A medium-sized cluster of crystalized darkness.\nUsed mainly by dark units to advance on the Mana Board."
+  },
+  "214024": {
+   "6": "(None)",
+   "7": "Midnight Element",
+   "11": "A large gem of crystalized darkness.\nUsed mainly by dark units to advance on the Mana Board."
+  },
+  "214025": {
+   "6": "(None)",
+   "7": "Pluto Element × 3",
+   "11": "A huge jewel of crystalized darkness.\nUsed mainly by dark units to advance on the Mana Board."
+  },
+  "214026": {
+   "6": "(None)",
+   "7": "Pluto Element × 3",
+   "11": "A huge jewel of crystalized darkness.\nUsed mainly by dark units to advance on the Mana Board."
+  },
+  "214027": {
+   "6": "(None)",
+   "7": "Pluto Element × 3",
+   "11": "A huge jewel of crystalized darkness.\nUsed mainly by dark units to advance on the Mana Board."
+  },
+  "214028": {
+   "6": "(None)",
+   "7": "Staminade Flask",
+   "11": "A hearty dose of an energizing potion. Recovers 50 Stamina."
+  },
+  "214029": {
+   "6": "(None)",
+   "7": "Mana × 1000",
+   "11": "A crystallization of power present in all worlds. (Used to learn new abilities and purchase items.)"
+  },
+  "214030": {
+   "6": "(None)",
+   "7": "Mana × 5000",
+   "11": "A crystallization of power present in all worlds. (Used to learn new abilities and purchase items.)"
+  },
+  "214031": {
+   "6": "(None)",
+   "7": "Mana × 5000",
+   "11": "A crystallization of power present in all worlds. (Used to learn new abilities and purchase items.)"
+  },
+  "214032": {
+   "6": "(None)",
+   "7": "Mana × 5000",
+   "11": "A crystallization of power present in all worlds. (Used to learn new abilities and purchase items.)"
+  },
+  "215737": {
+   "6": "[Daily Deal]",
+   "7": "[Daily Deal] Pluto Element",
+   "11": "A huge jewel of crystalized darkness.\nUsed mainly by dark units to advance on the Mana Board."
+  },
+  "215738": {
+   "6": "(None)",
+   "7": "Summoning Ticket",
+   "11": "Good for 1 pull at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "215739": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "215740": {
+   "6": "(None)",
+   "7": "Armament Ticket",
+   "11": "Good for 1 pull at the Armament Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "215741": {
+   "6": "(None)",
+   "7": "3★ Astral Shard",
+   "11": "A fragment of an Astral Gem. Emits a faint pulse of power."
+  },
+  "215742": {
+   "6": "(None)",
+   "7": "4★ Astral Shard",
+   "11": "A fragment of an Astral Gem. Emits a faint pulse of power."
+  },
+  "215743": {
+   "6": "(None)",
+   "7": "5★ Astral Shard",
+   "11": "A fragment of an Astral Gem. Emits a faint pulse of power."
+  },
+  "215744": {
+   "6": "(None)",
+   "7": "Darkbane Staff",
+   "11": "A fine trophy obtained through battle with the Darkbane Serpent. Its sinister design reflects the dark source from whence it came."
+  },
+  "215745": {
+   "6": "(None)",
+   "7": "Darkbane Staff",
+   "11": "A fine trophy obtained through battle with the Darkbane Serpent. Its sinister design reflects the dark source from whence it came."
+  },
+  "215746": {
+   "6": "(None)",
+   "7": "Darkbane Sickle",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. A grim blade made to reap lives, it was forged using the serpent's bones."
+  },
+  "215747": {
+   "6": "(None)",
+   "7": "Darkbane Sickle",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. A grim blade made to reap lives, it was forged using the serpent's bones."
+  },
+  "215748": {
+   "6": "(None)",
+   "7": "Darkbane Sickle",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. A grim blade made to reap lives, it was forged using the serpent's bones."
+  },
+  "215749": {
+   "6": "(None)",
+   "7": "Darkbane Sickle",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. A grim blade made to reap lives, it was forged using the serpent's bones."
+  },
+  "215750": {
+   "6": "(None)",
+   "7": "Darkbane Sickle",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. A grim blade made to reap lives, it was forged using the serpent's bones."
+  },
+  "215751": {
+   "6": "(None)",
+   "7": "Darkbane Sickle",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. A grim blade made to reap lives, it was forged using the serpent's bones."
+  },
+  "215752": {
+   "6": "(None)",
+   "7": "Darkbane Sickle",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. A grim blade made to reap lives, it was forged using the serpent's bones."
+  },
+  "215753": {
+   "6": "(None)",
+   "7": "Darkbane Musket",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. The bullets fired from its cursed barrel reek with dark miasma."
+  },
+  "215754": {
+   "6": "(None)",
+   "7": "Darkbane Musket",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. The bullets fired from its cursed barrel reek with dark miasma."
+  },
+  "215755": {
+   "6": "(None)",
+   "7": "Darkbane Musket",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. The bullets fired from its cursed barrel reek with dark miasma."
+  },
+  "215756": {
+   "6": "(None)",
+   "7": "Darkbane Musket",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. The bullets fired from its cursed barrel reek with dark miasma."
+  },
+  "215757": {
+   "6": "(None)",
+   "7": "Darkbane Musket",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. The bullets fired from its cursed barrel reek with dark miasma."
+  },
+  "215758": {
+   "6": "(None)",
+   "7": "Darkbane Musket",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. The bullets fired from its cursed barrel reek with dark miasma."
+  },
+  "215759": {
+   "6": "(None)",
+   "7": "Shade Element",
+   "11": "A small fragment of crystalized darkness.\nUsed mainly by dark units to advance on the Mana Board."
+  },
+  "215760": {
+   "6": "(None)",
+   "7": "Dusk Element",
+   "11": "A medium-sized cluster of crystalized darkness.\nUsed mainly by dark units to advance on the Mana Board."
+  },
+  "215761": {
+   "6": "(None)",
+   "7": "Midnight Element",
+   "11": "A large gem of crystalized darkness.\nUsed mainly by dark units to advance on the Mana Board."
+  },
+  "215762": {
+   "6": "(None)",
+   "7": "Pluto Element × 3",
+   "11": "A huge jewel of crystalized darkness.\nUsed mainly by dark units to advance on the Mana Board."
+  },
+  "215763": {
+   "6": "(None)",
+   "7": "Pluto Element × 3",
+   "11": "A huge jewel of crystalized darkness.\nUsed mainly by dark units to advance on the Mana Board."
+  },
+  "215764": {
+   "6": "(None)",
+   "7": "Pluto Element × 3",
+   "11": "A huge jewel of crystalized darkness.\nUsed mainly by dark units to advance on the Mana Board."
+  },
+  "215765": {
+   "6": "(None)",
+   "7": "Pluto Element",
+   "11": "A huge jewel of crystalized darkness.\nUsed mainly by dark units to advance on the Mana Board."
+  },
+  "215766": {
+   "6": "(None)",
+   "7": "Flash Element",
+   "11": "A small fragment of crystalized light.\nUsed mainly by light units to advance on the Mana Board."
+  },
+  "215767": {
+   "6": "(None)",
+   "7": "Beam Element",
+   "11": "A medium-sized cluster of crystalized light.\nUsed mainly by light units to advance on the Mana Board."
+  },
+  "215768": {
+   "6": "(None)",
+   "7": "Luster Element",
+   "11": "A large gem of crystalized light.\nUsed mainly by light units to advance on the Mana Board."
+  },
+  "215769": {
+   "6": "(None)",
+   "7": "Sun Element × 3",
+   "11": "A huge jewel of crystalized light.\nUsed mainly by light units to advance on the Mana Board."
+  },
+  "215770": {
+   "6": "(None)",
+   "7": "Sun Element × 3",
+   "11": "A huge jewel of crystalized light.\nUsed mainly by light units to advance on the Mana Board."
+  },
+  "215771": {
+   "6": "(None)",
+   "7": "Sun Element × 3",
+   "11": "A huge jewel of crystalized light.\nUsed mainly by light units to advance on the Mana Board."
+  },
+  "215772": {
+   "6": "(None)",
+   "7": "Sun Element × 2",
+   "11": "A huge jewel of crystalized light.\nUsed mainly by light units to advance on the Mana Board."
+  },
+  "215773": {
+   "6": "(None)",
+   "7": "Sun Element",
+   "11": "A huge jewel of crystalized light.\nUsed mainly by light units to advance on the Mana Board."
+  },
+  "215774": {
+   "6": "(None)",
+   "7": "Dreamer's Crest",
+   "11": "A sigil reserved for those with complete mastery over mind, body, and spirit.\n\nUsed mainly by seasoned units to advance on the Mana Board."
+  },
+  "215775": {
+   "6": "(None)",
+   "7": "Staminade Flask",
+   "11": "A hearty dose of an energizing potion. Recovers 50 Stamina."
+  },
+  "215776": {
+   "6": "(None)",
+   "7": "Mana × 1000",
+   "11": "A crystallization of power present in all worlds. (Used to learn new abilities and purchase items.)"
+  },
+  "215777": {
+   "6": "(None)",
+   "7": "Mana × 5000",
+   "11": "A crystallization of power present in all worlds. (Used to learn new abilities and purchase items.)"
+  },
+  "215778": {
+   "6": "(None)",
+   "7": "Mana × 5000",
+   "11": "A crystallization of power present in all worlds. (Used to learn new abilities and purchase items.)"
+  },
+  "215779": {
+   "6": "(None)",
+   "7": "Mana × 5000",
+   "11": "A crystallization of power present in all worlds. (Used to learn new abilities and purchase items.)"
+  },
+  "215780": {
+   "6": "(None)",
+   "7": "Mana × 1000",
+   "11": "A crystallization of power present in all worlds. (Used to learn new abilities and purchase items.)"
+  },
+  "215781": {
+   "6": "(None)",
+   "7": "EXP × 1000",
+   "11": "Used to level up units. EXP you acquire is stored in your Point Pod."
+  },
+  "215782": {
+   "6": "(None)",
+   "7": "EXP × 1000",
+   "11": "Used to level up units. EXP you acquire is stored in your Point Pod."
+  },
+  "215783": {
+   "6": "(None)",
+   "7": "EXP × 5000",
+   "11": "Used to level up units. EXP you acquire is stored in your Point Pod."
+  },
+  "215784": {
+   "6": "(None)",
+   "7": "EXP × 5000",
+   "11": "Used to level up units. EXP you acquire is stored in your Point Pod."
+  },
+  "215785": {
+   "6": "(None)",
+   "7": "EXP × 5000",
+   "11": "Used to level up units. EXP you acquire is stored in your Point Pod."
+  },
+  "215786": {
+   "6": "(None)",
+   "7": "Wrightpiece × 50",
+   "11": "A crystallization of blacksmithing passion. \n\nUsed to awaken armaments."
+  },
+  "215787": {
+   "6": "(None)",
+   "7": "Wrightpiece × 100",
+   "11": "A crystallization of blacksmithing passion. \n\nUsed to awaken armaments."
+  },
+  "215788": {
+   "6": "(None)",
+   "7": "Lilac Ilanthra Denarius × 3",
+   "11": "A lilac denarius coin engraved with a relief of Ilanthra. Popular with collectors and can be traded for items in the shop."
+  },
+  "215789": {
+   "6": "[Daily Deal]",
+   "7": "[Daily Deal] Pluto Element",
+   "11": "A huge jewel of crystalized darkness.\nUsed mainly by dark units to advance on the Mana Board."
+  },
+  "215790": {
+   "6": "(None)",
+   "7": "Summoning Ticket",
+   "11": "Good for 1 pull at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "215791": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "215792": {
+   "6": "(None)",
+   "7": "Armament Ticket",
+   "11": "Good for 1 pull at the Armament Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "215793": {
+   "6": "(None)",
+   "7": "3★ Astral Shard",
+   "11": "A fragment of an Astral Gem. Emits a faint pulse of power."
+  },
+  "215794": {
+   "6": "(None)",
+   "7": "4★ Astral Shard",
+   "11": "A fragment of an Astral Gem. Emits a faint pulse of power."
+  },
+  "215795": {
+   "6": "(None)",
+   "7": "5★ Astral Shard",
+   "11": "A fragment of an Astral Gem. Emits a faint pulse of power."
+  },
+  "215796": {
+   "6": "(None)",
+   "7": "Darkbane Staff",
+   "11": "A fine trophy obtained through battle with the Darkbane Serpent. Its sinister design reflects the dark source from whence it came."
+  },
+  "215797": {
+   "6": "(None)",
+   "7": "Darkbane Staff",
+   "11": "A fine trophy obtained through battle with the Darkbane Serpent. Its sinister design reflects the dark source from whence it came."
+  },
+  "215798": {
+   "6": "(None)",
+   "7": "Darkbane Sickle",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. A grim blade made to reap lives, it was forged using the serpent's bones."
+  },
+  "215799": {
+   "6": "(None)",
+   "7": "Darkbane Sickle",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. A grim blade made to reap lives, it was forged using the serpent's bones."
+  },
+  "215800": {
+   "6": "(None)",
+   "7": "Darkbane Sickle",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. A grim blade made to reap lives, it was forged using the serpent's bones."
+  },
+  "215801": {
+   "6": "(None)",
+   "7": "Darkbane Sickle",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. A grim blade made to reap lives, it was forged using the serpent's bones."
+  },
+  "215802": {
+   "6": "(None)",
+   "7": "Darkbane Sickle",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. A grim blade made to reap lives, it was forged using the serpent's bones."
+  },
+  "215803": {
+   "6": "(None)",
+   "7": "Darkbane Sickle",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. A grim blade made to reap lives, it was forged using the serpent's bones."
+  },
+  "215804": {
+   "6": "(None)",
+   "7": "Darkbane Sickle",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. A grim blade made to reap lives, it was forged using the serpent's bones."
+  },
+  "215805": {
+   "6": "(None)",
+   "7": "Darkbane Musket",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. The bullets fired from its cursed barrel reek with dark miasma."
+  },
+  "215806": {
+   "6": "(None)",
+   "7": "Darkbane Musket",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. The bullets fired from its cursed barrel reek with dark miasma."
+  },
+  "215807": {
+   "6": "(None)",
+   "7": "Darkbane Musket",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. The bullets fired from its cursed barrel reek with dark miasma."
+  },
+  "215808": {
+   "6": "(None)",
+   "7": "Darkbane Musket",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. The bullets fired from its cursed barrel reek with dark miasma."
+  },
+  "215809": {
+   "6": "(None)",
+   "7": "Darkbane Musket",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. The bullets fired from its cursed barrel reek with dark miasma."
+  },
+  "215810": {
+   "6": "(None)",
+   "7": "Darkbane Musket",
+   "11": "An exquisite trophy obtained through battle with the Darkbane Serpent. The bullets fired from its cursed barrel reek with dark miasma."
+  },
+  "215811": {
+   "6": "(None)",
+   "7": "Shade Element",
+   "11": "A small fragment of crystalized darkness.\nUsed mainly by dark units to advance on the Mana Board."
+  },
+  "215812": {
+   "6": "(None)",
+   "7": "Dusk Element",
+   "11": "A medium-sized cluster of crystalized darkness.\nUsed mainly by dark units to advance on the Mana Board."
+  },
+  "215813": {
+   "6": "(None)",
+   "7": "Midnight Element",
+   "11": "A large gem of crystalized darkness.\nUsed mainly by dark units to advance on the Mana Board."
+  },
+  "215814": {
+   "6": "(None)",
+   "7": "Pluto Element × 3",
+   "11": "A huge jewel of crystalized darkness.\nUsed mainly by dark units to advance on the Mana Board."
+  },
+  "215815": {
+   "6": "(None)",
+   "7": "Pluto Element × 3",
+   "11": "A huge jewel of crystalized darkness.\nUsed mainly by dark units to advance on the Mana Board."
+  },
+  "215816": {
+   "6": "(None)",
+   "7": "Pluto Element × 3",
+   "11": "A huge jewel of crystalized darkness.\nUsed mainly by dark units to advance on the Mana Board."
+  },
+  "215817": {
+   "6": "(None)",
+   "7": "Pluto Element",
+   "11": "A huge jewel of crystalized darkness.\nUsed mainly by dark units to advance on the Mana Board."
+  },
+  "215818": {
+   "6": "(None)",
+   "7": "Flash Element",
+   "11": "A small fragment of crystalized light.\nUsed mainly by light units to advance on the Mana Board."
+  },
+  "215819": {
+   "6": "(None)",
+   "7": "Beam Element",
+   "11": "A medium-sized cluster of crystalized light.\nUsed mainly by light units to advance on the Mana Board."
+  },
+  "215820": {
+   "6": "(None)",
+   "7": "Luster Element",
+   "11": "A large gem of crystalized light.\nUsed mainly by light units to advance on the Mana Board."
+  },
+  "215821": {
+   "6": "(None)",
+   "7": "Sun Element × 3",
+   "11": "A huge jewel of crystalized light.\nUsed mainly by light units to advance on the Mana Board."
+  },
+  "215822": {
+   "6": "(None)",
+   "7": "Sun Element × 3",
+   "11": "A huge jewel of crystalized light.\nUsed mainly by light units to advance on the Mana Board."
+  },
+  "215823": {
+   "6": "(None)",
+   "7": "Sun Element × 3",
+   "11": "A huge jewel of crystalized light.\nUsed mainly by light units to advance on the Mana Board."
+  },
+  "215824": {
+   "6": "(None)",
+   "7": "Sun Element × 2",
+   "11": "A huge jewel of crystalized light.\nUsed mainly by light units to advance on the Mana Board."
+  },
+  "215825": {
+   "6": "(None)",
+   "7": "Sun Element",
+   "11": "A huge jewel of crystalized light.\nUsed mainly by light units to advance on the Mana Board."
+  },
+  "215826": {
+   "6": "(None)",
+   "7": "Dreamer's Crest",
+   "11": "A sigil reserved for those with complete mastery over mind, body, and spirit.\n\nUsed mainly by seasoned units to advance on the Mana Board."
+  },
+  "215827": {
+   "6": "(None)",
+   "7": "Staminade Flask",
+   "11": "A hearty dose of an energizing potion. Recovers 50 Stamina."
+  },
+  "215830": {
+   "6": "(None)",
+   "7": "Mana × 5000",
+   "11": "A crystallization of power present in all worlds. (Used to learn new abilities and purchase items.)"
+  },
+  "215831": {
+   "6": "(None)",
+   "7": "Mana × 5000",
+   "11": "A crystallization of power present in all worlds. (Used to learn new abilities and purchase items.)"
+  },
+  "215832": {
+   "6": "(None)",
+   "7": "Mana × 1000",
+   "11": "A crystallization of power present in all worlds. (Used to learn new abilities and purchase items.)"
+  },
+  "215835": {
+   "6": "(None)",
+   "7": "EXP × 5000",
+   "11": "Used to level up units. EXP you acquire is stored in your Point Pod."
+  },
+  "215836": {
+   "6": "(None)",
+   "7": "EXP × 5000",
+   "11": "Used to level up units. EXP you acquire is stored in your Point Pod."
+  },
+  "215837": {
+   "6": "(None)",
+   "7": "EXP × 5000",
+   "11": "Used to level up units. EXP you acquire is stored in your Point Pod."
+  },
+  "215838": {
+   "6": "(None)",
+   "7": "Wrightpiece × 50",
+   "11": "A crystallization of blacksmithing passion. \n\nUsed to awaken armaments."
+  },
+  "215839": {
+   "6": "(None)",
+   "7": "Wrightpiece × 100",
+   "11": "A crystallization of blacksmithing passion. \n\nUsed to awaken armaments."
+  },
+  "215840": {
+   "6": "(None)",
+   "7": "Lilac Ilanthra Denarius × 3",
+   "11": "A huge jewel of crystalized light.\nUsed mainly by light units to advance on the Mana Board."
+  },
+  "215903": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "310001": {
+   "6": "(None)",
+   "7": "Summoning Ticket",
+   "11": "Good for 1 pull at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "310002": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "310003": {
+   "6": "(None)",
+   "7": "Armament Ticket",
+   "11": "Good for 1 pull at the Armament Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "310005": {
+   "6": "(None)",
+   "7": "4★ Astral Gem",
+   "11": "A mysterious gem that can grant great power. Resonates with units of up to 4-Star rarity."
+  },
+  "310006": {
+   "6": "(None)",
+   "7": "5★ Astral Gem",
+   "11": "A mysterious gem that can grant immense power. Resonates only with 5-Star units."
+  },
+  "310007": {
+   "6": "(None)",
+   "7": "Sleighbell Buckler",
+   "11": "An exquisite piece that can be obtained at the Guild during the holiday season. Equip it to jingle while you slay."
+  },
+  "310008": {
+   "6": "(None)",
+   "7": "Sleighbell Buckler",
+   "11": "An exquisite piece that can be obtained at the Guild during the holiday season. Equip it to jingle while you slay."
+  },
+  "310009": {
+   "6": "(None)",
+   "7": "Sleighbell Buckler",
+   "11": "An exquisite piece that can be obtained at the Guild during the holiday season. Equip it to jingle while you slay."
+  },
+  "310010": {
+   "6": "(None)",
+   "7": "Sleighbell Buckler",
+   "11": "An exquisite piece that can be obtained at the Guild during the holiday season. Equip it to jingle while you slay."
+  },
+  "310011": {
+   "6": "(None)",
+   "7": "Sleighbell Buckler",
+   "11": "An exquisite piece that can be obtained at the Guild during the holiday season. Equip it to jingle while you slay."
+  },
+  "310012": {
+   "6": "(None)",
+   "7": "Dreamer's Crest",
+   "11": "A sigil reserved for those with complete mastery over mind, body, and spirit.\n\nUsed mainly by seasoned units to advance on the Mana Board."
+  },
+  "310013": {
+   "6": "(None)",
+   "7": "Water Element",
+   "11": "A small fragment of crystalized water.\nUsed mainly by water units to advance on the Mana Board."
+  },
+  "310014": {
+   "6": "(None)",
+   "7": "Deluge Element",
+   "11": "A medium-sized cluster of crystalized water.\nUsed mainly by water units to advance on the Mana Board."
+  },
+  "310015": {
+   "6": "(None)",
+   "7": "Tidalwave Element",
+   "11": "A large gem of crystalized water.\nUsed mainly by water units to advance on the Mana Board."
+  },
+  "310016": {
+   "6": "(None)",
+   "7": "Neptune Element",
+   "11": "A huge jewel of crystalized water.\nUsed mainly by water units to advance on the Mana Board."
+  },
+  "310017": {
+   "6": "(None)",
+   "7": "Breeze Element",
+   "11": "A small fragment of crystalized wind.\nUsed mainly by wind units to advance on the Mana Board."
+  },
+  "310018": {
+   "6": "(None)",
+   "7": "Gust Element",
+   "11": "A medium-sized cluster of crystalized wind.\nUsed mainly by wind units to advance on the Mana Board."
+  },
+  "310019": {
+   "6": "(None)",
+   "7": "Gale Element",
+   "11": "A large gem of crystalized wind.\nUsed mainly by wind units to advance on the Mana Board."
+  },
+  "310020": {
+   "6": "(None)",
+   "7": "Uranus Element",
+   "11": "A huge jewel of crystalized wind.\nUsed mainly by wind units to advance on the Mana Board."
+  },
+  "310021": {
+   "6": "(None)",
+   "7": "Staminade Swig ",
+   "11": "A small dose of an energizing potion. Recovers 25 Stamina."
+  },
+  "310022": {
+   "6": "(None)",
+   "7": "Staminade Flask",
+   "11": "A hearty dose of an energizing potion. Recovers 50 Stamina."
+  },
+  "310023": {
+   "6": "(None)",
+   "7": "Mana × 1000",
+   "11": "A crystallization of power present in all worlds. (Used to learn new abilities and purchase items.)"
+  },
+  "310024": {
+   "6": "(None)",
+   "7": "Mana × 1200",
+   "11": "A crystallization of power present in all worlds. (Used to learn new abilities and purchase items.)"
+  },
+  "310052": {
+   "6": "(None)",
+   "7": "Mana × 1200",
+   "11": "A crystallization of power present in all worlds. (Used to learn new abilities and purchase items.)"
+  },
+  "310100": {
+   "6": "(None)",
+   "7": "Summoning Ticket",
+   "11": "Good for 1 pull at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "310101": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "310102": {
+   "6": "(None)",
+   "7": "Armament Ticket",
+   "11": "Good for 1 pull at the Armament Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "310103": {
+   "6": "(None)",
+   "7": "3★ Astral Gem",
+   "11": "A mysterious gem that can grant power. Resonates with units of up to 3-Star rarity."
+  },
+  "310104": {
+   "6": "(None)",
+   "7": "4★ Astral Gem",
+   "11": "A mysterious gem that can grant great power. Resonates with units of up to 4-Star rarity."
+  },
+  "310105": {
+   "6": "(None)",
+   "7": "5★ Astral Gem",
+   "11": "A mysterious gem that can grant immense power. Resonates only with 5-Star units."
+  },
+  "310108": {
+   "6": "(None)",
+   "7": "Count Valentine's Journal",
+   "11": "An exquisite piece obtained in exchange for Valentine's gifts. This bizarre book, compiled by a Palpebran count, contains numerous recipes in which monsters are used as ingredients."
+  },
+  "310109": {
+   "6": "(None)",
+   "7": "Count Valentine's Journal",
+   "11": "An exquisite piece obtained in exchange for Valentine's gifts. This bizarre book, compiled by a Palpebran count, contains numerous recipes in which monsters are used as ingredients."
+  },
+  "310110": {
+   "6": "(None)",
+   "7": "Count Valentine's Journal",
+   "11": "An exquisite piece obtained in exchange for Valentine's gifts. This bizarre book, compiled by a Palpebran count, contains numerous recipes in which monsters are used as ingredients."
+  },
+  "310111": {
+   "6": "(None)",
+   "7": "Dreamer's Crest",
+   "11": "A sigil reserved for those with complete mastery over mind, body, and spirit.\n\nUsed mainly by seasoned units to advance on the Mana Board."
+  },
+  "310112": {
+   "6": "(None)",
+   "7": "Breeze Element",
+   "11": "A small fragment of crystalized wind.\nUsed mainly by wind units to advance on the Mana Board."
+  },
+  "310113": {
+   "6": "(None)",
+   "7": "Gust Element",
+   "11": "A medium-sized cluster of crystalized wind.\nUsed mainly by wind units to advance on the Mana Board."
+  },
+  "310114": {
+   "6": "(None)",
+   "7": "Gale Element",
+   "11": "A large gem of crystalized wind.\nUsed mainly by wind units to advance on the Mana Board."
+  },
+  "310115": {
+   "6": "(None)",
+   "7": "Uranus Element",
+   "11": "A huge jewel of crystalized wind.\nUsed mainly by wind units to advance on the Mana Board."
+  },
+  "310116": {
+   "6": "(None)",
+   "7": "Water Element",
+   "11": "A small fragment of crystalized water.\nUsed mainly by water units to advance on the Mana Board."
+  },
+  "310117": {
+   "6": "(None)",
+   "7": "Deluge Element",
+   "11": "A medium-sized cluster of crystalized water.\nUsed mainly by water units to advance on the Mana Board."
+  },
+  "310118": {
+   "6": "(None)",
+   "7": "Tidalwave Element",
+   "11": "A large gem of crystalized water.\nUsed mainly by water units to advance on the Mana Board."
+  },
+  "310119": {
+   "6": "(None)",
+   "7": "Neptune Element",
+   "11": "A huge jewel of crystalized water.\nUsed mainly by water units to advance on the Mana Board."
+  },
+  "310120": {
+   "6": "(None)",
+   "7": "Staminade Swig ",
+   "11": "A small dose of an energizing potion. Recovers 25 Stamina."
+  },
+  "310121": {
+   "6": "(None)",
+   "7": "Staminade Flask",
+   "11": "A hearty dose of an energizing potion. Recovers 50 Stamina."
+  },
+  "310122": {
+   "6": "(None)",
+   "7": "Mana × 1000",
+   "11": "A crystallization of power present in all worlds. (Used to learn new abilities and purchase items.)"
+  },
+  "310123": {
+   "6": "(None)",
+   "7": "Mana × 1200",
+   "11": "A crystallization of power present in all worlds. (Used to learn new abilities and purchase items.)"
+  },
+  "340002": {
+   "6": "(None)",
+   "7": "Armament Ticket",
+   "11": "Good for 1 pull at the Armament Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "340003": {
+   "6": "(None)",
+   "7": "4★ Starsteel Ingot",
+   "11": "A rare ingot of golden starsteel. Can be used to awaken new potential in an armament of up to 4-Star rarity."
+  },
+  "340008": {
+   "6": "(None)",
+   "7": "3★ Astral Shard",
+   "11": "A fragment of an Astral Gem. Emits a faint pulse of power."
+  },
+  "340009": {
+   "6": "(None)",
+   "7": "4★ Astral Shard",
+   "11": "A fragment of an Astral Gem. Emits a faint pulse of power."
+  },
+  "340010": {
+   "6": "(None)",
+   "7": "5★ Astral Shard",
+   "11": "A fragment of an Astral Gem. Emits a faint pulse of power."
+  },
+  "340012": {
+   "6": "(None)",
+   "7": "Replica Insignia",
+   "11": "An exquisite piece made by the Guild. This accessory was fashioned after Emilia's own insignia, which glows only when held by one of the chosen few."
+  },
+  "340013": {
+   "6": "(None)",
+   "7": "Lugunican Fairy Tale Anthology",
+   "11": "An exquisite piece made by the Guild. A collection of stories from another world, as told by Subaru Natsuki."
+  },
+  "340014": {
+   "6": "(None)",
+   "7": "Morning Star",
+   "11": "An exquisite piece made by the Guild. The design is based on Rem's otherworldly weapon and has a particular pattern engraved on it."
+  },
+  "340015": {
+   "6": "(None)",
+   "7": "Morning Star",
+   "11": "An exquisite piece made by the Guild. The design is based on Rem's otherworldly weapon and has a particular pattern engraved on it."
+  },
+  "340016": {
+   "6": "(None)",
+   "7": "Morning Star",
+   "11": "An exquisite piece made by the Guild. The design is based on Rem's otherworldly weapon and has a particular pattern engraved on it."
+  },
+  "340017": {
+   "6": "(None)",
+   "7": "Morning Star",
+   "11": "An exquisite piece made by the Guild. The design is based on Rem's otherworldly weapon and has a particular pattern engraved on it."
+  },
+  "340018": {
+   "6": "(None)",
+   "7": "Replica Insignia",
+   "11": "An exquisite piece made by the Guild. This accessory was fashioned after Emilia's own insignia, which glows only when held by one of the chosen few."
+  },
+  "340019": {
+   "6": "(None)",
+   "7": "Replica Insignia",
+   "11": "An exquisite piece made by the Guild. This accessory was fashioned after Emilia's own insignia, which glows only when held by one of the chosen few."
+  },
+  "340020": {
+   "6": "(None)",
+   "7": "Replica Insignia",
+   "11": "An exquisite piece made by the Guild. This accessory was fashioned after Emilia's own insignia, which glows only when held by one of the chosen few."
+  },
+  "340021": {
+   "6": "(None)",
+   "7": "Replica Insignia",
+   "11": "An exquisite piece made by the Guild. This accessory was fashioned after Emilia's own insignia, which glows only when held by one of the chosen few."
+  },
+  "340022": {
+   "6": "(None)",
+   "7": "Lugunican Fairy Tale Anthology",
+   "11": "An exquisite piece made by the Guild. A collection of stories from another world, as told by Subaru Natsuki."
+  },
+  "340023": {
+   "6": "(None)",
+   "7": "Lugunican Fairy Tale Anthology",
+   "11": "An exquisite piece made by the Guild. A collection of stories from another world, as told by Subaru Natsuki."
+  },
+  "340024": {
+   "6": "(None)",
+   "7": "Lugunican Fairy Tale Anthology",
+   "11": "An exquisite piece made by the Guild. A collection of stories from another world, as told by Subaru Natsuki."
+  },
+  "340025": {
+   "6": "(None)",
+   "7": "Lugunican Fairy Tale Anthology",
+   "11": "An exquisite piece made by the Guild. A collection of stories from another world, as told by Subaru Natsuki."
+  },
+  "340026": {
+   "6": "(None)",
+   "7": "Ember Element",
+   "11": "A small fragment of crystalized fire.\nUsed mainly by fire units to advance on the Mana Board."
+  },
+  "340027": {
+   "6": "(None)",
+   "7": "Water Element",
+   "11": "A small fragment of crystalized water.\nUsed mainly by water units to advance on the Mana Board."
+  },
+  "340028": {
+   "6": "(None)",
+   "7": "Ember Element × 5",
+   "11": "A small fragment of crystalized fire.\nUsed mainly by fire units to advance on the Mana Board."
+  },
+  "340029": {
+   "6": "(None)",
+   "7": "Water Element × 5",
+   "11": "A small fragment of crystalized water.\nUsed mainly by water units to advance on the Mana Board."
+  },
+  "340030": {
+   "6": "(None)",
+   "7": "Flame Element",
+   "11": "A medium-sized cluster of crystalized fire.\nUsed mainly by fire units to advance on the Mana Board."
+  },
+  "340031": {
+   "6": "(None)",
+   "7": "Deluge Element",
+   "11": "A medium-sized cluster of crystalized water.\nUsed mainly by water units to advance on the Mana Board."
+  },
+  "340032": {
+   "6": "(None)",
+   "7": "Flame Element × 4",
+   "11": "A medium-sized cluster of crystalized fire.\nUsed mainly by fire units to advance on the Mana Board."
+  },
+  "340033": {
+   "6": "(None)",
+   "7": "Deluge Element × 4",
+   "11": "A medium-sized cluster of crystalized water.\nUsed mainly by water units to advance on the Mana Board."
+  },
+  "340034": {
+   "6": "(None)",
+   "7": "Inferno Element",
+   "11": "A large gem of crystalized fire.\nUsed mainly by fire units to advance on the Mana Board."
+  },
+  "340035": {
+   "6": "(None)",
+   "7": "Tidalwave Element",
+   "11": "A large gem of crystalized water.\nUsed mainly by water units to advance on the Mana Board."
+  },
+  "340036": {
+   "6": "(None)",
+   "7": "Inferno Element × 3",
+   "11": "A large gem of crystalized fire.\nUsed mainly by fire units to advance on the Mana Board."
+  },
+  "340037": {
+   "6": "(None)",
+   "7": "Tidalwave Element × 3",
+   "11": "A large gem of crystalized water.\nUsed mainly by water units to advance on the Mana Board."
+  },
+  "340042": {
+   "6": "(None)",
+   "7": "Mars Element",
+   "11": "A huge jewel of crystalized fire.\nUsed mainly by fire units to advance on the Mana Board."
+  },
+  "340043": {
+   "6": "(None)",
+   "7": "Mars Element",
+   "11": "A huge jewel of crystalized fire.\nUsed mainly by fire units to advance on the Mana Board."
+  },
+  "340044": {
+   "6": "(None)",
+   "7": "Neptune Element",
+   "11": "A huge jewel of crystalized water.\nUsed mainly by water units to advance on the Mana Board."
+  },
+  "340045": {
+   "6": "(None)",
+   "7": "Neptune Element",
+   "11": "A huge jewel of crystalized water.\nUsed mainly by water units to advance on the Mana Board."
+  },
+  "340046": {
+   "6": "(None)",
+   "7": "Dreamer's Crest",
+   "11": "A sigil reserved for those with complete mastery over mind, body, and spirit.\n\nUsed mainly by seasoned units to advance on the Mana Board."
+  },
+  "340047": {
+   "6": "(None)",
+   "7": "Staminade Flask",
+   "11": "A hearty dose of an energizing potion. Recovers 50 Stamina."
+  },
+  "340048": {
+   "6": "(None)",
+   "7": "Mana × 1000",
+   "11": "A crystallization of power present in all worlds. (Used to learn new abilities and purchase items.)"
+  },
+  "340049": {
+   "6": "(None)",
+   "7": "Mana × 1000",
+   "11": "A crystallization of power present in all worlds. (Used to learn new abilities and purchase items.)"
+  },
+  "340050": {
+   "6": "(None)",
+   "7": "EXP × 1000",
+   "11": "Used to level up units. EXP you acquire is stored in your Point Pod."
+  },
+  "340051": {
+   "6": "(None)",
+   "7": "EXP × 1000",
+   "11": "Used to level up units. EXP you acquire is stored in your Point Pod."
+  },
+  "340052": {
+   "6": "(None)",
+   "7": "Wrightpiece × 50",
+   "11": "A crystallization of blacksmithing passion. \n\nUsed to awaken armaments."
+  },
+  "340053": {
+   "6": "(None)",
+   "7": "Wrightpiece × 100",
+   "11": "A crystallization of blacksmithing passion. \n\nUsed to awaken armaments."
+  },
+  "2213025": {
+   "6": "[Daily Deal]",
+   "7": "[Daily Deal]Mars Element",
+   "11": "A huge jewel of crystalized fire.\nUsed mainly by fire units to advance on the Mana Board."
+  },
+  "10000159": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "10000220": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "10000463": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "10000587": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "10000655": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "10000738": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "10000867": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "10000931": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "10000992": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "10001084": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "10001416": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "10001485": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "10001568": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "10001669": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "10002230": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "10002304": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "10003155": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "10003238": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "10003299": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "10003360": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "10003486": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  },
+  "10003794": {
+   "6": "(None)",
+   "7": "10-Pull Summoning Ticket",
+   "11": "Good for a 10 pulls at the Unit Portal\nNote: Cannot be used in place of Paid Lodestar Beads"
+  }
+ }
+}
