@@ -29,6 +29,10 @@ const gacha = await R.readCnTable("master/gacha/gacha.orderedmap")
 check("Valentine's Fest (story 100003) on CN's 2021-12-09", dates(story["100003"])[0] === "2021-12-09 12:00:00", dates(story["100003"]))
 check("raw read keeps the CN files' date", dates(storyRaw["100003"])[0] === "2020-01-31 12:00:00", dates(storyRaw["100003"]))
 check("first boss event (advent 1) on CN's 2021-11-18", dates(advent["1"])[0] === "2021-11-18 12:00:00", dates(advent["1"]))
+// Amity Scroll armaments: CN's announced dates (posts 723911858828869680, 770264606239097014, 951261378344124432)
+const shop = await R.readCnTable("master/shop/general_shop.orderedmap")
+for (const [id, start] of [["100003", "2022-11-03"], ["100004", "2022-11-03"], ["100005", "2023-03-09"], ["100006", "2023-03-09"], ["100007", "2024-07-11"], ["100008", "2024-07-11"]])
+    check(`Amity Scroll armament ${id} on sale from ${start}`, dates(shop[id])[0] === `${start} 12:00:00`, dates(shop[id]))
 // the fork reused these ids for other events: our rows keep their own (announced) dates
 for (const id of ["100005", "100006", "100007", "100008", "100009"]) check(`advent ${id} keeps its own dates`, dates(advent[id]).join() === dates(adventRaw[id]).join(), dates(advent[id]))
 // events CN never ran start in 2020 or earlier and close before CN's paid test

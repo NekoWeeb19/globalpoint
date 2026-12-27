@@ -481,6 +481,25 @@ function cnBannerCopies(mine, cn, cells, hiddenIds) {
             console.log(`Pu Lilie trade-in line-ups put on their Trials' CN dates: ${old.length} (${tradeMoved.length} rows; ${newStarts.join(", ")}, until ${firstOwn})`)
         } else console.log(`Pu Lilie trade-in left as it is: ${old.length} early line-up(s), ${trials.length} Trial(s), first CN line-up ${firstOwn ?? "none"}`)
     }
+    // Trading Post armaments paid with Amity Scrolls: CN added them in three updates, each announced on Bilibili, but its
+    // files and the fork keep JP's dates on the first two pairs, so they were on sale from day one (a player's report,
+    // 2026-12-27). The third pair (100007, 100008: 2024-07-11, post 951261378344124432) already has CN's date.
+    const scrollArmamentsDated = []
+    {
+        const SHOP = "master/shop/general_shop.orderedmap", FROM = 20
+        const ADDED = {
+            100003: "2022-11-03 12:00:00", 100004: "2022-11-03 12:00:00", // Mistilteinn, Parashu (post 723911858828869680)
+            100005: "2023-03-09 12:00:00", 100006: "2023-03-09 12:00:00", // Pollux, Taipingjing (post 770264606239097014)
+        }
+        if (!rawTables.has(SHOP)) await rawRow(SHOP, "")
+        for (const [key, start] of Object.entries(ADDED)) {
+            const recs = rawTables.get(SHOP).get(key), from = recs?.[0]?.[FROM]
+            if (recs?.length !== 1 || !DATE.test(from ?? "") || from >= start || tables[SHOP]?.[key]) continue
+            ;(tables[SHOP] ??= {})[key] = { [String(FROM)]: [from, start] }
+            scrollArmamentsDated.push(key)
+        }
+    }
+    console.log(`Amity Scroll armaments on CN's announced dates: ${scrollArmamentsDated.length} rows`)
     const copies = gachaRows ? cnBannerCopies(gachaRows.mine, gachaRows.cn, tables[GACHA] ??= {}, new Set(hidden.filter(h => h.startsWith(GACHA + " ")).map(h => h.slice(GACHA.length + 1)))) : []
     console.log(`summon banners run as CN's own copy: ${copies.length} (copies hidden)`)
     const sha = crypto.createHash("sha256")
