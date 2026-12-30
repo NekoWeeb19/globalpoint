@@ -14,49 +14,56 @@
 // active_mission_reward columns: 7 kind (0 beads, 1 item, 2 armament, 3 mana, 4 unit), 8 amount,
 // 9 item, 10 unit, 11 armament.
 //
-//   node scripts/gen_cn_contents_guide.cjs     (CN_TRANSLATED_DIR: the translated text, for skill text)
+//   node scripts/gen_cn_contents_guide.cjs     (the skills come from assets/skill_editor/game_scripts.json)
 const fs = require("fs")
 const path = require("path")
+const zlib = require("zlib")
 const { readCnTable } = require("./cn_read.cjs")
 const { recordsOf } = require("./gen_cn_text.cjs")
-const R = require("./cdn_rows.cjs")
+const { readAmf3 } = require("./amf3.cjs")
 
 const ROOT = path.join(__dirname, "..")
 const OUT = path.join(ROOT, "assets", "contents_guide_cn.json")
-const { cnTextDir, globalizeDir } = require("./cn_archives.cjs")
-const TRANSLATED = cnTextDir()
 const NONE = v => v === undefined || v === "" || v === "(None)"
 const int = v => NONE(v) ? undefined : Number(v)
 
-// skill effect names -> what the English skill text says (kind 90)
-const EFFECT_WORDS = [
-    [/ToleranceOfElement_Down/, /resist(ance)?\s+down/i],
-    [/Heal|Regen/, /\bheal|\bregen|recover(s|ing)?\s+(hp|health)|restores?\s+hp/i],
-]
+// skill effects (kind 90) -> how to see them in a unit's skill script, and in CN's skill text for the units whose
+// effect comes from something the skill summons (its own script: e.g. 251008, 161129)
+const SKILL_EFFECTS = {
+    // the strength (4th value) is below 0
+    ACToleranceOfElement_Down: { script: e => e[0] === "ACToleranceOfElement" && Number(e[3]?.[0]?.max) < 0, text: /赋予[^／]*抗性降低效果/ },
+    CreateNormalHeal: { script: e => e[0] === "CreateNormalHeal", text: /(回复|恢复)(?!效果?无效)[^／]*生命值/ },
+    CreateRatioHeal: { script: e => e[0] === "CreateRatioHeal", text: /(回复|恢复)(?!效果?无效)[^／]*生命值/ },
+    ACRegeneration: { script: e => e[0] === "ACRegeneration", text: /赋予[^／]*再生/ },
+}
+// units that only exist as assists, not in a player's box
+const ASSIST_ID = 700000
 
-/** The English skill text of every unit (translated action_skill + the units' skill keys). */
-async function unitSkillTexts() {
-    const names = require(path.join(globalizeDir(), "table_names.json"))
-    const inv = Object.fromEntries(Object.entries(names).map(([k, v]) => [v, k]))
-    const files = new Map(JSON.parse(fs.readFileSync(path.join(TRANSLATED, "files.json"), "utf8")).map(f => [f.path, f.from]))
-    const skillFile = files.get(inv["master/skill/action_skill"])
-    const skills = {}
-    if (skillFile) for (const { path: key, leaf } of R.leaves(R.decodeFile(fs.readFileSync(skillFile)))) {
-        (skills[key[0]] ??= []).push(leaf.text)
+/** Every unit's skill: its scripts (all levels) and CN's text. */
+async function unitSkills() {
+    const scripts = require(path.join(ROOT, "assets", "skill_editor", "game_scripts.json"))
+    const rows = {}
+    for (const [key, text] of Object.entries(await readCnTable("master/skill/action_skill.orderedmap", { raw: true }))) {
+        (rows[key.split("/")[0]] ??= []).push(recordsOf(String(text))[0] ?? [])
     }
     const units = {}
-    for (const [id, text] of Object.entries(await readCnTable("master/character/character.orderedmap"))) {
+    for (const [id, text] of Object.entries(await readCnTable("master/character/character.orderedmap", { raw: true }))) {
+        if (Number(id) >= ASSIST_ID) continue
         const c = recordsOf(String(text))[0] ?? []
-        const skillKey = NONE(c[8]) ? c[0] : c[8]
-        units[id] = (skills[skillKey] ?? []).join(" ")
+        const skill = rows[NONE(c[8]) ? c[0] : c[8]] ?? []
+        units[id] = {
+            programs: skill.map(r => scripts[r[7]]).filter(Boolean).map(b64 => readAmf3(zlib.inflateRawSync(Buffer.from(b64, "base64")))),
+            text: skill.flatMap(r => r.filter(v => /[\u4e00-\u9fff]/.test(v ?? ""))).join("／"),
+        }
     }
     return units
 }
+const hasStep = (value, test) => Array.isArray(value) && ((typeof value[0] === "string" && test(value)) || value.some(v => hasStep(v, test)))
 
 ;(async () => {
     const rows = await readCnTable("master/active_mission/active_mission.orderedmap")
     const rewardRows = await readCnTable("master/active_mission/active_mission_reward.orderedmap")
-    const skillTexts = await unitSkillTexts()
+    const skills = await unitSkills()
     const missions = {}
     for (const [id, text] of Object.entries(rows)) {
         const c = recordsOf(String(text))[0] ?? []
@@ -70,9 +77,13 @@ async function unitSkillTexts() {
         if (kind === 73) { rule.character = int(c[43]); rule.minLevel = 100 }
         if (kind === 89) rule.element = int(c[69]) - 1
         if (kind === 90) {
-            const effects = c[71] ?? ""
-            const words = EFFECT_WORDS.filter(([effect]) => effect.test(effects)).map(([, w]) => w)
-            rule.anyOf = Object.entries(skillTexts).filter(([, t]) => words.some(w => w.test(t))).map(([unit]) => Number(unit))
+            const effects = (c[71] ?? "").split(",").map(name => {
+                if (!SKILL_EFFECTS[name]) throw new Error(`mission ${id}: unknown skill effect ${name}`)
+                return SKILL_EFFECTS[name]
+            })
+            rule.anyOf = Object.entries(skills)
+                .filter(([, skill]) => effects.some(e => e.text.test(skill.text) || skill.programs.some(p => hasStep(p, e.script))))
+                .map(([unit]) => Number(unit))
         }
         const stages = {}
         for (const [key, r] of Object.entries(rewardRows)) {
