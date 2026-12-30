@@ -12,6 +12,9 @@ function readRuns() {
     try { return JSON.parse(fs.readFileSync(FILE, "utf8")).bosses ?? {} } catch { return {} }
 }
 
+/** The dates of a boss CN never ran (an empty list of runs): long over, so it's never listed. */
+const NEVER = ["2011-01-01 12:00:00", "2011-01-02 11:59:59"]
+
 /** CN time ("YYYY-MM-DD hh:mm:ss", UTC+8) to ms. */
 const cnMs = text => Date.parse(String(text).replace(" ", "T") + "+08:00")
 
@@ -28,4 +31,4 @@ function runState(nowMs, bosses = readRuns()) {
     return Object.keys(bosses).sort((a, b) => Number(a) - Number(b)).map(boss => `${boss}:${runAt(bosses[boss], nowMs)?.[0] ?? "-"}`).join(",")
 }
 
-module.exports = { readRuns, runAt, runState, cnMs }
+module.exports = { NEVER, readRuns, runAt, runState, cnMs }

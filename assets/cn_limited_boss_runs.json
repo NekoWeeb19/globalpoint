@@ -1,5 +1,5 @@
 {
- "_note": "Limited Boss Battle bosses' runs (CN time): their own window and the Multi Boss Pick-ups featuring them. Built by scripts/gen_cn_limited_boss_runs.cjs, used by scripts/limited_boss_runs.cjs.",
+ "_note": "Limited Boss Battle bosses' runs (CN time): the Multi Boss Pick-ups featuring them ([] = CN never ran it, hidden). Built by scripts/gen_cn_limited_boss_runs.cjs, used by scripts/limited_boss_runs.cjs.",
  "bosses": {
   "22": [
    [
@@ -51,10 +51,6 @@
   ],
   "32": [
    [
-    "2022-01-31 12:00:00",
-    "2022-02-13 20:59:59"
-   ],
-   [
     "2023-10-19 12:00:00",
     "2023-11-02 11:59:59"
    ]
@@ -77,11 +73,6 @@
     "2025-03-06 23:59:59"
    ]
   ],
-  "36": [
-   [
-    "2023-07-21 12:00:00",
-    "2023-07-31 20:59:59"
-   ]
-  ]
+  "36": []
  }
 }

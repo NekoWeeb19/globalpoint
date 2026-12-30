@@ -935,7 +935,7 @@ async function main() {
             let dated = 0
             for (const { path: keys, leaf } of R.leaves(tree)) {
                 if (keys.length !== 3 || keys[0] !== "1" || !bosses[keys[1]]) continue
-                const run = LBR.runAt(bosses[keys[1]], kitNow)
+                const run = bosses[keys[1]].length === 0 ? LBR.NEVER : LBR.runAt(bosses[keys[1]], kitNow)
                 const end = leaf.text.endsWith("\n") ? "\n" : ""
                 const lines = R.splitCsvLines(leaf.text.replace(/\n$/, "")), c = R.splitCsv(lines[0])
                 if (!run || !/^\d{4}-/.test(c[5] ?? "") || !/^\d{4}-/.test(c[6] ?? "") || (c[5] === run[0] && c[6] === run[1])) continue
