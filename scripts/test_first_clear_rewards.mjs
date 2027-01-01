@@ -1,6 +1,6 @@
 // Tests single_battle_quest/finish (src/routes/api/singleBattleQuest.ts): first-clear armaments and items are in the
 // reply, so the game shows them at once (Kaleidoscope's hammers were saved but not shown, player report 2026-12-24),
-// and a lost battle gives none.
+// and a lost battle gives none, except the one the story has you lose (World 7's 14-2, GitHub issue 8).
 //
 //   npx tsc
 //   node scripts/test_first_clear_rewards.mjs
@@ -65,6 +65,19 @@ try {
         check(`...and the reply shows it once, with the saved count`, shown(data).length === 1 && shown(data)[0].stack === saved().stack, shown(data))
         check(`...so there are at least ${n + 1}`, saved().stack + 1 >= n + 1, saved())
     }
+
+    // World 7's 14-2: the story has you lose it, and the game reports that defeat as not accomplished
+    const MAIN = 1, beads = () => W.getPlayerSync(playerId).freeVmoney
+    const progress = id => W.getPlayerSingleQuestProgressSync(playerId, MAIN, id)
+    await fight(MAIN, 7013004, false)
+    check("losing an ordinary main quest (7-13-4) doesn't clear it", progress(7013004) === null, progress(7013004))
+    let had = beads()
+    await fight(MAIN, 7014002, false)
+    check("losing 7-14-2 saves it as cleared, rank 1", progress(7014002)?.finished === true && progress(7014002)?.clearRank === 1, progress(7014002))
+    check("...and pays its first-clear beads once", beads() === had + 15, [had, beads()])
+    had = beads()
+    await fight(MAIN, 7014002, false)
+    check("...not again the second time", beads() === had && progress(7014002)?.clearRank === 1, [had, beads()])
 
     // a story event quest whose first clear gives an item
     const STORY = [...Array(40).keys()].find(c => A.getQuestFromCategorySync(c, 100006002)?.clearReward?.id === 50104)

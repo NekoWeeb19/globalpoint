@@ -38,6 +38,11 @@ const eventDropRules = eventDropData as unknown as EventDropData
 const cnEventDropRules = cnEventDropData as unknown as EventDropData
 
 const rewardCampaigns = rewardCampaignData.campaigns as RewardCampaign[]
+
+// The battle the story has you lose (the game's "LoseBattle" quest kind: main_quest column 49 = 2, only World 7's
+// 14-2). The game reports the defeat as not accomplished but goes on as cleared, so the defeat is its clear. It
+// wasn't saved, and 14-2 was uncleared again at the next start (GitHub issue 8).
+const LOSE_BATTLE_MAIN_QUESTS = new Set([7014002])
 import { refillBossBoostSync } from "../../nya/bossBoost";
 
 interface StartBody {
@@ -205,9 +210,12 @@ const routes = async (fastify: FastifyInstance) => {
         const scoreAttack = questCategory === QuestCategory.SCORE_ATTACK_EVENT ? scoreAttackData.quests[String(questId)] : undefined
         const scoreAttackBorders = scoreAttack === undefined ? [] : scoreAttackData.borders[String(questId)] ?? []
 
+        const lostAsScripted = body.is_accomplished !== true && questCategory === QuestCategory.MAIN && LOSE_BATTLE_MAIN_QUESTS.has(Number(questId))
+
         // calculate clear rank
         const clearTime = body.elapsed_time_ms
-        const clearRank = scoreAttack !== undefined ? scoreAttackGrade(scoreAttack.scores, body.score)
+        const clearRank = lostAsScripted ? 1 // as the official server saved it
+            : scoreAttack !== undefined ? scoreAttackGrade(scoreAttack.scores, body.score)
             : questData.sPlusRankTime >= clearTime ? 5
             : questData.sRankTime >= clearTime ? 4
                 : questData.aRankTime >= clearTime ? 3
@@ -226,7 +234,7 @@ const routes = async (fastify: FastifyInstance) => {
         // check current quest progress
         const questProgress = getPlayerSingleQuestProgressSync(playerId, questCategory, questId);
         const questPreviouslyCompleted = questProgress !== null
-        const questAccomplished = scoreAttack !== undefined ? scoreAttackCleared(scoreAttackBorders, body.score) : body.is_accomplished
+        const questAccomplished = scoreAttack !== undefined ? scoreAttackCleared(scoreAttackBorders, body.score) : body.is_accomplished || lostAsScripted
 
         // Score Attack: every battle goes into the event's history; the borders passed for the first
         // time pay their rewards (read before the new high score is saved below)
